@@ -330,6 +330,8 @@ h1 em, h2 em { color: var(--accent); }
 .tl { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .tl__when { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 6px; }
 .tl__what { font-family: var(--serif); font-size: 24px; line-height: 1.2; }
+.tl__co { color: inherit; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.tl__co:hover { color: var(--accent); text-decoration-color: currentColor; }
 .tl__note { color: var(--ink-2); font-size: 15px; margin: 4px 0 0; }
 @media (max-width: 600px) { .tl { grid-template-columns: 1fr; gap: 4px; } }
 

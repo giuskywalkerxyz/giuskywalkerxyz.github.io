@@ -22,18 +22,18 @@ const mail = `mailto:${SITE.email}`;
 
 const career = pt
   ? [
-      { when: 'nov 2026 — atual', what: 'Head de Cibersegurança · CulturaBuilder', note: 'Lidero a área de segurança: infraestrutura interna, pentests e avaliações para clientes e o novo produto de cibersegurança da empresa.' },
-      { when: '2020 — atual', what: 'Bug Bounty Hunter · Intigriti', note: 'Falhas de autorização, lógica de negócio e account takeover em apps web, APIs e extensões, com reports reproduzíveis e divulgação coordenada.' },
-      { when: 'jun — nov 2026', what: 'Cybersecurity Lead · Sietch', note: 'Liderei o time de pentest, operei a infraestrutura de segurança e o programa de conscientização com campanhas de phishing simulado.' },
-      { when: 'set 2025 — jun 2026', what: 'Analista de SOC · iT.eam', note: 'Monitoramento e triagem de alertas, investigação de incidentes e automação em Python.' },
-      { when: 'jun — set 2025', what: 'Analista de NOC · K2 Telecom', note: 'Monitoramento de rede e tratamento de incidentes em ambiente de provedor.' },
+      { when: 'nov 2026 — atual', what: 'Head de Cibersegurança', company: 'CulturaBuilder', url: 'https://www.linkedin.com/company/107946425/', note: 'Lidero a área de segurança: infraestrutura interna, pentests e avaliações para clientes e o novo produto de cibersegurança da empresa.' },
+      { when: '2020 — atual', what: 'Bug Bounty Hunter', company: 'Intigriti', url: 'https://www.linkedin.com/company/15225070/', note: 'Falhas de autorização, lógica de negócio e account takeover em apps web, APIs e extensões, com reports reproduzíveis e divulgação coordenada.' },
+      { when: 'jun — nov 2026', what: 'Cybersecurity Lead', company: 'Sietch', url: 'https://www.linkedin.com/company/18871377/', note: 'Liderei o time de pentest, operei a infraestrutura de segurança e o programa de conscientização com campanhas de phishing simulado.' },
+      { when: 'set 2025 — jun 2026', what: 'Analista de SOC', company: 'iT.eam', url: 'https://www.linkedin.com/company/9371307/', note: 'Monitoramento e triagem de alertas, investigação de incidentes e automação em Python.' },
+      { when: 'jun — set 2025', what: 'Analista de NOC', company: 'K2 Telecom', url: 'https://www.linkedin.com/company/71230218/', note: 'Monitoramento de rede e tratamento de incidentes em ambiente de provedor.' },
     ]
   : [
-      { when: 'Nov 2026 — now', what: 'Head of Cybersecurity · CulturaBuilder', note: 'Lead the security function: internal infrastructure, penetration tests and assessments for clients, and the company\'s new cybersecurity product.' },
-      { when: '2020 — now', what: 'Bug Bounty Hunter · Intigriti', note: 'Authorization, business-logic and account-takeover bugs in web apps, APIs and extensions, with reproducible reports through coordinated disclosure.' },
-      { when: 'Jun — Nov 2026', what: 'Cybersecurity Lead · Sietch', note: 'Led the pentest team, ran the security infrastructure and the awareness program with simulated phishing campaigns.' },
-      { when: 'Sep 2025 — Jun 2026', what: 'SOC Analyst · iT.eam', note: 'Alert monitoring and triage, incident investigation and Python automation.' },
-      { when: 'Jun — Sep 2025', what: 'NOC Analyst · K2 Telecom', note: 'Network monitoring and incident handling in an ISP environment.' },
+      { when: 'Nov 2026 — now', what: 'Head of Cybersecurity', company: 'CulturaBuilder', url: 'https://www.linkedin.com/company/107946425/', note: 'Lead the security function: internal infrastructure, penetration tests and assessments for clients, and the company\'s new cybersecurity product.' },
+      { when: '2020 — now', what: 'Bug Bounty Hunter', company: 'Intigriti', url: 'https://www.linkedin.com/company/15225070/', note: 'Authorization, business-logic and account-takeover bugs in web apps, APIs and extensions, with reproducible reports through coordinated disclosure.' },
+      { when: 'Jun — Nov 2026', what: 'Cybersecurity Lead', company: 'Sietch', url: 'https://www.linkedin.com/company/18871377/', note: 'Led the pentest team, ran the security infrastructure and the awareness program with simulated phishing campaigns.' },
+      { when: 'Sep 2025 — Jun 2026', what: 'SOC Analyst', company: 'iT.eam', url: 'https://www.linkedin.com/company/9371307/', note: 'Alert monitoring and triage, incident investigation and Python automation.' },
+      { when: 'Jun — Sep 2025', what: 'NOC Analyst', company: 'K2 Telecom', url: 'https://www.linkedin.com/company/71230218/', note: 'Network monitoring and incident handling in an ISP environment.' },
     ];
 ---
 <Base
@@ -111,7 +111,7 @@ const career = pt
       {career.map((c) => (
         <div class="tl">
           <div class="tl__when">{c.when}</div>
-          <div><div class="tl__what">{c.what}</div><p class="tl__note">{c.note}</p></div>
+          <div><div class="tl__what">{c.what} · <a class="tl__co" href={c.url} target="_blank" rel="noopener noreferrer">{c.company}</a></div><p class="tl__note">{c.note}</p></div>
         </div>
       ))}
     </div>

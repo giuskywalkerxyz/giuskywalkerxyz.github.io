@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { render } from 'astro:content';
+import { SITE } from '../site';
 import { fmtDate, langOf, lp, useT } from '../i18n';
 
 const { kind, entry } = Astro.props as { kind: 'public' | 'protected'; entry: any };
@@ -10,8 +11,38 @@ const pt = lang === 'pt';
 const d = entry.data;
 const diffClass = `badge badge--${d.difficulty.toLowerCase()}`;
 const Content = kind === 'public' ? (await render(entry)).Content : null;
+
+const published = new Date(d.date).toISOString();
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const pageTitle = `HackTheBox ${d.machine} — Writeup`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: pageTitle,
+  name: pageTitle,
+  description: d.summary,
+  datePublished: published,
+  dateModified: published,
+  inLanguage: lang === 'pt' ? 'pt-BR' : 'en',
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+  image: new URL('/og-image.png', Astro.site).href,
+  keywords: ['HackTheBox', d.machine, 'writeup', d.os, d.difficulty, ...(d.tags || [])].join(', '),
+  articleSection: 'HackTheBox Writeups',
+  author: { '@type': 'Person', name: SITE.name, url: new URL('/', Astro.site).href },
+  publisher: { '@type': 'Person', name: SITE.name, url: new URL('/', Astro.site).href },
+  about: {
+    '@type': 'SoftwareApplication',
+    name: `HackTheBox ${d.machine}`,
+    applicationCategory: 'Security CTF challenge',
+    operatingSystem: d.os,
+  },
+};
 ---
-<Base title={`${d.machine} writeup`} active="writeups" description={d.summary}>
+<Base title={pageTitle} active="writeups" description={d.summary} type="article" publishedTime={published}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
   <article class="article">
     <header class="article__head">
       <p class="kicker">{d.platform.toLowerCase()} · writeup{kind === 'protected' ? (pt ? ' · selado' : ' · sealed') : ''}</p>

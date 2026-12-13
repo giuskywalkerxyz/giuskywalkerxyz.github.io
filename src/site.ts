@@ -8,6 +8,8 @@ export const SITE = {
     'Giulliano Amaral — penetration tester and offensive security researcher. Web, API, Active Directory and AI/LLM security assessments, plus writeups and research.',
   location: 'Rio de Janeiro, Brazil',
   email: 'giuskywalker@pm.me',
+  // WhatsApp contact (digits only, country code first) for the wa.me link on About. Empty = hidden.
+  whatsapp: '5521984397293',
   cnpj: '67.088.840/0001-29',
   // Web3Forms access key for the "Scope your pentest" form (inline submit, no mail client,
   // keeps the e-mail hidden). Public by design. Empty = fall back to mailto.

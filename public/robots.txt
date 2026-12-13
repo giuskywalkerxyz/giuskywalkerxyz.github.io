@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://giullianoamaral.com/sitemap.xml

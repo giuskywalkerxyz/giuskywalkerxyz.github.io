@@ -114,7 +114,7 @@ const career = pt
           </p>
         </>
       )}
-      <div class="btnrow" style="margin-top:24px;">
+      <div class="btnrow social-row" style="margin-top:24px;">
         {SOCIALS.map((s) => (
           <a class="btn btn--ghost btn--sm social-chip" href={s.href} rel="me noopener" target="_blank">
             {brandIcons[s.label] && <svg class="social-chip__ico" viewBox={brandIcons[s.label].vb} fill="currentColor" aria-hidden="true"><path d={brandIcons[s.label].d} /></svg>}
@@ -176,10 +176,27 @@ const career = pt
 </Base>
 
 <style>
+  /* Keep every social chip on one line (scrolls horizontally if the viewport is too narrow). */
+  .social-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .social-row::-webkit-scrollbar {
+    display: none;
+  }
   .social-chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.5em;
+    gap: 0.45em;
+    flex: 0 0 auto;
+    padding-left: 11px;
+    padding-right: 11px;
+    font-size: 13px;
   }
   .social-chip__ico {
     width: 1.05em;
@@ -190,5 +207,12 @@ const career = pt
   .social-chip__ext {
     opacity: 0.55;
     font-size: 0.9em;
+  }
+  /* On narrow screens let them wrap instead of forcing a horizontal scroll. */
+  @media (max-width: 680px) {
+    .social-row {
+      flex-wrap: wrap;
+      overflow-x: visible;
+    }
   }
 </style>

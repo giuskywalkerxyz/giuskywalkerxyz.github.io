@@ -115,20 +115,18 @@ const career = pt
         </>
       )}
       <div class="btnrow social-row" style="margin-top:24px;">
-        {SOCIALS.map((s) => (
-          <a class="btn btn--ghost btn--sm social-chip" href={s.href} rel="me noopener" target="_blank">
-            {brandIcons[s.label] && <svg class="social-chip__ico" viewBox={brandIcons[s.label].vb} fill="currentColor" aria-hidden="true"><path d={brandIcons[s.label].d} /></svg>}
-            <span>{s.label}</span>
-            <span class="social-chip__ext" aria-hidden="true">↗</span>
-          </a>
-        ))}
         {SITE.whatsapp && (
           <a class="btn btn--ghost btn--sm social-chip" href={`https://wa.me/${SITE.whatsapp}`} rel="me noopener" target="_blank">
             <svg class="social-chip__ico" viewBox={brandIcons.WhatsApp.vb} fill="currentColor" aria-hidden="true"><path d={brandIcons.WhatsApp.d} /></svg>
             <span>WhatsApp</span>
-            <span class="social-chip__ext" aria-hidden="true">↗</span>
           </a>
         )}
+        {SOCIALS.map((s) => (
+          <a class="btn btn--ghost btn--sm social-chip" href={s.href} rel="me noopener" target="_blank">
+            {brandIcons[s.label] && <svg class="social-chip__ico" viewBox={brandIcons[s.label].vb} fill="currentColor" aria-hidden="true"><path d={brandIcons[s.label].d} /></svg>}
+            <span>{s.label}</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -203,10 +201,6 @@ const career = pt
     height: 1.05em;
     flex: none;
     display: block;
-  }
-  .social-chip__ext {
-    opacity: 0.55;
-    font-size: 0.9em;
   }
   /* On narrow screens let them wrap instead of forcing a horizontal scroll. */
   @media (max-width: 680px) {

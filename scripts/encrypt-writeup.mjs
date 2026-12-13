@@ -2,10 +2,11 @@
 /**
  * encrypt-writeup.mjs — seal an active-machine writeup for publication.
  *
- * HTB policy: writeups for ACTIVE machines may only be published password-protected,
- * and the password MUST be the machine's root flag (so only those who already rooted
- * the box can read it). This script encrypts the writeup body with AES-256-GCM using
- * a key derived from that flag (PBKDF2-SHA256). Only ciphertext is written to the repo.
+ * HTB policy: writeups for ACTIVE machines may only be published password-protected.
+ * This blog seals them with AES-256-GCM using a key derived (PBKDF2-SHA256) from a
+ * SHARED subscription password, delivered to paying subscribers. Only ciphertext is
+ * written to the repo. To rotate that shared password across every sealed writeup at
+ * once, use scripts/reseal-all.mjs (`npm run reseal`). See docs/paywall.md.
  *
  * Usage:
  *   WRITEUP_PASSWORD='HTB{...root_flag...}' \

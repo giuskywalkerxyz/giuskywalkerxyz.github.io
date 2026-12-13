@@ -72,19 +72,34 @@ const jsonLd = {
             <p>
               {d.machine} ainda é uma máquina <strong>ativa</strong> do HackTheBox, então a cadeia de ataque não é
               publicada abertamente. O writeup (em inglês) é cifrado com AES-256-GCM e decifrado localmente no seu
-              navegador com a senha de acesso. Se precisar de acesso, entre em contato.
+              navegador. Há duas formas de desbloquear: <strong>assine</strong> para receber a senha de acesso, ou
+              informe a senha se você já a tem.
             </p>
           ) : (
             <p>
               {d.machine} is still an <strong>active</strong> HackTheBox machine, so the attack chain isn't
               published in the open. The writeup is AES-256-GCM encrypted and decrypted locally in your
-              browser with the access password. If you need access, get in touch.
+              browser. There are two ways to unlock it: <strong>subscribe</strong> to receive the access
+              password, or enter the password if you already have it.
             </p>
           )}
           <div class="gate__file">
-            <div>htb-{d.machine.toLowerCase()}.md.enc · {d.season}</div>
+            <div>htb-{d.machine.toLowerCase()}.md.enc{d.season ? ` · ${d.season}` : ''}</div>
             <div>{pt ? 'atualizado em' : 'last updated'} {fmtDate(d.date, lang)}</div>
           </div>
+          {SITE.subscribeUrl && (
+            <div class="gate__sub">
+              <a class="btn btn--primary gate__sub-btn" href={SITE.subscribeUrl} target="_blank" rel="noopener noreferrer">
+                {pt ? 'Assinar para desbloquear' : 'Subscribe to unlock'}
+              </a>
+              <p class="gate__sub-note">
+                {pt
+                  ? 'Assinantes recebem a senha de acesso, que desbloqueia todos os writeups selados.'
+                  : 'Subscribers receive the access password, which unlocks every sealed writeup.'}
+              </p>
+              <div class="gate__or"><span>{pt ? 'ou, se você já tem a senha' : 'or, if you already have the password'}</span></div>
+            </div>
+          )}
           <form id="gate-form" class="gate__form" autocomplete="off" data-err={pt ? 'Senha incorreta: falha ao decifrar.' : 'Wrong password: decryption failed.'}>
             <label for="pw">{pt ? 'Senha' : 'Password'}</label>
             <input id="pw" type="password" placeholder={pt ? 'digite a senha' : 'enter password'} autocomplete="off" spellcheck="false" />
@@ -144,3 +159,43 @@ const jsonLd = {
     <p class="article__back"><a class="textlink" href={lp(lang, '/writeups/')}>{t('back.writeups')}</a></p>
   </article>
 </Base>
+
+<style>
+  .gate__sub {
+    margin: 1.25rem 0 0.5rem;
+  }
+  .gate__sub-btn {
+    display: inline-block;
+    text-decoration: none;
+  }
+  .gate__sub-note {
+    margin: 0.6rem 0 0;
+    font-size: 0.85rem;
+    opacity: 0.7;
+  }
+  .gate__or {
+    position: relative;
+    text-align: center;
+    margin: 1.4rem 0 0.4rem;
+  }
+  .gate__or::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.15;
+  }
+  .gate__or span {
+    position: relative;
+    display: inline-block;
+    padding: 0 0.75rem;
+    background: var(--bg, #0b0b0f);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.55;
+  }
+</style>

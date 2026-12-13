@@ -12,7 +12,7 @@ credited: true
 date: 2026-11-26
 tags: ["mcp", "dns-rebinding", "fastmcp", "local-service", "cwe-350"]
 summary: "The codebadger MCP server (FastMCP over HTTP) didn't validate the Host/Origin header, so a web page the user visited could use DNS rebinding to reach the locally-bound server and invoke its tools. Fixed in 0.9.1-beta by enabling FastMCP host_origin_protection plus an MCP_ALLOWED_HOSTS allowlist."
-advisoryUrl: "https://github.com/advisories/GHSA-2crx-xvj7-vfvw"
+advisoryUrl: "https://github.com/qcri/codebadger/security/advisories/GHSA-2crx-xvj7-vfvw"
 draft: false
 ---
 

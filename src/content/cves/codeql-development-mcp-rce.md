@@ -2,7 +2,7 @@
 title: "Unauthenticated RCE in codeql-development-mcp-server via DNS rebinding"
 cve: "CVE-pending"
 ghsa: "GHSA-8xv3-m587-c5xw"
-vendor: "Nathan Randall"
+vendor: "GitHub Advanced Security"
 product: "codeql-development-mcp-server"
 cwe: ["CWE-346", "CWE-78"]
 cvss: "7.5"
@@ -12,7 +12,7 @@ credited: true
 date: 2026-11-25
 tags: ["mcp", "dns-rebinding", "cors", "rce", "local-service", "cwe-346"]
 summary: "In HTTP mode the MCP server enabled CORS with no Host-header validation, so a malicious web page could reach the locally-bound server through DNS rebinding and invoke codeql_database_create with an attacker-controlled --command — remote code execution on the developer's machine."
-advisoryUrl: "https://github.com/advisories/GHSA-8xv3-m587-c5xw"
+advisoryUrl: "https://github.com/advanced-security/codeql-development-mcp-server/security/advisories/GHSA-8xv3-m587-c5xw"
 draft: false
 ---
 

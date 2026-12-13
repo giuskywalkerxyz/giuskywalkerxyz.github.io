@@ -12,7 +12,7 @@ credited: true
 date: 2026-11-25
 tags: ["mcp", "cors", "cdp", "chrome", "local-service", "cwe-346"]
 summary: "The local control server returned Access-Control-Allow-Origin: * and accepted simple POST requests (text/plain, no preflight), and its /cdp WebSocket had the same gap — so any website the victim visited could drive their real Chrome over the DevTools Protocol and exfiltrate cookies and session data."
-advisoryUrl: "https://github.com/advisories/GHSA-pp29-g84f-8jvq"
+advisoryUrl: "https://github.com/nguyenvanhuy0612/browserctl/security/advisories/GHSA-pp29-g84f-8jvq"
 draft: false
 ---
 

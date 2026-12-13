@@ -10,8 +10,8 @@ export const SITE = {
   email: 'giuskywalker@pm.me',
   cnpj: '67.088.840/0001-29',
   // Web3Forms access key for the "Scope your pentest" form (inline submit, no mail client,
-  // keeps the e-mail hidden). Create one free at web3forms.com. Empty = fall back to mailto.
-  web3formsKey: '',
+  // keeps the e-mail hidden). Public by design. Empty = fall back to mailto.
+  web3formsKey: '41171f4c-00a5-40bf-befe-649dd80c316d',
   // Booking link (Cal.com / Calendly). Empty = "Book a call" falls back to an e-mail request.
   bookingUrl: 'https://cal.com/giullianoamaral',
   // Stripe Payment Link for the sealed-writeup subscription. Subscribers receive the

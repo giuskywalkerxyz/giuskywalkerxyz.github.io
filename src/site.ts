@@ -9,6 +9,9 @@ export const SITE = {
   location: 'Rio de Janeiro, Brazil',
   email: 'giuskywalker@pm.me',
   cnpj: '67.088.840/0001-29',
+  // Web3Forms access key for the "Scope your pentest" form (inline submit, no mail client,
+  // keeps the e-mail hidden). Create one free at web3forms.com. Empty = fall back to mailto.
+  web3formsKey: '',
   // Booking link (Cal.com / Calendly). Empty = "Book a call" falls back to an e-mail request.
   bookingUrl: 'https://cal.com/giullianoamaral',
   // Stripe Payment Link for the sealed-writeup subscription. Subscribers receive the

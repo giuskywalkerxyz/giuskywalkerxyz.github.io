@@ -299,6 +299,28 @@ h1 em, h2 em { color: var(--accent); }
 .badge--accent { color: var(--accent); border-color: currentColor; }
 .badge--solid { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
+/* CVSS score chip — filled, colour-coded by score band */
+.cvss {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  color: #fff;
+  white-space: nowrap;
+}
+.cvss::before { content: 'CVSS'; font-weight: 400; opacity: 0.65; }
+.cvss--low { background: var(--sev-low); }
+.cvss--med { background: var(--sev-med); }
+.cvss--high { background: var(--sev-high); }
+.cvss--crit { background: var(--sev-crit); }
+.cvss--none { background: var(--muted); }
+
 /* ---------- filter tabs ---------- */
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
 .tabs button {

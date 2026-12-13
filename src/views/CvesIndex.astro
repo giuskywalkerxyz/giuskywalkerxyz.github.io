@@ -6,7 +6,19 @@ import { langOf, lp } from '../i18n';
 
 const lang = langOf(Astro.url.pathname);
 const pt = lang === 'pt';
-const cves = (await getCollection('cves', (e) => !e.data.draft)).sort(byDateDesc);
+const cvssNum = (s?: string) => {
+  const n = s ? parseFloat(s) : NaN;
+  return Number.isNaN(n) ? -1 : n;
+};
+const cves = (await getCollection('cves', (e) => !e.data.draft)).sort((a, b) => {
+  const av = cvssNum(a.data.cvss);
+  const bv = cvssNum(b.data.cvss);
+  return bv !== av ? bv - av : byDateDesc(a, b);
+});
+const cvssTier = (s?: string) => {
+  const n = cvssNum(s);
+  return n < 0 ? 'none' : n >= 9 ? 'crit' : n >= 7 ? 'high' : n >= 4 ? 'med' : 'low';
+};
 ---
 <Base
   title={pt ? 'Divulgações' : 'Disclosures'}
@@ -36,6 +48,9 @@ const cves = (await getCollection('cves', (e) => !e.data.draft)).sort(byDateDesc
         <span class="row__date">{c.data.cve}</span>
         <div lang="en"><div class="row__title">{c.data.title}</div><p class="row__summary">{c.data.summary}</p></div>
         <div class="row__meta">
+          {c.data.cvss != null && (
+            <span class={`cvss cvss--${cvssTier(c.data.cvss)}`}>{c.data.cvss}</span>
+          )}
           <span class={`badge badge--${c.data.severity.toLowerCase()}`}>{c.data.severity}</span>
           <span class="tag">{c.data.vendor} / {c.data.product}</span>
           {c.data.cwe.slice(0, 1).map((w) => <span class="tag">{w}</span>)}

@@ -11,9 +11,9 @@ export const SITE = {
   // Booking link (Cal.com / Calendly). Empty = "Book a call" falls back to an e-mail request.
   bookingUrl: 'https://cal.com/giullianoamaral',
   // Stripe Payment Link for the sealed-writeup subscription. Subscribers receive the
-  // unlock password after checkout. Replace the placeholder with your real Payment Link.
-  // Empty string hides the Subscribe button and leaves only the password field.
-  subscribeUrl: 'https://buy.stripe.com/REPLACE_WITH_YOUR_PAYMENT_LINK',
+  // unlock password after checkout. Empty string hides the Subscribe button and leaves
+  // only the password field (set while the Stripe account is pending approval).
+  subscribeUrl: '',
 };
 
 export const SOCIALS = [

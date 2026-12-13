@@ -8,6 +8,7 @@ export const SITE = {
     'Giulliano Amaral — penetration tester and offensive security researcher. Web, API, Active Directory and AI/LLM security assessments, plus writeups and research.',
   location: 'Rio de Janeiro, Brazil',
   email: 'giuskywalker@pm.me',
+  cnpj: '67.088.840/0001-29',
   // Booking link (Cal.com / Calendly). Empty = "Book a call" falls back to an e-mail request.
   bookingUrl: 'https://cal.com/giullianoamaral',
   // Stripe Payment Link for the sealed-writeup subscription. Subscribers receive the

@@ -15,7 +15,7 @@
     "ai",
     "active"
   ],
-  "summary": "Active HTB box (Easy) — rooted. AI-native chain: Langflow AUTO_LOGIN + validate/code RCE in a container, a LiteLLM MCP connection-test endpoint that spawns a stdio command on the host, and root via an attacker-writable ONNX custom-operator library reloaded by a root service. A fine-tuned distilgpt2 'leaking' an SSH password is a decoy. The full chain is sealed (password-protected); reach out if you need access.",
+  "summary": "Active HackTheBox machine (Easy) — rooted. An AI/LLM-native attack chain from foothold to root. The full chain is sealed (password-protected); reach out if you need access.",
   "draft": false,
   "payload": {
     "v": 1,

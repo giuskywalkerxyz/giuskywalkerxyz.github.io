@@ -15,7 +15,7 @@
     "cve-2026-54121",
     "dcsync"
   ],
-  "summary": "Active HTB box (Medium) — rooted. Anonymous LDAP on the DomainDnsZones partition leaks a hidden TeamCity 2026.1.2 vhost, CVE-2026-63077 (XStream deser) gives RCE as svc_teamcity, a reversibly-'scrambled' VCS credential unscrambles to l.dustiness over WinRM, and CVE-2026-54121 'Certighost' forges a DC certificate → PKINIT as DC01$ → DCSync → root.",
+  "summary": "Active HackTheBox machine (Medium · Windows / Active Directory) — rooted. Full chain from initial foothold to Domain Admin. The writeup is sealed (password-protected) while the box is active; reach out if you need access.",
   "draft": false,
   "payload": {
     "v": 1,

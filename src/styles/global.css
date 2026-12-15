@@ -513,6 +513,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .prose blockquote { border-left: 2px solid var(--accent); margin-left: 0; padding: 4px 0 4px 18px; color: var(--ink-2); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 .prose img { border: 1px solid var(--line); border-radius: var(--radius); }
+.prose video { max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius); display: block; }
 .prose :not(pre) > code { font-family: var(--mono); font-size: 0.86em; background: var(--bg-2); border: 1px solid var(--line-2); padding: 1px 5px; border-radius: 3px; }
 .prose pre { font-family: var(--mono); font-size: 13.5px; line-height: 1.6; padding: 18px 20px; border-radius: var(--radius); border: 1px solid var(--line); overflow-x: auto; }
 .prose pre code { font-family: inherit; }

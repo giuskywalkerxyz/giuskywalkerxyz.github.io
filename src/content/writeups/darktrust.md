@@ -111,6 +111,28 @@ CVE-2026-88235 ("TrustFall") is an authorization failure in CBS / `TrustedInstal
 
 That's an arbitrary file **copy/move/delete as SYSTEM** (file *and* registry). crisprss's PoC drives the transformers directly: `poc.exe copy --src <s> --dst <d>`.
 
+Reversing `TrustedInstaller` / CBS shows exactly where that primitive lives:
+
+<figure>
+  <img src="/writeups/darktrust/icbssession10.png" alt="IDA view of the ICbsSession10 CBS Session COM interface" loading="lazy" />
+  <figcaption>The CBS <code>ICbsSession10</code> interface recovered in IDA — hosted by <code>TrustedInstaller</code> as LocalSystem, its launch/access ACL grants INTERACTIVE, and <code>CreateExternalTransformerExecutor</code> is the way in.</figcaption>
+</figure>
+
+<figure>
+  <img src="/writeups/darktrust/create-executor.png" alt="Decompiled CCbsTiSession::CreateExternalTransformerExecutor" loading="lazy" />
+  <figcaption><code>CCbsTiSession::CreateExternalTransformerExecutor</code> decompiled — a thin, feature-gated factory that hands the executor COM object back to the caller.</figcaption>
+</figure>
+
+<figure>
+  <img src="/writeups/darktrust/executor-vtable.png" alt="CCSIExternalTransformerExecutor COM vtable" loading="lazy" />
+  <figcaption>The <code>CCSIExternalTransformerExecutor</code> vtable: <code>Initialize</code> → <code>Install</code> → <code>Commit</code>/<code>Uninstall</code> is the transformer lifecycle the PoC drives.</figcaption>
+</figure>
+
+<figure>
+  <img src="/writeups/darktrust/install-decomp.png" alt="Decompiled CCSIExternalTransformerExecutor::Install" loading="lazy" />
+  <figcaption><code>CCSIExternalTransformerExecutor::Install</code> (source: <code>onecore\base\wcp\componentstore\com\externaltransformerexecutor.cpp</code>) only <em>queues</em> the caller's <code>CopyData</code> manifest; the arbitrary copy runs at <code>Commit</code> inside <code>TiWorker</code> as SYSTEM.</figcaption>
+</figure>
+
 Two implementation details that cost time:
 
 - **The PoC pre-checks the source with `GetFileAttributesW` as the caller.** sarah can't stat `C:\Users\Administrator\Desktop\root.txt`, so the unpatched PoC bails with *"source does not exist"* before it ever calls the COM object. Patch out that one client-side check and rebuild (mingw: `x86_64-w64-mingw32-gcc -municode poc.c -lole32 -loleaut32 -luuid`) — the actual read happens inside `TiWorker` as SYSTEM, which *can* read it.
@@ -126,6 +148,11 @@ rcs.exe sarah <sarah-password> \
 ```
 
 sarah's interactive token activates the CBS Session object, `TiWorker` (LocalSystem) copies the flag into world-readable `C:\Users\Public`, and `svc_web` reads it back over the NemesIIS channel. **Root.**
+
+<figure>
+  <video src="/writeups/darktrust/trustfall-lpe.mp4" controls muted loop playsinline preload="metadata"></video>
+  <figcaption>TrustFall end to end: an interactive logon as sarah activates the CBS <code>Session</code> object and <code>TiWorker</code> copies <code>root.txt</code> out of the Administrator desktop as SYSTEM.</figcaption>
+</figure>
 
 ## Lessons
 

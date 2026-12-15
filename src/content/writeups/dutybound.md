@@ -1,6 +1,7 @@
 ---
 title: "HackTheBox — Dutybound"
 machine: "Dutybound"
+image: /machines/dutybound.png
 platform: "HackTheBox"
 difficulty: "Medium"
 os: "Linux (Ubuntu)"

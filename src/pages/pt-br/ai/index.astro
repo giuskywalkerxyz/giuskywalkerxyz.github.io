@@ -1,4 +1,17 @@
 ---
-import View from '../../../views/AiIndex.astro';
+// A listagem de segurança de IA agora faz parte de /writeups (filtre pela
+// plataforma Arkx). Redireciona o índice antigo; os writeups /pt-br/ai/<slug> continuam existindo.
 ---
-<View />
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/pt-br/writeups/" />
+    <link rel="canonical" href="/pt-br/writeups/" />
+    <meta name="robots" content="noindex" />
+    <title>Writeups</title>
+  </head>
+  <body>
+    <p>Movido para <a href="/pt-br/writeups/">/pt-br/writeups/</a>.</p>
+  </body>
+</html>

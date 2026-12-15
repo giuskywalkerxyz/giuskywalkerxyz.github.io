@@ -14,6 +14,7 @@ const writeups = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     summary: z.string(),
+    image: z.string().optional(),   // HTB machine avatar, e.g. /machines/<slug>.png
     repo: z.string().url().optional(),
     draft: z.boolean().default(false),
   }),
@@ -34,6 +35,7 @@ const protectedWriteups = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     summary: z.string(),
+    image: z.string().optional(),   // HTB machine avatar, e.g. /machines/<slug>.png
     // Public, non-spoiler preview paragraphs rendered as static HTML above the
     // unlock gate. Indexable by search engines so sealed pages can still rank;
     // must NOT contain the solution for an active machine.

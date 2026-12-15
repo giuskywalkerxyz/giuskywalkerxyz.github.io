@@ -1,6 +1,7 @@
 ---
 title: "HackTheBox — Stream"
 machine: "Stream"
+image: /machines/stream.png
 platform: "HackTheBox"
 difficulty: "Medium"
 os: "Linux (Ubuntu 24.04)"

@@ -321,6 +321,25 @@ h1 em, h2 em { color: var(--accent); }
 .cvss--crit { background: var(--sev-crit); }
 .cvss--none { background: var(--muted); }
 
+/* Platform / vendor badge on writeup rows (HackTheBox, Arkx, TryHackMe…) */
+.vendor {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+  padding: 5px 8px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+.vendor--hackthebox { color: #4a6b2a; }
+.vendor--arkx { color: #6e4a30; }
+.vendor--tryhackme { color: #a4502a; }
+.vendor--portswigger { color: #8c6a1f; }
+
 /* ---------- filter tabs ---------- */
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
 .tabs button {
@@ -467,6 +486,22 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .article__head h1 { font-size: clamp(38px, 5.4vw, 60px); }
 .article__meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
 .article__back { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+/* HackTheBox machine avatar in the writeup header */
+.machinehead { display: flex; align-items: center; gap: 20px; }
+.machinehead__text { min-width: 0; }
+.machinehead__avatar {
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+  background: var(--paper-2, #e7e3da);
+}
+@media (max-width: 560px) {
+  .machinehead { gap: 14px; }
+  .machinehead__avatar { width: 64px; height: 64px; }
+}
 
 .prose { font-size: 17px; line-height: 1.75; overflow-wrap: break-word; }
 .prose > :first-child { margin-top: 0; }

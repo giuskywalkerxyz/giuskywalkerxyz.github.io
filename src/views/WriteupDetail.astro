@@ -45,17 +45,32 @@ const jsonLd = {
   </Fragment>
   <article class="article">
     <header class="article__head">
-      <p class="kicker">{d.platform.toLowerCase()} · writeup{kind === 'protected' ? (pt ? ' · selado' : ' · sealed') : ''}</p>
-      <h1>{d.machine}</h1>
-      <div class="article__meta">
-        <span class={diffClass}>{d.difficulty}</span>
-        <span class="tag">{d.os}</span>
-        {d.season && <span class="tag">{d.season}</span>}
-        {d.points && <span class="tag">+{d.points} pts</span>}
-        <span class="tag">{fmtDate(d.date, lang)}</span>
-        {kind === 'protected'
-          ? <span class="badge badge--solid">{pt ? 'ativa · selado' : 'active · sealed'}</span>
-          : <span class="tag">{pt ? 'aposentada' : 'retired'}</span>}
+      <div class="machinehead">
+        {d.image && (
+          <img
+            class="machinehead__avatar"
+            src={d.image}
+            alt={`${d.machine} — HackTheBox machine`}
+            width="88"
+            height="88"
+            loading="eager"
+            decoding="async"
+          />
+        )}
+        <div class="machinehead__text">
+          <p class="kicker">{d.platform.toLowerCase()} · writeup{kind === 'protected' ? (pt ? ' · selado' : ' · sealed') : ''}</p>
+          <h1>{d.machine}</h1>
+          <div class="article__meta">
+            <span class={diffClass}>{d.difficulty}</span>
+            <span class="tag">{d.os}</span>
+            {d.season && <span class="tag">{d.season}</span>}
+            {d.points && <span class="tag">+{d.points} pts</span>}
+            <span class="tag">{fmtDate(d.date, lang)}</span>
+            {kind === 'protected'
+              ? <span class="badge badge--solid">{pt ? 'ativa · selado' : 'active · sealed'}</span>
+              : <span class="tag">{pt ? 'aposentada' : 'retired'}</span>}
+          </div>
+        </div>
       </div>
     </header>
 

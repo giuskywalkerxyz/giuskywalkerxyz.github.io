@@ -1,6 +1,7 @@
 ---
 title: "HackTheBox — Touch"
 machine: "Touch"
+image: /machines/touch.png
 platform: "HackTheBox"
 difficulty: "Medium"
 os: "Windows"

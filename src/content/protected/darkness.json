@@ -17,6 +17,7 @@
   ],
   "summary": "Active HackTheBox machine (Medium · Windows / Active Directory) — rooted. Full chain from initial foothold to Domain Admin. The writeup is sealed (password-protected) while the box is active; reach out if you need access.",
   "draft": false,
+  "image": "/machines/darkness.png",
   "preview": [
     "Darkness is a Medium-difficulty Windows machine on HackTheBox, set in an Active Directory environment running on a modern Windows Server domain controller.",
     "This writeup walks the full path from an unauthenticated foothold to Domain Admin: enumerating the domain, landing an initial foothold on an exposed service, recovering and reusing credentials, moving laterally over remote management, and a privilege-escalation chain that ends in full control of the domain controller.",

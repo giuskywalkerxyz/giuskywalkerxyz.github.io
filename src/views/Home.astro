@@ -115,7 +115,7 @@ const c = pt
 
 
 const htbRows = writeups.slice(0, 3).map((w) => ({ href: lp(lang, `/writeups/${w.id}/`), date: w.data.date, title: w.data.machine, summary: w.data.summary, tags: [w.data.platform, w.data.difficulty, w.locked ? c.sealed : c.retired] }));
-const aiRows = ai.slice(0, 2).map((w) => ({ href: lp(lang, `/ai/${w.id}/`), date: w.data.date, title: w.data.title, summary: w.data.summary, tags: [pt ? 'IA/LLM' : 'AI/LLM', w.data.severity] }));
+const aiRows = ai.slice(0, 2).map((w) => ({ href: lp(lang, `/ai/${w.id}/`), date: w.data.date, title: w.data.title.replace(/^Arkx — /, ''), summary: w.data.summary, tags: [w.data.platform || 'Arkx', pt ? 'IA/LLM' : 'AI/LLM', w.data.severity] }));
 const latest = [...htbRows, ...aiRows].sort((a, b) => +b.date - +a.date || a.title.localeCompare(b.title));
 ---
 <Base active="home">

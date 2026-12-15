@@ -1,6 +1,7 @@
 ---
 title: "HackTheBox — Management"
 machine: "Management"
+image: /machines/management.png
 platform: "HackTheBox"
 difficulty: "Easy"
 os: "Linux"

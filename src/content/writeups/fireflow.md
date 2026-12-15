@@ -1,6 +1,7 @@
 ---
 title: "HackTheBox — Fireflow"
 machine: "Fireflow"
+image: /machines/fireflow.png
 platform: "HackTheBox"
 difficulty: "Medium"
 os: "Linux (k3s)"

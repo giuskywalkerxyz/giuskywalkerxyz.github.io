@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 export const prerender = true;
 
 // Static top-level pages (mirrored under /pt-br/).
-const STATIC = ['', 'pentest/', 'writeups/', 'ai/', 'articles/', 'certs/', 'about/', 'cves/'];
+const STATIC = ['', 'pentest/', 'writeups/', 'articles/', 'certs/', 'about/', 'cves/'];
 
 function iso(d?: Date) {
   return (d ? new Date(d) : new Date()).toISOString().split('T')[0];

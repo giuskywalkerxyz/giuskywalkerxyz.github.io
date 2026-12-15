@@ -1,6 +1,7 @@
 ---
 title: "HackTheBox — Takeoff"
 machine: "Takeoff"
+image: /machines/takeoff.png
 platform: "HackTheBox"
 difficulty: "Medium"
 os: "Linux (Debian 13)"

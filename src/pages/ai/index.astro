@@ -1,4 +1,17 @@
 ---
-import View from '../../views/AiIndex.astro';
+// The AI-security listing is now folded into /writeups (filter by the Arkx
+// platform). Redirect the old index; individual /ai/<slug> writeups still exist.
 ---
-<View />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/writeups/" />
+    <link rel="canonical" href="/writeups/" />
+    <meta name="robots" content="noindex" />
+    <title>Writeups</title>
+  </head>
+  <body>
+    <p>Moved to <a href="/writeups/">/writeups/</a>.</p>
+  </body>
+</html>

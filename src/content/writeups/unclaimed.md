@@ -1,6 +1,7 @@
 ---
 title: "HackTheBox — Unclaimed"
 machine: "Unclaimed"
+image: /machines/unclaimed.png
 platform: "HackTheBox"
 difficulty: "Medium"
 os: "Windows (Server 2025 / Build 26100)"

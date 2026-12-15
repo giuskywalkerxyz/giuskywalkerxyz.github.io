@@ -1,6 +1,7 @@
 ---
 title: "HackTheBox — DarkTrust"
 machine: "DarkTrust"
+image: /machines/darktrust.png
 platform: "HackTheBox"
 difficulty: "Medium"
 os: "Windows Server 2025"

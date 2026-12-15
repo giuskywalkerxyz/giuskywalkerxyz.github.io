@@ -1,63 +1,116 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { byDateDesc } from '../lib/sortByDate';
 import { fmtDate, langOf, lp } from '../i18n';
 
 const lang = langOf(Astro.url.pathname);
 const pt = lang === 'pt';
-const pub = (await getCollection('writeups', (e) => !e.data.draft)).map((e) => ({ ...e, locked: false }));
-const prot = (await getCollection('protectedWriteups', (e) => !e.data.draft)).map((e) => ({ ...e, locked: true }));
-const all = [...pub, ...prot].sort(byDateDesc);
+
+type Item = {
+  id: string;
+  href: string;
+  vendor: string;
+  vslug: string;
+  date: Date;
+  title: string;
+  summary: string;
+  type: 'htb' | 'ai';
+  locked?: boolean;
+  data: any;
+};
+const vslugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+const pub = (await getCollection('writeups', (e) => !e.data.draft)).map((e): Item => ({
+  id: e.id, href: `/writeups/${e.id}/`, vendor: e.data.platform || 'HackTheBox',
+  vslug: vslugify(e.data.platform || 'HackTheBox'), date: e.data.date,
+  title: e.data.machine, summary: e.data.summary, type: 'htb', locked: false, data: e.data,
+}));
+const prot = (await getCollection('protectedWriteups', (e) => !e.data.draft)).map((e): Item => ({
+  id: e.id, href: `/writeups/${e.id}/`, vendor: e.data.platform || 'HackTheBox',
+  vslug: vslugify(e.data.platform || 'HackTheBox'), date: e.data.date,
+  title: e.data.machine, summary: e.data.summary, type: 'htb', locked: true, data: e.data,
+}));
+const ai = (await getCollection('ai', (e) => !e.data.draft)).map((e): Item => ({
+  id: e.id, href: `/ai/${e.id}/`, vendor: e.data.platform || 'Arkx',
+  vslug: vslugify(e.data.platform || 'Arkx'), date: e.data.date,
+  title: e.data.title.replace(/^Arkx — /, ''), summary: e.data.summary, type: 'ai', data: e.data,
+}));
+
+const all = [...pub, ...prot, ...ai].sort(
+  (a, b) => b.date.valueOf() - a.date.valueOf() || a.id.localeCompare(b.id),
+);
+
+// Vendors present, most entries first — drives the filter tabs.
+const counts = new Map<string, { vendor: string; vslug: string; n: number }>();
+for (const it of all) {
+  const c = counts.get(it.vslug) || { vendor: it.vendor, vslug: it.vslug, n: 0 };
+  c.n++; counts.set(it.vslug, c);
+}
+const vendors = [...counts.values()].sort((a, b) => b.n - a.n);
 ---
 <Base
   title="Writeups"
   active="writeups"
   description={pt
-    ? 'Writeups do HackTheBox. Máquinas aposentadas são públicas; máquinas ativas ficam seladas até serem aposentadas.'
-    : 'HackTheBox writeups. Retired machines are public; active machines are sealed until they retire.'}
+    ? 'Writeups de CTF por plataforma — HackTheBox, Arkx e outros. Máquinas aposentadas são públicas; máquinas ativas ficam seladas até serem aposentadas.'
+    : 'CTF writeups across platforms — HackTheBox, Arkx and more. Retired machines are public; active machines are sealed until they retire.'}
 >
   <header class="pagehead">
     <p class="kicker">ls -t writeups/</p>
     {pt ? (
       <>
-        <h1><em>Writeups</em> de máquinas</h1>
+        <h1><em>Writeups</em> de CTF</h1>
         <p class="lede">
-          Cadeias de ataque completas do HackTheBox. Máquinas aposentadas são públicas. Writeups de máquinas
-          ativas ficam selados (AES-256-GCM, decifrados no navegador), porque a própria cadeia é o spoiler.
-          Os writeups estão em inglês. Para labs de exploração de agentes de IA, veja <a class="textlink" href={lp(lang, '/ai/')}>segurança de IA</a>.
+          Cadeias de ataque completas de desafios de CTF — máquinas do HackTheBox e labs de exploração
+          de agentes de IA (Arkx), com a plataforma destacada em cada entrada. Máquinas aposentadas são
+          públicas; writeups de máquinas ativas ficam selados (AES-256-GCM, decifrados no navegador),
+          porque a própria cadeia é o spoiler. Os writeups estão em inglês.
         </p>
       </>
     ) : (
       <>
-        <h1>Machine <em>writeups</em></h1>
+        <h1>CTF <em>writeups</em></h1>
         <p class="lede">
-          End-to-end attack chains from HackTheBox. Retired machines are public. Writeups for
-          active-season machines are sealed (AES-256-GCM, decrypted in the browser) because the chain
-          itself is the spoiler. For AI agent exploitation labs, see <a class="textlink" href="/ai/">AI security</a>.
+          End-to-end attack chains from CTF challenges — HackTheBox machines and AI agent exploitation
+          labs (Arkx), with the platform called out on each entry. Retired machines are public; writeups
+          for active-season machines are sealed (AES-256-GCM, decrypted in the browser) because the
+          chain itself is the spoiler.
         </p>
       </>
     )}
   </header>
 
-  <div class="tabs" role="group" aria-label={pt ? 'Filtrar writeups' : 'Filter writeups'}>
+  <div class="tabs" role="group" aria-label={pt ? 'Filtrar por plataforma' : 'Filter by platform'}>
     <button type="button" data-f="all" aria-pressed="true">{pt ? 'Todos' : 'All'} · {all.length}</button>
-    <button type="button" data-f="open" aria-pressed="false">{pt ? 'Aposentadas' : 'Retired'} · {pub.length}</button>
-    <button type="button" data-f="sealed" aria-pressed="false">{pt ? 'Ativas, seladas' : 'Active, sealed'} · {prot.length}</button>
+    {vendors.map((v) => (
+      <button type="button" data-f={v.vslug} aria-pressed="false">{v.vendor} · {v.n}</button>
+    ))}
   </div>
 
   <div class="rows" id="wu-rows">
     {all.map((w) => (
-      <a class="row" href={lp(lang, `/writeups/${w.id}/`)} data-k={w.locked ? 'sealed' : 'open'}>
-        <span class="row__date">{fmtDate(w.data.date, lang)}</span>
+      <a class="row" href={lp(lang, w.href)} data-k={w.vslug}>
+        <span class="row__date">{fmtDate(w.date, lang)}</span>
         <div lang="en">
-          <div class="row__title">{w.data.machine}</div>
-          <p class="row__summary">{w.data.summary}</p>
+          <div class="row__title">{w.title}</div>
+          <p class="row__summary">{w.summary}</p>
         </div>
         <div class="row__meta">
-          <span class={`badge badge--${w.data.difficulty.toLowerCase()}`}>{w.data.difficulty}</span>
-          <span class="tag">{w.data.os}</span>
-          {w.locked ? <span class="badge badge--solid">{pt ? 'selado' : 'sealed'}</span> : <span class="tag">{pt ? 'aposentada' : 'retired'}</span>}
+          <span class={`vendor vendor--${w.vslug}`}>{w.vendor}</span>
+          {w.type === 'htb' ? (
+            <>
+              <span class={`badge badge--${w.data.difficulty.toLowerCase()}`}>{w.data.difficulty}</span>
+              <span class="tag">{w.data.os}</span>
+              {w.locked
+                ? <span class="badge badge--solid">{pt ? 'selado' : 'sealed'}</span>
+                : <span class="tag">{pt ? 'aposentada' : 'retired'}</span>}
+            </>
+          ) : (
+            <>
+              <span class={`badge badge--${w.data.severity.toLowerCase()}`}>{w.data.severity}</span>
+              <span class="tag">{w.data.vuln}</span>
+            </>
+          )}
         </div>
       </a>
     ))}

@@ -10,7 +10,7 @@ const pt = lang === 'pt';
 const { Content } = await render(entry);
 const d = entry.data;
 ---
-<Base title={d.title} active="ai" description={d.summary}>
+<Base title={d.title} active="writeups" description={d.summary}>
   <article class="article">
     <header class="article__head">
       <p class="kicker">{d.platform.toLowerCase()} · {d.track.toLowerCase()} · {d.level.toLowerCase()}</p>
@@ -43,6 +43,6 @@ const d = entry.data;
       )}
       <Content />
     </div>
-    <p class="article__back"><a class="textlink" href={lp(lang, '/ai/')}>{t('back.ai')}</a></p>
+    <p class="article__back"><a class="textlink" href={lp(lang, '/writeups/')}>{t('back.writeups')}</a></p>
   </article>
 </Base>

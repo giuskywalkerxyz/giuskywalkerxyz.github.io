@@ -19,7 +19,7 @@ export const SITE = {
   // Stripe Payment Link for the sealed-writeup subscription. Subscribers receive the
   // unlock password after checkout. Empty string hides the Subscribe button and leaves
   // only the password field (set while the Stripe account is pending approval).
-  subscribeUrl: '',
+  subscribeUrl: 'https://buy.stripe.com/eVq4gBfrsdoS5bv0aU2Nq00',
 };
 
 export const SOCIALS = [

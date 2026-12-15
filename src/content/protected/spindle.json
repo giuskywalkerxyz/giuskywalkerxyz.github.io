@@ -17,6 +17,11 @@
   ],
   "summary": "Active HackTheBox machine (Easy) — rooted. An AI/LLM-native attack chain from foothold to root. The full chain is sealed (password-protected); reach out if you need access.",
   "draft": false,
+  "preview": [
+    "Spindle is an Easy-difficulty HackTheBox machine with an AI/LLM-native theme, built around modern machine-learning tooling and web services.",
+    "This writeup covers enumeration of the exposed application stack, gaining an initial foothold through an application-layer weakness, and a privilege-escalation path to root — plus a deliberate decoy designed to send you down the wrong track.",
+    "Skills exercised: web and application exploitation, working with AI/LLM and MLOps components, and Linux privilege escalation. Because the box is still active, the detailed chain, commands, and flags are sealed below — subscribe or enter the access password to read the complete walkthrough."
+  ],
   "payload": {
     "v": 1,
     "kdf": "PBKDF2-SHA256",

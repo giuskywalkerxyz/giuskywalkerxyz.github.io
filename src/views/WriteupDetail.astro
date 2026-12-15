@@ -63,6 +63,12 @@ const jsonLd = {
 
     {Content && <div class="prose" lang="en"><Content /></div>}
 
+    {kind === 'protected' && d.preview.length > 0 && (
+      <section class="prose writeup-preview" lang="en">
+        {d.preview.map((para: string) => <p>{para}</p>)}
+      </section>
+    )}
+
     {kind === 'protected' && (
       <>
         <section id="gate" class="gate">

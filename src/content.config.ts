@@ -34,6 +34,10 @@ const protectedWriteups = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).default([]),
     summary: z.string(),
+    // Public, non-spoiler preview paragraphs rendered as static HTML above the
+    // unlock gate. Indexable by search engines so sealed pages can still rank;
+    // must NOT contain the solution for an active machine.
+    preview: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     payload: z.object({
       v: z.number(),

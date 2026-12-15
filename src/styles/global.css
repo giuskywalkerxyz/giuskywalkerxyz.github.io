@@ -532,7 +532,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 .specs a { color: var(--accent); word-break: break-all; }
 
 /* ---------- sealed writeups ---------- */
-.gate { max-width: 520px; margin: 24px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
+.gate { margin: 24px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; }
 .gate h2 { font-size: 32px; }
 .gate p { color: var(--ink-2); font-size: 15px; }
 .gate__file { font-family: var(--mono); font-size: 12.5px; border: 1px dashed var(--line); border-radius: var(--radius); padding: 12px 14px; margin: 18px 0; }

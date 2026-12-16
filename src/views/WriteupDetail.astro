@@ -84,21 +84,21 @@ const jsonLd = {
       </section>
     )}
 
-    {kind === 'protected' && d.pdf && (
+    {kind === 'protected' && d.cert && (
       <section class="cert">
         <p class="kicker">{pt ? 'comprovante de conclusão' : 'proof of completion'}</p>
         <h2>{pt ? `${d.machine} — certificado do Pro Lab` : `${d.machine} — Pro Lab certificate`}</h2>
         <p class="cert__lead">
           {pt
-            ? `O laboratório foi concluído com todas as flags capturadas. Abaixo está o certificado de conclusão do ${d.machine} Pro Lab (PDF, uma página), seguido do writeup selado: a cadeia completa, os comandos e as capturas de tela ficam cifrados até você desbloquear com a senha de acesso.`
-            : `The lab is done, every flag captured. Below is the ${d.machine} Pro Lab completion certificate (PDF, one page) — followed by the sealed writeup: the full chain, every command and all screenshots stay encrypted until you unlock it with the access password.`}
+            ? `O laboratório foi concluído com todas as flags capturadas. Abaixo está o certificado de conclusão do ${d.machine} Pro Lab, seguido do writeup selado: a cadeia completa, os comandos e as capturas de tela ficam cifrados até você desbloquear com a senha de acesso.`
+            : `The lab is done, every flag captured. Below is the ${d.machine} Pro Lab completion certificate — followed by the sealed writeup: the full chain, every command and all screenshots stay encrypted until you unlock it with the access password.`}
         </p>
-        <div class="cert__frame">
-          <iframe src={d.pdf} title={`${d.machine} Pro Lab certificate (PDF)`} loading="lazy"></iframe>
-        </div>
+        <a class="cert__frame" href={d.cert} target="_blank" rel="noopener noreferrer" aria-label={`${d.machine} Pro Lab certificate — open full size`}>
+          <img src={d.cert} alt={`${d.machine} Pro Lab completion certificate`} width="2339" height="1654" loading="lazy" decoding="async" />
+        </a>
         <p class="cert__meta">
-          <a href={d.pdf} target="_blank" rel="noopener noreferrer">{d.machine}.pdf ↗</a>
-          <span>{pt ? 'abra em nova aba se o visualizador não carregar' : 'open in a new tab if the viewer does not load'}</span>
+          <a href={d.cert} target="_blank" rel="noopener noreferrer">{d.machine} certificate ↗</a>
+          <span>{pt ? 'clique para abrir em tamanho real' : 'click to open full size'}</span>
         </p>
       </section>
     )}

@@ -36,6 +36,7 @@ const protectedWriteups = defineCollection({
     tags: z.array(z.string()).default([]),
     summary: z.string(),
     image: z.string().optional(),   // HTB machine avatar, e.g. /machines/<slug>.png
+    pdf: z.string().optional(),     // optional proof-of-completion PDF embedded right before the gate
     // Public, non-spoiler preview paragraphs rendered as static HTML above the
     // unlock gate. Indexable by search engines so sealed pages can still rank;
     // must NOT contain the solution for an active machine.

@@ -28,7 +28,7 @@ export async function GET(context: APIContext) {
   const push = async (name: 'writeups' | 'protectedWriteups' | 'ai' | 'articles' | 'cves', base: string) => {
     const entries = await getCollection(name as any, (e: any) => !e.data.draft);
     for (const e of entries) {
-      const lm = iso((e as any).data.date);
+      const lm = iso();
       add(`${base}/${e.id}/`, lm);
       add(`pt-br/${base}/${e.id}/`, lm);
     }

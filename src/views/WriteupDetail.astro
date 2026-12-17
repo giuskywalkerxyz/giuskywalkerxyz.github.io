@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { SITE } from '../site';
 import { fmtDate, langOf, lp, useT } from '../i18n';
 
@@ -13,24 +13,39 @@ const diffClass = `badge badge--${d.difficulty.toLowerCase()}`;
 const Content = kind === 'public' ? (await render(entry)).Content : null;
 
 const published = new Date(d.date).toISOString();
+const modified = new Date().toISOString();
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
-const pageTitle = `HackTheBox ${d.machine} — Writeup`;
+const isProLab = d.platform === 'HackTheBox Pro Lab';
+const pageTitle = `${d.machine} ${isProLab ? 'Pro Lab ' : ''}Writeup — HackTheBox`;
+const metaDescription = `HackTheBox ${d.machine}${isProLab ? ' Pro Lab' : ''} writeup by ${SITE.name}: ${d.summary}`;
+const seoKeywords = ['HackTheBox', 'HackTheBox writeup', d.machine, `${d.machine} writeup`, 'writeup', d.os, d.difficulty, ...(d.tags || [])].join(', ');
+const [publicWriteups, protectedWriteups] = await Promise.all([
+  getCollection('writeups', (e: any) => !e.data.draft),
+  getCollection('protectedWriteups', (e: any) => !e.data.draft),
+]);
+const related = [...publicWriteups, ...protectedWriteups]
+  .filter((e: any) => e.id !== entry.id)
+  .sort((a: any, b: any) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf())
+  .slice(0, 4)
+  .map((e: any) => ({ id: e.id, machine: e.data.machine, difficulty: e.data.difficulty }));
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
   headline: pageTitle,
   name: pageTitle,
-  description: d.summary,
+  description: metaDescription,
+  abstract: d.summary,
   datePublished: published,
-  dateModified: published,
+  dateModified: modified,
   inLanguage: lang === 'pt' ? 'pt-BR' : 'en',
   url: canonicalUrl,
   mainEntityOfPage: canonicalUrl,
   image: new URL('/og-image.png', Astro.site).href,
-  keywords: ['HackTheBox', d.machine, 'writeup', d.os, d.difficulty, ...(d.tags || [])].join(', '),
+  keywords: seoKeywords,
   articleSection: 'HackTheBox Writeups',
   author: { '@type': 'Person', name: SITE.name, url: new URL('/', Astro.site).href },
   publisher: { '@type': 'Person', name: SITE.name, url: new URL('/', Astro.site).href },
+  isAccessibleForFree: kind !== 'protected',
   about: {
     '@type': 'SoftwareApplication',
     name: `HackTheBox ${d.machine}`,
@@ -38,10 +53,22 @@ const jsonLd = {
     operatingSystem: d.os,
   },
 };
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Writeups', item: new URL('/writeups/', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: pageTitle, item: canonicalUrl },
+  ],
+};
 ---
-<Base title={pageTitle} active="writeups" description={d.summary} type="article" publishedTime={published}>
+<Base title={pageTitle} active="writeups" description={metaDescription} type="article" publishedTime={published} modifiedTime={modified}>
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+    <meta name="keywords" content={seoKeywords} />
+    {(d.tags || []).map((tag: string) => <meta property="article:tag" content={tag} />)}
   </Fragment>
   <article class="article">
     <header class="article__head">
@@ -73,6 +100,11 @@ const jsonLd = {
         </div>
       </div>
     </header>
+
+    <section class="writeup-facts">
+      <p><strong>{d.machine}</strong> is {/^[aeiou]/i.test(d.difficulty) ? 'an' : 'a'} {d.difficulty.toLowerCase()} {d.os} machine on {d.platform}. This writeup by {SITE.name} covers the full attack chain from reconnaissance to root, with commands, screenshots and the captured flags.</p>
+      {d.tags && d.tags.length > 0 && <p class="writeup-facts__tags">{d.tags.join(' · ')}</p>}
+    </section>
 
     {pt && kind === 'public' && <p class="notice">{t('en.only')}</p>}
 
@@ -194,6 +226,17 @@ const jsonLd = {
           })();
         </script>
       </>
+    )}
+
+    {related.length > 0 && (
+      <section class="related">
+        <h2>{pt ? 'Mais writeups HackTheBox' : 'More HackTheBox writeups'}</h2>
+        <ul>
+          {related.map((r: any) => (
+            <li><a href={lp(lang, `/writeups/${r.id}/`)}>{r.machine} — {r.difficulty}</a></li>
+          ))}
+        </ul>
+      </section>
     )}
 
     <p class="article__back"><a class="textlink" href={lp(lang, '/writeups/')}>{t('back.writeups')}</a></p>

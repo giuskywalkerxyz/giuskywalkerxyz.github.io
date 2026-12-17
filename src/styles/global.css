@@ -571,3 +571,12 @@ fieldset.field { border: 0; margin: 0; padding: 0; }
 @media (max-width: 720px) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__grid > :first-child { grid-column: 1 / -1; } }
 
 .empty { font-family: var(--mono); font-size: 13px; color: var(--muted); padding: 20px 0; border-bottom: 1px solid var(--line); }
+
+.writeup-facts { margin: 0 0 28px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink-2); font-size: 15px; line-height: 1.6; }
+.writeup-facts p { margin: 0; }
+.writeup-facts__tags { margin-top: 8px !important; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.related { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
+.related h2 { font-family: var(--serif); font-size: 28px; margin: 0 0 12px; }
+.related ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-family: var(--mono); font-size: 13px; }
+.related a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.related a:hover { color: var(--accent); text-decoration-color: var(--accent); }

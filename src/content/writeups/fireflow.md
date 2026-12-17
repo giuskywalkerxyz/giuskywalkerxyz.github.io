@@ -6,7 +6,7 @@ platform: "HackTheBox"
 difficulty: "Medium"
 os: "Linux (k3s)"
 season: "Season 12"
-date: 2026-10-27
+date: "2026-06-23"
 tags: ["kubernetes", "langflow", "mcp", "jwt", "cve-2026-33017"]
 summary: "An AI-native chain: leaked Langflow flow → unauth RCE → an alg:none JWT on an MCP server → code exec in a pod → a permissive k8s nodes/proxy ClusterRole → root on the host."
 repo: "https://github.com/giuskywalkerxyz/htb-writeups-retired/tree/main/Fireflow"

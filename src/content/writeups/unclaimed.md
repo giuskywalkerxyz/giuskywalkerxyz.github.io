@@ -7,7 +7,7 @@ difficulty: "Medium"
 os: "Windows (Server 2025 / Build 26100)"
 season: "Season 12"
 points: 30
-date: 2026-11-08
+date: "2026-11-07"
 tags: ["windows", "server-2025", "llm", "prompt-injection", "mssql", "xp-cmdshell", "sebackupprivilege", "privilege-escalation"]
 summary: "An LLM text-to-SQL chatbot leaks its own operator override, turning read-only queries into arbitrary SQL; impersonate a sysadmin login, enable xp_cmdshell for a shell as the SQL service account, then decrypt a SQL Agent proxy credential (via the Service Master Key, with a LEN->DATALENGTH fix) to reach a Backup Operators account and read root through SeBackupPrivilege."
 repo: "https://github.com/giuskywalkerxyz/htb-writeups-retired/tree/main/Unclaimed"

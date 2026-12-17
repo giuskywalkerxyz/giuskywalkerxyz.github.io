@@ -7,7 +7,7 @@ difficulty: "Medium"
 os: "Linux (Ubuntu)"
 season: "Season 12"
 points: 30
-date: 2026-10-27
+date: "2026-10-24"
 tags: ["linux", "postgresql", "sqli", "rce", "x11", "systemd", "privilege-escalation"]
 summary: "A self-checkout kiosk app: a strict boarding-pass (BCBP) parser becomes a SQLi error oracle into PostgreSQL, pg_execute_server_program turns COPY FROM PROGRAM into RCE, an open X11 display pivots via keystroke injection, and a root systemd .path unit with an injectable eval gives root."
 repo: "https://github.com/giuskywalkerxyz/htb-writeups-retired/tree/main/Dutybound"

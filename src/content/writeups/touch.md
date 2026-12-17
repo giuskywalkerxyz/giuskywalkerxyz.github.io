@@ -7,7 +7,7 @@ difficulty: "Medium"
 os: "Windows"
 season: "Season 12"
 points: 20
-date: 2026-10-27
+date: "2026-10-03"
 tags: ["windows", "kiosk", "rdp", "mysql", "udf", "privilege-escalation"]
 summary: "A 'Nexion DeviceHub' kiosk: the status API leaks the device serial (the default password), the dashboard hands over RDP creds, a kiosk breakout drops a shell, and MySQL root creds on disk turn File_priv into SYSTEM via a UDF."
 repo: "https://github.com/giuskywalkerxyz/htb-writeups-retired/tree/main/Touch"

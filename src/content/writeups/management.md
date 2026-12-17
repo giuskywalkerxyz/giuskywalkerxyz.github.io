@@ -6,7 +6,7 @@ platform: "HackTheBox"
 difficulty: "Easy"
 os: "Linux"
 season: "Season 12"
-date: 2026-10-26
+date: "2026-09-12"
 tags: ["openam", "glpi", "libsodium", "rdiff-backup", "cve-2026-33439"]
 summary: "OpenAM SSO RCE → GLPI DB creds decrypted with the on-disk libsodium key → SSH as owen → a sudo rdiff-backup --remote-schema injection for root."
 repo: "https://github.com/giuskywalkerxyz/htb-writeups-retired/tree/main/Management"

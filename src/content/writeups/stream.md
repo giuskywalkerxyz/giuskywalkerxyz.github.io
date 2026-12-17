@@ -7,7 +7,7 @@ difficulty: "Medium"
 os: "Linux (Ubuntu 24.04)"
 season: "Season 12"
 points: 30
-date: 2026-10-27
+date: "2026-10-10"
 tags: ["linux", "spring-boot", "xxe", "clickhouse", "kafka", "kopia", "systemd", "privilege-escalation"]
 summary: "An airport AIDX stack: a Spring Boot heap dump leaks ClickHouse creds, an XXE in the XML ingest path reads more credentials, a Kopia backup repo coughs up the ClickHouse default password, and a root DLQ-draining service runs a Python file you can overwrite via ClickHouse's file() — root."
 repo: "https://github.com/giuskywalkerxyz/htb-writeups-retired/tree/main/Stream"

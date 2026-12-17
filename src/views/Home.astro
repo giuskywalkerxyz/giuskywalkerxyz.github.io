@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import AttackGraph from '../components/AttackGraph.astro';
+import HackTheBoxMark from '../components/HackTheBoxMark.astro';
 import Cta from '../components/Cta.astro';
 import { getCollection } from 'astro:content';
 import { byDateDesc } from '../lib/sortByDate';
@@ -234,7 +235,11 @@ const latest = [...htbRows, ...aiRows].sort((a, b) => +b.date - +a.date || a.tit
         <a class="row" href={w.href}>
           <span class="row__date">{fmtDate(w.date, lang)}</span>
           <div><div class="row__title">{w.title}</div><p class="row__summary" lang="en">{w.summary}</p></div>
-          <div class="row__meta">{w.tags.map((x) => <span class="tag">{x}</span>)}</div>
+          <div class="row__meta">{w.tags.map((x) => x === 'HackTheBox'
+              ? <span class="tag tag--logo" aria-label="HackTheBox"><HackTheBoxMark class="tag__logo" /></span>
+              : x === 'HackTheBox Pro Lab'
+                ? <span class="tag tag--logo" aria-label="HackTheBox Pro Lab"><HackTheBoxMark class="tag__logo" /><span>Pro Lab</span></span>
+                : <span class="tag">{x}</span>)}</div>
         </a>
       ))}
     </div>

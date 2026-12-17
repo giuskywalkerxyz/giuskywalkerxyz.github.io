@@ -5,7 +5,7 @@ image: /machines/darktrust.png
 platform: "HackTheBox"
 difficulty: "Medium"
 os: "Windows Server 2025"
-date: 2026-12-13
+date: "2026-12-12"
 tags: ["windows", "server-2025", "iis", "asp.net", "nemesiis", "trustfall", "cve-2026-142748", "cve-2026-88235", "privesc"]
 summary: "Unauthenticated NemesIIS (CVE-2026-142748) RCE on classic ASP.NET as a privilege-less service account, WinSCP.ini creds pivot to a domain user, then root via TrustFall (CVE-2026-88235) — an arbitrary file-copy-as-SYSTEM CBS COM bug — reached with a RunasCs interactive logon instead of RDP. Potatoes are dead on Server 2025."
 ---

@@ -7,7 +7,7 @@ difficulty: "Medium"
 os: "Linux (Debian 13)"
 season: "Season 12"
 points: 30
-date: 2026-11-03
+date: "2026-10-31"
 tags: ["linux", "go", "ssti", "qr", "container", "privilege-escalation"]
 summary: "A Go/Echo web app: SSTI into the ticket PDF renderer, a forged signed QR code, an internal automation service, and a container-to-host boundary crossed for root."
 repo: "https://github.com/giuskywalkerxyz/htb-writeups-retired/tree/main/Takeoff"

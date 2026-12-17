@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { fmtDate, langOf, lp } from '../i18n';
+import HackTheBoxMark from '../components/HackTheBoxMark.astro';
 
 const lang = langOf(Astro.url.pathname);
 const pt = lang === 'pt';
@@ -96,7 +97,13 @@ const vendors = [...counts.values()].sort((a, b) => b.n - a.n);
           <p class="row__summary">{w.summary}</p>
         </div>
         <div class="row__meta">
-          <span class={`vendor vendor--${w.vslug}`}>{w.vendor}</span>
+          <span class={`vendor vendor--${w.vslug}`} aria-label={w.vendor}>
+            {w.vendor === 'HackTheBox'
+              ? <HackTheBoxMark class="vendor__logo" />
+              : w.vendor === 'HackTheBox Pro Lab'
+                ? <><HackTheBoxMark class="vendor__logo" /><span>Pro Lab</span></>
+                : w.vendor}
+          </span>
           {w.type === 'htb' ? (
             <>
               <span class={`badge badge--${w.data.difficulty.toLowerCase()}`}>{w.data.difficulty}</span>

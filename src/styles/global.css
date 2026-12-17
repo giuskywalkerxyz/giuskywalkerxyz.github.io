@@ -335,7 +335,11 @@ h1 em, h2 em { color: var(--accent); }
   white-space: nowrap;
   color: var(--ink-2);
 }
-.vendor--hackthebox { color: #4a6b2a; }
+.vendor--hackthebox, .vendor--hacktheboxprolab { color: #4a6b2a; }
+.vendor__logo { width: 14px; height: 14px; display: block; flex: none; }
+.vendor--hackthebox { padding: 4px 7px; }
+.tag--logo { gap: 4px; }
+.tag__logo { width: 12px; height: 12px; display: block; flex: none; }
 .vendor--arkx { color: #6e4a30; }
 .vendor--tryhackme { color: #a4502a; }
 .vendor--portswigger { color: #8c6a1f; }

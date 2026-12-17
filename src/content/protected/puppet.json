@@ -20,6 +20,7 @@
   ],
   "summary": "Red Team Operator I Pro Lab — 4/4 flags. A Sliver operator config leaked on anonymous FTP hands you a beacon on File01: PrintNightmare + a UAC bypass → SYSTEM, LSA secrets → the Puppet service account → an SSH key on DC01 → sudo puppet apply → root on the Puppet master, then a malicious site.pp exec lands a beacon on DC01 and SharpDPAPI pulls the final flag out of a TaskScheduler credential. Full chain sealed — unlock with the access password.",
   "draft": false,
+  "image": "/machines/puppet.png",
   "preview": [
     "Puppet is HackTheBox's Red Team Operator I Pro Lab set in a hybrid environment: a Windows file server, a Linux Puppet master running the Sliver C2 server, and a Windows domain controller — starting from an assumed-breach beacon that an employee already executed.",
     "This writeup walks the full chain across all three machines: taking over the C2 from a config leaked over anonymous FTP, PrintNightmare and a UAC bypass for SYSTEM on File01, LSA secrets to the Puppet service account, a cracked SSH key on the DC's IT share into the Puppet master, a one-line sudo puppet apply for root, and finally a malicious Puppet manifest that lands a beacon on the domain controller and a SharpDPAPI TaskScheduler credential for the last flag.",

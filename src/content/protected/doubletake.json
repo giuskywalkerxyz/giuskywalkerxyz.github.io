@@ -25,6 +25,7 @@
     "Skills exercised: Linux enumeration, SSH authentication internals, recovering saved credentials from a Firefox profile, and Docker architecture. The complete walkthrough — every command, screenshots and both flags — is sealed below; unlock it with the access password."
   ],
   "draft": false,
+  "image": "/machines/doubletake.png",
   "payload": {
     "v": 1,
     "kdf": "PBKDF2-SHA256",

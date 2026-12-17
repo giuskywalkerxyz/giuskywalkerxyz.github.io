@@ -25,6 +25,7 @@
     "Skills exercised: Flask session and wallet logic, SSRF redirect bypasses, shell command injection, Python contract review, inotify, symlink races and SUID exploitation. The complete walkthrough — commands, screenshots and both flags — is sealed below; unlock it with the access password."
   ],
   "draft": false,
+  "image": "/machines/blocksynergy.png",
   "payload": {
     "v": 1,
     "kdf": "PBKDF2-SHA256",

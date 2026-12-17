@@ -24,6 +24,7 @@
     "Skills exercised: NFS and mail enumeration, password reuse, web application source review, command injection, bcrypt cracking and local privilege escalation via a template-driven backup job. The complete walkthrough — every command, screenshots and both flags — is sealed below; unlock it with the access password."
   ],
   "draft": false,
+  "image": "/machines/enigma.png",
   "payload": {
     "v": 1,
     "kdf": "PBKDF2-SHA256",

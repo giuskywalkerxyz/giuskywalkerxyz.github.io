@@ -22,6 +22,7 @@
     "Skills exercised: source review, LPD protocol basics, PJL filesystem commands, path traversal, Unix socket ancillary data (SCM_RIGHTS) and classic su privesc. The complete walkthrough — commands, screenshots and both flags — is sealed below; unlock it with the access password."
   ],
   "draft": false,
+  "image": "/machines/paperwork.png",
   "payload": {
     "v": 1,
     "kdf": "PBKDF2-SHA256",

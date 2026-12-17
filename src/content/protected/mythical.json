@@ -21,6 +21,7 @@
   ],
   "summary": "Red Team Operator I Pro Lab — rooted 3/3 flags. Starting from an internal Mythic C2 with a live Apollo beacon on DC01: a cwRsync KeePass vault leads to ADCS ESC4→ESC1 and Administrator, the trust key pivots into MYTHICAL-EU, MSSQL msdb TRUSTWORTHY gives a DC02 beacon, and the final flag is root's Wdigest cleartext in LSASS. Full chain sealed — unlock with the access password.",
   "draft": false,
+  "image": "/machines/mythical.png",
   "preview": [
     "Mythical is HackTheBox's Red Team Operator I Pro Lab: two Active Directory domains (MYTHICAL-US and MYTHICAL-EU) joined by a one-way trust, and an assumed-breach start inside an internal Mythic C2 server. You operate an already-running Apollo beacon on DC01 as a regular domain user — everything else is C2 operations, enumeration and escalation.",
     "This writeup walks the full chain end to end: driving Mythic's GraphQL API from the terminal, cracking a KeePass KDBX4 vault found in a cwRsync folder, turning an ADCS ESC4 template into ESC1 and a certificate for Administrator, pivoting across the domain trust, abusing an MSSQL TRUSTWORTHY database for sysadmin, and finally reading the last flag straight out of LSASS WDigest memory on the second domain controller.",

@@ -110,6 +110,38 @@ const breadcrumbLd = {
 
     {Content && <div class="prose" lang="en"><Content /></div>}
 
+    {kind === 'public' && d.downloads && d.downloads.length > 0 && (
+      <section id="downloads" class="downloads downloads--public">
+        <p class="kicker">{pt ? 'arquivos de apoio' : 'supporting artifacts'}</p>
+        <h2>{pt ? 'PoCs e scripts' : 'PoCs & scripts'}</h2>
+        <p class="downloads__lead">
+          {pt
+            ? 'Scripts, payloads e helpers usados neste writeup. Como a máquina está aposentada, o pacote é público.'
+            : 'Scripts, payloads and helpers used in this writeup. This box is retired, so the bundle is public.'}
+        </p>
+        {d.downloads.map((dl: any) => (
+          <div class="downloads__block">
+            <div class="downloads__item">
+              <div class="downloads__meta">
+                <strong>{dl.label}</strong>
+                <span>{dl.filename}{dl.size ? ` · ${Math.max(1, Math.round(dl.size / 1024))} KB` : ''}{dl.files.length ? ` · ${dl.files.length} files` : ''}</span>
+                {dl.description && <p>{dl.description}</p>}
+              </div>
+              <a class="btn btn--primary downloads__btn" href={dl.url} download>{pt ? 'Baixar .zip' : 'Download .zip'}</a>
+            </div>
+            {dl.files.length > 0 && (
+              <details class="downloads__files">
+                <summary>{pt ? `Ver arquivos incluídos (${dl.files.length})` : `View included files (${dl.files.length})`}</summary>
+                <ul>
+                  {dl.files.map((file: string) => <li><code>{file}</code></li>)}
+                </ul>
+              </details>
+            )}
+          </div>
+        ))}
+      </section>
+    )}
+
     {kind === 'protected' && d.preview.length > 0 && (
       <section class="prose writeup-preview" lang="en">
         {d.preview.map((para: string) => <p>{para}</p>)}

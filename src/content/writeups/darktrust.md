@@ -8,6 +8,58 @@ os: "Windows Server 2025"
 date: "2026-12-12"
 tags: ["windows", "server-2025", "iis", "asp.net", "nemesiis", "trustfall", "cve-2026-142748", "cve-2026-88235", "privesc"]
 summary: "Unauthenticated NemesIIS (CVE-2026-142748) RCE on classic ASP.NET as a privilege-less service account, WinSCP.ini creds pivot to a domain user, then root via TrustFall (CVE-2026-88235) — an arbitrary file-copy-as-SYSTEM CBS COM bug — reached with a RunasCs interactive logon instead of RDP. Potatoes are dead on Server 2025."
+downloads:
+  - label: "DarkTrust — PoCs & scripts"
+    description: "NemesIIS/TrustFall exploit scripts, RunasCs, patched ppoc.exe and supporting binaries."
+    filename: "darktrust-scripts.zip"
+    url: "/writeups/darktrust/darktrust-scripts.zip"
+    size: 647095
+    files:
+      - "darktrust-scripts/README.md"
+      - "darktrust-scripts/bin/EfsPotato.cs"
+      - "darktrust-scripts/bin/RunasCs.exe"
+      - "darktrust-scripts/bin/RunasCs.zip"
+      - "darktrust-scripts/bin/SharpEfsPotato.exe"
+      - "darktrust-scripts/bin/SigmaPotato.exe"
+      - "darktrust-scripts/bin/ep.bat"
+      - "darktrust-scripts/bin/ep.cs"
+      - "darktrust-scripts/bin/epbundle.b64"
+      - "darktrust-scripts/bin/epbundle.zip"
+      - "darktrust-scripts/bin/g.bat"
+      - "darktrust-scripts/bin/g2.bat"
+      - "darktrust-scripts/bin/go.bat"
+      - "darktrust-scripts/bin/go2.bat"
+      - "darktrust-scripts/bin/gp.exe"
+      - "darktrust-scripts/bin/poc.exe"
+      - "darktrust-scripts/bin/ppoc.exe"
+      - "darktrust-scripts/bin/ppz.b64"
+      - "darktrust-scripts/bin/ppz.zip"
+      - "darktrust-scripts/bin/pz.b64"
+      - "darktrust-scripts/bin/pz.zip"
+      - "darktrust-scripts/bin/rcs.exe"
+      - "darktrust-scripts/bin/rcz.b64"
+      - "darktrust-scripts/bin/rcz.zip"
+      - "darktrust-scripts/bin/sp.exe"
+      - "darktrust-scripts/bin/spbundle.b64"
+      - "darktrust-scripts/bin/spbundle.zip"
+      - "darktrust-scripts/bin/sr.bat"
+      - "darktrust-scripts/bin/tzres.dll"
+      - "darktrust-scripts/cve-2026-88235/README.md"
+      - "darktrust-scripts/cve-2026-88235/src/poc.c"
+      - "darktrust-scripts/cve-2026-88235/src/poc.h"
+      - "darktrust-scripts/enum.ps1"
+      - "darktrust-scripts/flag.ps1"
+      - "darktrust-scripts/fxrun.py"
+      - "darktrust-scripts/nemesiis_cmd.py"
+      - "darktrust-scripts/nemesiis_exec.py"
+      - "darktrust-scripts/poc.py"
+      - "darktrust-scripts/privesc-chain.md"
+      - "darktrust-scripts/psrun.py"
+      - "darktrust-scripts/rcsfinish.py"
+      - "darktrust-scripts/rcsrun2.py"
+      - "darktrust-scripts/readflag.ps1"
+      - "darktrust-scripts/root_chain.py"
+      - "darktrust-scripts/spfinish.py"
 ---
 
 ## Overview
@@ -21,6 +73,11 @@ NemesIIS (CVE-2026-142748) unauth RCE on IIS / classic ASP.NET WebForms → dark
   transformer is an arbitrary file copy as SYSTEM → copy Administrator's root.txt to a readable
   path → root. No potato (they're dead on Server 2025), no RDP, no reverse shell.
 ```
+
+Captured on the live instance:
+
+- **user.txt** (`C:\Users\svc_web\Desktop\user.txt`): `b07314d9e193fb5c8a5d97d88d76fe35`
+- **root.txt** (`C:\Users\Administrator\Desktop\root.txt`): `c4ecbaa7c231b695b7c4512b4cee058e`
 
 **DarkTrust** is a Windows Server 2025 box with only **443** (IIS / classic ASP.NET WebForms) and **3389** (RDP) exposed. Foothold is the unauthenticated **NemesIIS** compile-time RCE; the interesting part is root, where the usual `SeImpersonate` → potato path is a **dead end on Server 2025**, and the intended route — **TrustFall (CVE-2026-88235)** — needs an *interactive* user. This writeup shows how to get both root **and** that interactive context without ever touching RDP, driving everything over an inbound-only HTTP channel (target egress to the attacker is firewalled).
 
@@ -67,7 +124,11 @@ Because the attacker-facing egress is blocked (no reverse shell, no `certutil`/`
 Select-String -Path 'C:\Program Files\WinSCP\WinSCP.ini' -Pattern 'Password='
 ```
 
-WinSCP stores a saved session (`sarah@dc.darktrust.htb`) with the password in its reversible format. Decrypt it with `winscppasswd` / any WinSCP-cipher tool (needs the hostname + username as part of the scheme) to recover **sarah**'s cleartext domain password. It verifies against RDP NLA (`xfreerdp /auth-only` succeeds; a wrong password gives `LOGON_FAILURE`).
+WinSCP stores a saved session (`sarah@dc.darktrust.htb`) with the password in its reversible format. Decrypt it with `winscppasswd` / any WinSCP-cipher tool (needs the hostname + username as part of the scheme) to recover **sarah**'s cleartext domain password:
+
+```text
+sarah : eHZGymcLkQnN7!
+``` It verifies against RDP NLA (`xfreerdp /auth-only` succeeds; a wrong password gives `LOGON_FAILURE`).
 
 ## 4. The privesc dead-end — potatoes are gone on Server 2025
 
@@ -96,7 +157,7 @@ TrustFall's COM class grants `INTERACTIVE` launch/access (see §6), so we need a
 **RunasCs** solves precisely this: it sets up a window-station/desktop DACL the target user can access, does a real logon (`--logon-type 2` = interactive), and captures stdout. Stage `RunasCs.exe` over the NemesIIS channel into `C:\Users\Public`, then run it *as `svc_web`* — it only needs valid credentials, not any privilege:
 
 ```
-rcs.exe sarah <sarah-password> "<command>" --logon-type 2 -t 90
+rcs.exe sarah eHZGymcLkQnN7! "<command>" --logon-type 2 -t 90
 ```
 
 The command now runs with sarah's **interactive** token.
@@ -109,7 +170,7 @@ CVE-2026-88235 ("TrustFall") is an authorization failure in CBS / `TrustedInstal
 2. `Install` a caller-written manifest selecting the native **`CopyData`** transformer with arbitrary `SourcePath` / `DestinationPath` / `DestinationName`;
 3. `Commit`, at which point `TiWorker.exe` executes the copy **as LocalSystem**.
 
-That's an arbitrary file **copy/move/delete as SYSTEM** (file *and* registry). crisprss's PoC drives the transformers directly: `poc.exe copy --src <s> --dst <d>`.
+That's an arbitrary file **copy/move/delete as SYSTEM** (file *and* registry). crisprss's PoC drives the transformers directly: `poc.exe copy --src <s> --dst <d>`. The working copy is the patched `ppoc.exe` in the bundle (the unpatched `poc.exe` keeps the caller-side `GetFileAttributesW` check).
 
 Reversing `TrustedInstaller` / CBS shows exactly where that primitive lives:
 
@@ -141,13 +202,13 @@ Two implementation details that cost time:
 Putting §5 and §6 together — run entirely over the web shell, no RDP:
 
 ```
-rcs.exe sarah <sarah-password> \
-  "cmd /c cd /d C:\Users\Public && C:\Users\Public\poc.exe copy \
+rcs.exe sarah eHZGymcLkQnN7! \
+  "cmd /c cd /d C:\Users\Public && C:\Users\Public\ppoc.exe copy \
    --src C:\Users\Administrator\Desktop\root.txt --dst C:\Users\Public\rt.txt" \
   --logon-type 2 -t 90
 ```
 
-sarah's interactive token activates the CBS Session object, `TiWorker` (LocalSystem) copies the flag into world-readable `C:\Users\Public`, and `svc_web` reads it back over the NemesIIS channel. **Root.**
+sarah's interactive token activates the CBS Session object, `TiWorker` (LocalSystem) copies the flag into world-readable `C:\Users\Public\rt.txt`, and `svc_web` reads it back over the NemesIIS channel. **Root:** `c4ecbaa7c231b695b7c4512b4cee058e`.
 
 <figure>
   <video src="/writeups/darktrust/trustfall-lpe.mp4" controls muted loop playsinline preload="metadata"></video>

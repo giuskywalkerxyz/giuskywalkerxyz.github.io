@@ -16,6 +16,15 @@ const writeups = defineCollection({
     summary: z.string(),
     image: z.string().optional(),   // HTB machine avatar, e.g. /machines/<slug>.png
     repo: z.string().url().optional(),
+    // Public retired-machine downloads: plain ZIPs hosted under public/.
+    downloads: z.array(z.object({
+      label: z.string(),
+      description: z.string().default(''),
+      filename: z.string(),
+      url: z.string(),
+      size: z.number().optional(),
+      files: z.array(z.string()).default([]),
+    })).default([]),
     draft: z.boolean().default(false),
   }),
 });

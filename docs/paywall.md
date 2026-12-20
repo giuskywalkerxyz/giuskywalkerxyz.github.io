@@ -52,6 +52,16 @@ password-derived key already used for the writeup, then downloads a normal ZIP.
 `npm run reseal` also rotates every `downloads[]` archive from its plaintext
 `protected-src/<filename>`.
 
+Every sealed writeup currently ships one encrypted bundle (`<slug>-scripts.zip` →
+`public/writeups/<slug>/<slug>-scripts.enc.json`).
+
+### Retired (public) writeups
+
+Public writeups use the same `downloads[]` descriptor in their Markdown frontmatter
+(`src/content/writeups/<slug>.md`) and a plain ZIP at
+`public/writeups/<slug>/<slug>-scripts.zip`. The detail view links it directly because
+the machine is retired and the writeup is not sealed.
+
 ## Rotating the password (anti-piracy)
 
 Rotating invalidates any leaked/shared password. Sharing is still possible *within* a

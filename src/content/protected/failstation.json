@@ -23,6 +23,7 @@
     "Skills exercised: web and API testing, client and binary analysis, server-side application exploitation, database pivoting, cryptographic analysis, and Linux privilege escalation. Because the box is still active, every command, screenshot and both flags are sealed below — unlock it with the access password."
   ],
   "draft": false,
+  "image": "/machines/failstation.png",
   "payload": {
     "v": 1,
     "kdf": "PBKDF2-SHA256",

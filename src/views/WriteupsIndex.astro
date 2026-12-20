@@ -41,13 +41,36 @@ const all = [...pub, ...prot, ...ai].sort(
   (a, b) => b.date.valueOf() - a.date.valueOf() || a.id.localeCompare(b.id),
 );
 
-// Vendors present, most entries first — drives the filter tabs.
+// Vendors present, most entries first — drives the platform filter buttons.
 const counts = new Map<string, { vendor: string; vslug: string; n: number }>();
 for (const it of all) {
   const c = counts.get(it.vslug) || { vendor: it.vendor, vslug: it.vslug, n: 0 };
   c.n++; counts.set(it.vslug, c);
 }
 const vendors = [...counts.values()].sort((a, b) => b.n - a.n);
+
+const unsealedCount = all.filter((w) => !w.locked).length;
+const sealedCount = all.filter((w) => w.locked).length;
+const difficultyOrder = ['Easy', 'Medium', 'Hard', 'Insane'];
+const difficulties = difficultyOrder
+  .map((label) => ({
+    key: label.toLowerCase(),
+    label,
+    n: all.filter((w) => w.type === 'htb' && w.data.difficulty === label).length,
+  }))
+  .filter((d) => d.n > 0);
+
+const searchText = (w: Item) => [
+  w.title,
+  w.summary,
+  w.vendor,
+  w.vendor === 'HackTheBox Pro Lab' ? 'pro lab' : '',
+  w.type === 'htb'
+    ? `${w.data.difficulty} ${w.data.os} ${w.data.season || ''} ${(w.data.tags || []).join(' ')}`
+    : `${w.data.severity} ${w.data.vuln} ${(w.data.tags || []).join(' ')}`,
+  w.locked ? 'sealed' : 'unsealed retired public open',
+  w.id,
+].join(' ').toLowerCase();
 ---
 <Base
   title="Writeups"
@@ -81,16 +104,67 @@ const vendors = [...counts.values()].sort((a, b) => b.n - a.n);
     )}
   </header>
 
-  <div class="tabs" role="group" aria-label={pt ? 'Filtrar por plataforma' : 'Filter by platform'}>
-    <button type="button" data-f="all" aria-pressed="true">{pt ? 'Todos' : 'All'} · {all.length}</button>
-    {vendors.map((v) => (
-      <button type="button" data-f={v.vslug} aria-pressed="false">{v.vendor} · {v.n}</button>
-    ))}
-  </div>
+  <form class="filterbar" id="wu-filters" role="search" autocomplete="off" aria-label={pt ? 'Buscar e filtrar writeups' : 'Search and filter writeups'}>
+    <div class="filterbar__search">
+      <label for="wu-q">{pt ? 'Buscar writeups' : 'Search writeups'}</label>
+      <input
+        id="wu-q"
+        type="search"
+        inputmode="search"
+        spellcheck="false"
+        placeholder={pt ? 'máquina, plataforma, SO, tag, dificuldade…' : 'machine, platform, OS, tag, difficulty…'}
+      />
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">{pt ? 'Plataforma' : 'Platform'}</span>
+      <div class="tabs" role="group" aria-label={pt ? 'Filtrar por plataforma' : 'Filter by platform'}>
+        <button type="button" data-filter="platform" data-value="all" aria-pressed="true">{pt ? 'Todas' : 'All'} · {all.length}</button>
+        {vendors.map((v) => (
+          <button type="button" data-filter="platform" data-value={v.vslug} aria-pressed="false">{v.vendor} · {v.n}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">{pt ? 'Acesso' : 'Access'}</span>
+      <div class="tabs" role="group" aria-label={pt ? 'Filtrar por acesso' : 'Filter by access'}>
+        <button type="button" data-filter="access" data-value="all" aria-pressed="true">{pt ? 'Todos' : 'All'} · {all.length}</button>
+        <button type="button" data-filter="access" data-value="unsealed" aria-pressed="false">{pt ? 'Não selados' : 'Unsealed'} · {unsealedCount}</button>
+        <button type="button" data-filter="access" data-value="sealed" aria-pressed="false">{pt ? 'Selados' : 'Sealed'} · {sealedCount}</button>
+      </div>
+    </div>
+
+    {difficulties.length > 0 && (
+      <div class="filter-group">
+        <span class="filter-label">{pt ? 'Dificuldade' : 'Difficulty'} <span class="filter-label__hint">HackTheBox</span></span>
+        <div class="tabs" role="group" aria-label={pt ? 'Filtrar por dificuldade' : 'Filter by difficulty'}>
+          <button type="button" data-filter="difficulty" data-value="all" aria-pressed="true">{pt ? 'Qualquer' : 'Any'}</button>
+          {difficulties.map((d) => (
+            <button type="button" data-filter="difficulty" data-value={d.key} aria-pressed="false">{d.label} · {d.n}</button>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div class="filterbar__foot">
+      <p id="wu-count" class="filterbar__count" aria-live="polite" data-template={pt ? 'Exibindo {shown} de {total} writeups' : 'Showing {shown} of {total} writeups'}>
+        {pt ? `Exibindo ${all.length} de ${all.length} writeups` : `Showing ${all.length} of ${all.length} writeups`}
+      </p>
+      <button id="wu-reset" class="filterbar__reset" type="button" hidden>{pt ? 'Limpar filtros' : 'Clear filters'}</button>
+    </div>
+  </form>
 
   <div class="rows" id="wu-rows">
     {all.map((w) => (
-      <a class="row" href={lp(lang, w.href)} data-k={w.vslug}>
+      <a
+        class="row"
+        href={lp(lang, w.href)}
+        data-platform={w.vslug}
+        data-access={w.locked ? 'sealed' : 'unsealed'}
+        data-difficulty={w.type === 'htb' ? String(w.data.difficulty).toLowerCase() : ''}
+        data-search={searchText(w)}
+      >
         <span class="row__date">{fmtDate(w.date, lang)}</span>
         <div lang="en">
           <div class="row__title">{w.title}</div>
@@ -123,18 +197,151 @@ const vendors = [...counts.values()].sort((a, b) => b.n - a.n);
     ))}
     {all.length === 0 && <p class="empty">{pt ? 'Nenhum writeup publicado ainda.' : 'No writeups published yet.'}</p>}
   </div>
+  <p class="empty" id="wu-empty" hidden>{pt ? 'Nenhum writeup corresponde aos filtros selecionados.' : 'No writeups match the selected filters.'}</p>
 
   <script is:inline>
     (function () {
-      var btns = document.querySelectorAll('.tabs button');
-      var rows = document.querySelectorAll('#wu-rows .row');
-      btns.forEach(function (b) {
+      var form = document.getElementById('wu-filters');
+      var input = document.getElementById('wu-q');
+      var countEl = document.getElementById('wu-count');
+      var reset = document.getElementById('wu-reset');
+      var empty = document.getElementById('wu-empty');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('#wu-rows .row'));
+      var controls = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+      var state = { platform: 'all', access: 'all', difficulty: 'all' };
+      var total = rows.length;
+
+      function syncPressed() {
+        controls.forEach(function (b) {
+          var group = b.getAttribute('data-filter');
+          b.setAttribute('aria-pressed', state[group] === b.getAttribute('data-value') ? 'true' : 'false');
+        });
+      }
+
+      function applyFilters() {
+        var q = input.value.trim().toLowerCase();
+        var terms = q ? q.split(/\s+/) : [];
+        var shown = 0;
+
+        rows.forEach(function (r) {
+          var ok = true;
+          if (state.platform !== 'all' && r.getAttribute('data-platform') !== state.platform) ok = false;
+          if (state.access !== 'all' && r.getAttribute('data-access') !== state.access) ok = false;
+          if (state.difficulty !== 'all' && r.getAttribute('data-difficulty') !== state.difficulty) ok = false;
+
+          if (ok && terms.length) {
+            var hay = r.getAttribute('data-search') || '';
+            for (var i = 0; i < terms.length; i++) {
+              if (hay.indexOf(terms[i]) === -1) { ok = false; break; }
+            }
+          }
+
+          r.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+
+        if (empty) empty.hidden = shown !== 0;
+        if (countEl) {
+          var template = countEl.getAttribute('data-template') || '{shown} of {total}';
+          countEl.textContent = template.replace('{shown}', String(shown)).replace('{total}', String(total));
+        }
+        if (reset) reset.hidden = !(q || state.platform !== 'all' || state.access !== 'all' || state.difficulty !== 'all');
+      }
+
+      controls.forEach(function (b) {
         b.addEventListener('click', function () {
-          var f = b.getAttribute('data-f');
-          btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-          rows.forEach(function (r) { r.style.display = f === 'all' || r.getAttribute('data-k') === f ? '' : 'none'; });
+          state[b.getAttribute('data-filter')] = b.getAttribute('data-value');
+          syncPressed();
+          applyFilters();
         });
       });
+
+      input.addEventListener('input', applyFilters);
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          input.value = '';
+          applyFilters();
+        }
+      });
+
+      if (form) form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+      if (reset) reset.addEventListener('click', function () {
+        state = { platform: 'all', access: 'all', difficulty: 'all' };
+        input.value = '';
+        syncPressed();
+        applyFilters();
+        input.focus();
+      });
+
+      syncPressed();
+      applyFilters();
     })();
   </script>
 </Base>
+
+<style>
+  .filterbar {
+    display: grid;
+    gap: 16px;
+    margin: 0 0 28px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .filterbar__search { display: grid; gap: 8px; }
+  .filterbar__search label,
+  .filter-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .filterbar__search input {
+    width: 100%;
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .filterbar__search input::placeholder { color: var(--muted); opacity: 0.8; }
+  .filterbar__search input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  .filter-group { display: grid; gap: 8px; }
+  .filter-group .tabs { margin-bottom: 0; }
+  .filter-label__hint { opacity: 0.65; letter-spacing: 0; text-transform: none; }
+  .filterbar__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .filterbar__count { margin: 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .filterbar__reset {
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-2);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  .filterbar__reset:hover { color: var(--accent); border-color: var(--accent); }
+  .filterbar__reset[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .filterbar { padding: 16px; }
+  }
+</style>

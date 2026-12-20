@@ -17,6 +17,41 @@ backend to verify "is this person a paying subscriber". The encryption is the on
 - Configure Stripe's post-purchase experience to deliver the password — see "Delivering the
   password" below.
 
+## Subscriber downloads (PoCs / scripts)
+
+Sealed writeups can ship encrypted download archives that appear only after the
+writeup password has decrypted the page in the browser:
+
+1. Build the plaintext archive and keep it out of git at
+   `protected-src/<filename>` (e.g. `protected-src/failstation-scripts.zip`).
+2. Seal it with the same shared access password:
+
+   ```sh
+   WRITEUP_PASSWORD='new-shared-password' npm run encrypt:downloads -- \
+     --in protected-src/failstation-scripts.zip \
+     --out public/writeups/failstation/failstation-scripts.enc.json
+   ```
+
+3. Add the public descriptor to the writeup's
+   `src/content/protected/<slug>.json`:
+
+   ```json
+   "downloads": [{
+     "label": "FailStation — PoCs & scripts",
+     "description": "All PoCs, scripts and helpers used in this writeup.",
+     "filename": "failstation-scripts.zip",
+     "url": "/writeups/failstation/failstation-scripts.enc.json",
+     "size": 25000,
+     "files": ["failstation-scripts/fs_rce_cb.py", "..."]
+   }]
+   ```
+
+Commit only the encrypted `.json` under `public/`; never commit the plaintext
+archive. The page fetches and decrypts the archive in the browser with the
+password-derived key already used for the writeup, then downloads a normal ZIP.
+`npm run reseal` also rotates every `downloads[]` archive from its plaintext
+`protected-src/<filename>`.
+
 ## Rotating the password (anti-piracy)
 
 Rotating invalidates any leaked/shared password. Sharing is still possible *within* a

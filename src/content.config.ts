@@ -36,6 +36,17 @@ const protectedWriteups = defineCollection({
     tags: z.array(z.string()).default([]),
     summary: z.string(),
     image: z.string().optional(),   // HTB machine avatar, e.g. /machines/<slug>.png
+    // Subscriber-only downloads: encrypted archive(s) decrypted in the browser with the
+    // same shared password after the writeup unlocks. Public metadata lists labels/files
+    // only; ciphertext lives under public/ (AES-256-GCM, PBKDF2-SHA256).
+    downloads: z.array(z.object({
+      label: z.string(),
+      description: z.string().default(''),
+      filename: z.string(),
+      url: z.string(),
+      size: z.number().optional(),
+      files: z.array(z.string()).default([]),
+    })).default([]),
     cert: z.string().optional(),    // optional proof-of-completion image shown right before the gate
     // Public, non-spoiler preview paragraphs rendered as static HTML above the
     // unlock gate. Indexable by search engines so sealed pages can still rank;

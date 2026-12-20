@@ -180,6 +180,41 @@ const breadcrumbLd = {
           </form>
         </section>
 
+        {d.downloads.length > 0 && (
+          <section id="downloads" class="downloads" hidden data-err={pt ? 'Falha ao baixar ou decifrar o arquivo.' : 'Failed to download or decrypt the archive.'}>
+            <p class="kicker">{pt ? 'arquivos do assinante' : 'subscriber downloads'}</p>
+            <h2>{pt ? 'PoCs e scripts' : 'PoCs & scripts'}</h2>
+            <p class="downloads__lead">
+              {pt
+                ? 'Todos os PoCs, scripts e helpers usados neste writeup. O arquivo é cifrado com a mesma senha de acesso e decifrado localmente no seu navegador.'
+                : 'Every PoC, script and helper used in this writeup. The archive is encrypted with the same access password and decrypted locally in your browser.'}
+            </p>
+            {d.downloads.map((dl: any) => (
+              <div class="downloads__block">
+                <div class="downloads__item">
+                  <div class="downloads__meta">
+                    <strong>{dl.label}</strong>
+                    <span>{dl.filename}{dl.size ? ` · ${Math.max(1, Math.round(dl.size / 1024))} KB` : ''}{dl.files.length ? ` · ${dl.files.length} files` : ''}</span>
+                    {dl.description && <p>{dl.description}</p>}
+                  </div>
+                  <button type="button" class="btn btn--primary downloads__btn" data-url={dl.url} data-filename={dl.filename}>
+                    {pt ? 'Baixar .zip' : 'Download .zip'}
+                  </button>
+                </div>
+                {dl.files.length > 0 && (
+                  <details class="downloads__files">
+                    <summary>{pt ? `Ver arquivos incluídos (${dl.files.length})` : `View included files (${dl.files.length})`}</summary>
+                    <ul>
+                      {dl.files.map((file: string) => <li><code>{file}</code></li>)}
+                    </ul>
+                  </details>
+                )}
+              </div>
+            ))}
+            <p id="dl-err" class="gate__err" role="alert"></p>
+          </section>
+        )}
+
         <div id="report" class="prose" lang="en" style="display:none;"></div>
 
         <script type="application/json" id="cipher" set:html={JSON.stringify(d.payload)}></script>
@@ -192,9 +227,54 @@ const breadcrumbLd = {
             var errEl = document.getElementById('gate-err');
             var gate = document.getElementById('gate');
             var out = document.getElementById('report');
+            var downloads = document.getElementById('downloads');
+            var dlErr = document.getElementById('dl-err');
             var data = JSON.parse(document.getElementById('cipher').textContent);
+            var unlockedPw = '';
 
             function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
+
+            async function deriveKey(pw, salt, iterations) {
+              var enc = new TextEncoder();
+              var km = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+              return crypto.subtle.deriveKey(
+                { name: 'PBKDF2', salt: b64(salt), iterations: iterations, hash: 'SHA-256' },
+                km,
+                { name: 'AES-GCM', length: 256 },
+                false,
+                ['decrypt']
+              );
+            }
+
+            if (downloads) {
+              document.querySelectorAll('#downloads .downloads__btn').forEach(function (btn) {
+                btn.addEventListener('click', async function () {
+                  if (dlErr) dlErr.textContent = '';
+                  btn.disabled = true;
+                  try {
+                    if (!unlockedPw) throw new Error('locked');
+                    var res = await fetch(btn.dataset.url, { cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    var bundle = await res.json();
+                    var bundleKey = await deriveKey(unlockedPw, bundle.salt, bundle.iter);
+                    var zipBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(bundle.iv) }, bundleKey, b64(bundle.ct));
+                    var blob = new Blob([zipBuf], { type: 'application/zip' });
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = btn.dataset.filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+                  } catch (err) {
+                    if (dlErr) dlErr.textContent = downloads.dataset.err || 'Download failed.';
+                  } finally {
+                    btn.disabled = false;
+                  }
+                });
+              });
+            }
 
             form.addEventListener('submit', async function (e) {
               e.preventDefault();
@@ -202,22 +282,17 @@ const breadcrumbLd = {
               var pw = input.value;
               if (!pw) return;
               try {
-                var enc = new TextEncoder();
-                var km = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
-                var key = await crypto.subtle.deriveKey(
-                  { name: 'PBKDF2', salt: b64(data.salt), iterations: data.iter, hash: 'SHA-256' },
-                  km,
-                  { name: 'AES-GCM', length: 256 },
-                  false,
-                  ['decrypt']
-                );
+                var key = await deriveKey(pw, data.salt, data.iter);
                 var ptBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(data.iv) }, key, b64(data.ct));
                 var md = new TextDecoder().decode(ptBuf);
                 out.innerHTML = window.marked ? window.marked.parse(md) : md;
+                unlockedPw = pw;
                 gate.style.display = 'none';
+                if (downloads) downloads.hidden = false;
                 out.style.display = 'block';
-                out.scrollIntoView({ behavior: 'smooth' });
+                (downloads || out).scrollIntoView({ behavior: 'smooth' });
               } catch (err) {
+                unlockedPw = '';
                 errEl.textContent = form.dataset.err;
                 input.value = '';
                 input.focus();
@@ -280,5 +355,49 @@ const breadcrumbLd = {
     text-transform: uppercase;
     letter-spacing: 0.05em;
     opacity: 0.55;
+  }
+  .downloads {
+    margin: 8px 0 30px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+  }
+  .downloads .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+  .downloads h2 { font-size: 28px; margin: 0 0 8px; }
+  .downloads__lead { color: var(--ink-2); font-size: 15px; margin: 0 0 18px; }
+  .downloads__block + .downloads__block { margin-top: 16px; }
+  .downloads__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+  }
+  .downloads__meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .downloads__meta strong { font-size: 15px; }
+  .downloads__meta span { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .downloads__meta p { margin: 5px 0 0; font-size: 14px; color: var(--ink-2); }
+  .downloads__btn { flex: none; white-space: nowrap; }
+  .downloads__files { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+  .downloads__files summary { cursor: pointer; color: var(--accent); }
+  .downloads__files ul { margin: 10px 0 0; padding-left: 18px; columns: 2; column-gap: 28px; }
+  .downloads__files li { break-inside: avoid; margin: 3px 0; }
+  .downloads__files code { font-family: var(--mono); font-size: 12px; color: var(--ink); }
+  .downloads .gate__err { margin-top: 12px; }
+  @media (max-width: 560px) {
+    .downloads { padding: 20px; }
+    .downloads__files ul { columns: 1; }
+    .downloads__btn { width: 100%; justify-content: center; }
   }
 </style>

@@ -24,6 +24,39 @@
   ],
   "draft": false,
   "image": "/machines/failstation.png",
+  "downloads": [
+    {
+      "label": "FailStation — PoCs & scripts",
+      "description": "All exploit scripts, recon helpers and Ghidra scripts used in this writeup, plus a bundle README.",
+      "filename": "failstation-scripts.zip",
+      "url": "/writeups/failstation/failstation-scripts.enc.json",
+      "size": 25147,
+      "files": [
+        "failstation-scripts/README.md",
+        "failstation-scripts/api_client.py",
+        "failstation-scripts/build_fw_bundle.py",
+        "failstation-scripts/db_enum.py",
+        "failstation-scripts/db_q.py",
+        "failstation-scripts/elf_xrefs.py",
+        "failstation-scripts/fs_lb_ssti_rce.py",
+        "failstation-scripts/fs_rce_cb.py",
+        "failstation-scripts/ghidra_scripts/DecompAt.java",
+        "failstation-scripts/ghidra_scripts/FindRefs.java",
+        "failstation-scripts/ghidra_scripts/FindStrData.java",
+        "failstation-scripts/ghidra_scripts/ListFuncs.java",
+        "failstation-scripts/lb_fuzz.py",
+        "failstation-scripts/lb_probe.py",
+        "failstation-scripts/lua_probe.py",
+        "failstation-scripts/privesc-enum.sh",
+        "failstation-scripts/recon_api_words.txt",
+        "failstation-scripts/recon_portscan.py",
+        "failstation-scripts/save_probe.py",
+        "failstation-scripts/sha512le.py",
+        "failstation-scripts/wait_target.sh",
+        "failstation-scripts/web_probe.py"
+      ]
+    }
+  ],
   "payload": {
     "v": 1,
     "kdf": "PBKDF2-SHA256",

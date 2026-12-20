@@ -9,6 +9,8 @@
  *
  * Each src/content/protected/<slug>.json must have its plaintext body at
  * protected-src/<slug>.md (gitignored). This re-encrypts every pair with the new password.
+ * Subscriber download archives (meta.downloads[]) are also rotated: plaintext at
+ * protected-src/<filename> → ciphertext at public/<url>.
  *
  * Usage:
  *   WRITEUP_PASSWORD='new-shared-password' node scripts/reseal-all.mjs
@@ -48,7 +50,8 @@ function seal(body, password) {
   const iv = randomBytes(12);
   const key = pbkdf2Sync(password, salt, ITER, 32, 'sha256');
   const cipher = createCipheriv('aes-256-gcm', key, iv);
-  const ct = Buffer.concat([cipher.update(body, 'utf8'), cipher.final(), cipher.getAuthTag()]);
+  const input = Buffer.isBuffer(body) ? body : Buffer.from(body, 'utf8');
+  const ct = Buffer.concat([cipher.update(input), cipher.final(), cipher.getAuthTag()]);
   return {
     v: 1,
     kdf: 'PBKDF2-SHA256',
@@ -67,25 +70,46 @@ const jsons = readdirSync(PROTECTED_DIR).filter((f) => f.endsWith('.json'));
 if (!jsons.length) { console.error('No sealed writeups found in', PROTECTED_DIR); process.exit(1); }
 
 let resealed = 0;
+let downloadsResealed = 0;
 const missing = [];
+const missingDownloads = [];
 for (const file of jsons) {
   const slug = file.replace(/\.json$/, '');
-  const bodyPath = join(BODY_DIR, `${slug}.md`);
-  if (!existsSync(bodyPath)) { missing.push(slug); continue; }
   const jsonPath = join(PROTECTED_DIR, file);
   const meta = JSON.parse(readFileSync(jsonPath, 'utf8'));
-  meta.payload = seal(readFileSync(bodyPath, 'utf8'), password);
-  writeFileSync(jsonPath, JSON.stringify(meta, null, 2) + '\n');
-  console.log(`  ✓ ${slug}`);
-  resealed++;
+  const bodyPath = join(BODY_DIR, `${slug}.md`);
+  if (existsSync(bodyPath)) {
+    meta.payload = seal(readFileSync(bodyPath, 'utf8'), password);
+    writeFileSync(jsonPath, JSON.stringify(meta, null, 2) + '\n');
+    console.log(`  ✓ ${slug}`);
+    resealed++;
+  } else {
+    missing.push(slug);
+  }
+
+  // Subscriber downloads: plaintext archive lives at protected-src/<filename>;
+  // encrypted envelope is overwritten at public/<download.url>.
+  for (const dl of meta.downloads || []) {
+    const archivePath = join(BODY_DIR, dl.filename);
+    if (!existsSync(archivePath)) { missingDownloads.push(`${slug}: ${dl.filename}`); continue; }
+    const encPath = join(ROOT, 'public', dl.url.replace(/^\/+/, ''));
+    writeFileSync(encPath, JSON.stringify(seal(readFileSync(archivePath), password), null, 2) + '\n');
+    console.log(`  ✓ ${slug} → ${dl.url}`);
+    downloadsResealed++;
+  }
 }
 
-console.log(`\nRe-sealed ${resealed} writeup(s) with the new password.`);
+console.log(`\nRe-sealed ${resealed} writeup(s) and ${downloadsResealed} download archive(s) with the new password.`);
 if (missing.length) {
   console.error(`\n⚠ Missing plaintext body (NOT re-sealed, still on OLD password):`);
   for (const s of missing) console.error(`    protected-src/${s}.md`);
   console.error('  Restore these bodies before rotating, or those writeups keep the old password.');
-  process.exit(2);
 }
+if (missingDownloads.length) {
+  console.error(`\n⚠ Missing plaintext download archive (NOT re-sealed, still on OLD password):`);
+  for (const s of missingDownloads) console.error(`    protected-src/${s}`);
+  console.error('  Restore these archives before rotating, or those downloads keep the old password.');
+}
+if (missing.length || missingDownloads.length) process.exit(2);
 console.log('\nNext: git commit -am "rotate sealed-writeup password" && git push');
 console.log('Then email the new password to active subscribers.');

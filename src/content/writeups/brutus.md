@@ -1,6 +1,7 @@
 ---
 title: "HackTheBox — Brutus (Sherlock)"
 machine: "Brutus"
+image: /machines/brutus.png
 platform: "HackTheBox"
 kind: "sherlock"
 difficulty: "Easy"

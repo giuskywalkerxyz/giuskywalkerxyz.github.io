@@ -16,6 +16,8 @@ type Item = {
   title: string;
   summary: string;
   type: 'htb' | 'ai';
+  // Grouping on the listing: HackTheBox boxes, HackTheBox Sherlocks (DFIR), AI labs.
+  kind: 'machine' | 'sherlock' | 'ai';
   locked?: boolean;
   data: any;
 };
@@ -24,22 +26,63 @@ const vslugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '');
 const pub = (await getCollection('writeups', (e) => !e.data.draft)).map((e): Item => ({
   id: e.id, href: `/writeups/${e.id}/`, vendor: e.data.platform || 'HackTheBox',
   vslug: vslugify(e.data.platform || 'HackTheBox'), date: e.data.date,
-  title: e.data.machine, summary: e.data.summary, type: 'htb', locked: false, data: e.data,
+  title: e.data.machine, summary: e.data.summary, type: 'htb',
+  kind: e.data.kind === 'sherlock' ? 'sherlock' : 'machine', locked: false, data: e.data,
 }));
 const prot = (await getCollection('protectedWriteups', (e) => !e.data.draft)).map((e): Item => ({
   id: e.id, href: `/writeups/${e.id}/`, vendor: e.data.platform || 'HackTheBox',
   vslug: vslugify(e.data.platform || 'HackTheBox'), date: e.data.date,
-  title: e.data.machine, summary: e.data.summary, type: 'htb', locked: true, data: e.data,
+  title: e.data.machine, summary: e.data.summary, type: 'htb',
+  kind: e.data.kind === 'sherlock' ? 'sherlock' : 'machine', locked: true, data: e.data,
 }));
 const ai = (await getCollection('ai', (e) => !e.data.draft)).map((e): Item => ({
   id: e.id, href: `/ai/${e.id}/`, vendor: e.data.platform || 'Arkx',
   vslug: vslugify(e.data.platform || 'Arkx'), date: e.data.date,
-  title: e.data.title.replace(/^Arkx — /, ''), summary: e.data.summary, type: 'ai', data: e.data,
+  title: e.data.title.replace(/^Arkx — /, ''), summary: e.data.summary, type: 'ai', kind: 'ai', data: e.data,
 }));
 
 const all = [...pub, ...prot, ...ai].sort(
   (a, b) => b.date.valueOf() - a.date.valueOf() || a.id.localeCompare(b.id),
 );
+
+// Boxes and Sherlocks are different disciplines (offensive attack chain vs offline DFIR),
+// so they are listed in separate groups instead of being interleaved by date.
+const groups: { key: Item['kind']; items: Item[] }[] = [
+  { key: 'machine', items: all.filter((w) => w.kind === 'machine') },
+  { key: 'sherlock', items: all.filter((w) => w.kind === 'sherlock') },
+  { key: 'ai', items: all.filter((w) => w.kind === 'ai') },
+].filter((g) => g.items.length > 0) as { key: Item['kind']; items: Item[] }[];
+
+const kindTabs: { value: string; label: string; n: number }[] = [
+  { value: 'all', label: pt ? 'Todos' : 'All', n: all.length },
+  ...(groups.some((g) => g.key === 'machine') ? [{ value: 'machine', label: pt ? 'Máquinas HTB' : 'HTB boxes', n: all.filter((w) => w.kind === 'machine').length }] : []),
+  ...(groups.some((g) => g.key === 'sherlock') ? [{ value: 'sherlock', label: 'Sherlocks', n: all.filter((w) => w.kind === 'sherlock').length }] : []),
+  ...(groups.some((g) => g.key === 'ai') ? [{ value: 'ai', label: pt ? 'Labs de IA' : 'AI labs', n: all.filter((w) => w.kind === 'ai').length }] : []),
+];
+
+const groupCopy: Record<Item['kind'], { kicker: string; title: string; titlePt: string; blurb: string; blurbPt: string }> = {
+  machine: {
+    kicker: '01 · machines',
+    title: 'HackTheBox <em>boxes</em>',
+    titlePt: 'Máquinas <em>HackTheBox</em>',
+    blurb: 'Full attack chains, from reconnaissance to root.',
+    blurbPt: 'Cadeias de ataque completas, do reconhecimento ao root.',
+  },
+  sherlock: {
+    kicker: '02 · dfir',
+    title: 'HackTheBox <em>Sherlocks</em>',
+    titlePt: '<em>Sherlocks</em> HackTheBox',
+    blurb: 'Offline forensics investigations: artifact triage, timeline reconstruction and the evidence trail.',
+    blurbPt: 'Investigações forenses offline: triagem de artefatos, reconstrução de linha do tempo e cadeia de evidências.',
+  },
+  ai: {
+    kicker: '03 · ai labs',
+    title: 'Arkx <em>AI labs</em>',
+    titlePt: 'Labs de IA <em>Arkx</em>',
+    blurb: 'Agent and LLM exploitation challenges with a cloud console in the loop.',
+    blurbPt: 'Desafios de exploração de agentes e LLMs com um console de nuvem no fluxo.',
+  },
+};
 
 // Vendors present, most entries first — drives the platform filter buttons.
 const counts = new Map<string, { vendor: string; vslug: string; n: number }>();
@@ -119,6 +162,15 @@ const searchText = (w: Item) => [
     </div>
 
     <div class="filter-group">
+      <span class="filter-label">{pt ? 'Tipo' : 'Type'}</span>
+      <div class="tabs" role="group" aria-label={pt ? 'Filtrar por tipo' : 'Filter by type'}>
+        {kindTabs.map((k) => (
+          <button type="button" data-filter="kind" data-value={k.value} aria-pressed={k.value === 'all' ? 'true' : 'false'}>{k.label} · {k.n}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="filter-group">
       <span class="filter-label">{pt ? 'Plataforma' : 'Platform'}</span>
       <div class="tabs" role="group" aria-label={pt ? 'Filtrar por plataforma' : 'Filter by platform'}>
         <button type="button" data-filter="platform" data-value="all" aria-pressed="true">{pt ? 'Todas' : 'All'} · {all.length}</button>
@@ -157,47 +209,69 @@ const searchText = (w: Item) => [
     </div>
   </form>
 
-  <div class="rows" id="wu-rows">
-    {all.map((w) => (
-      <a
-        class="row"
-        href={lp(lang, w.href)}
-        data-platform={w.vslug}
-        data-access={w.locked ? 'sealed' : 'unsealed'}
-        data-difficulty={w.type === 'htb' ? String(w.data.difficulty).toLowerCase() : ''}
-        data-search={searchText(w)}
-      >
-        <span class="row__date">{fmtDate(w.date, lang)}</span>
-        <div lang="en">
-          <div class="row__title">{w.title}</div>
-          <p class="row__summary">{w.summary}</p>
-        </div>
-        <div class="row__meta">
-          <span class={`vendor vendor--${w.vslug}`} aria-label={w.vendor}>
-            {w.vendor === 'HackTheBox'
-              ? <HackTheBoxMark class="vendor__logo" />
-              : w.vendor === 'HackTheBox Pro Lab'
-                ? <><HackTheBoxMark class="vendor__logo" /><span>Pro Lab</span></>
-                : w.vendor}
-          </span>
-          {w.type === 'htb' ? (
-            <>
-              <span class={`badge badge--${w.data.difficulty.toLowerCase()}`}>{w.data.difficulty}</span>
-              {w.data.kind === 'sherlock' && <span class="tag">Sherlock</span>}
-              <span class="tag">{w.data.os}</span>
-              {w.locked
-                ? <span class="badge badge--solid">{pt ? 'selado' : 'sealed'}</span>
-                : <span class="tag">{pt ? (w.data.kind === 'sherlock' ? 'aposentado' : 'aposentada') : 'retired'}</span>}
-            </>
-          ) : (
-            <>
-              <span class={`badge badge--${w.data.severity.toLowerCase()}`}>{w.data.severity}</span>
-              <span class="tag">{w.data.vuln}</span>
-            </>
-          )}
-        </div>
-      </a>
-    ))}
+  <div id="wu-rows">
+    {groups.map((g) => {
+      const copy = groupCopy[g.key];
+      return (
+        <section class="wugroup" data-group={g.key}>
+          <header class="wugroup__head">
+            <div>
+              <p class="kicker">{copy.kicker}</p>
+              <h2 class="wugroup__title" set:html={pt ? copy.titlePt : copy.title} />
+              <p class="wugroup__blurb">{pt ? copy.blurbPt : copy.blurb}</p>
+            </div>
+            <span
+              class="wugroup__count"
+              data-group-count={g.key}
+              data-total={g.items.length}
+            >{g.items.length} {g.items.length === 1 ? 'writeup' : 'writeups'}</span>
+          </header>
+          <div class="rows">
+            {g.items.map((w) => (
+              <a
+                class="row"
+                href={lp(lang, w.href)}
+                data-kind={w.kind}
+                data-platform={w.vslug}
+                data-access={w.locked ? 'sealed' : 'unsealed'}
+                data-difficulty={w.type === 'htb' ? String(w.data.difficulty).toLowerCase() : ''}
+                data-search={searchText(w)}
+              >
+                <span class="row__date">{fmtDate(w.date, lang)}</span>
+                <div lang="en">
+                  <div class="row__title">{w.title}</div>
+                  <p class="row__summary">{w.summary}</p>
+                </div>
+                <div class="row__meta">
+                  <span class={`vendor vendor--${w.vslug}`} aria-label={w.vendor}>
+                    {w.vendor === 'HackTheBox'
+                      ? <HackTheBoxMark class="vendor__logo" />
+                      : w.vendor === 'HackTheBox Pro Lab'
+                        ? <><HackTheBoxMark class="vendor__logo" /><span>Pro Lab</span></>
+                        : w.vendor}
+                  </span>
+                  {w.type === 'htb' ? (
+                    <>
+                      <span class={`badge badge--${w.data.difficulty.toLowerCase()}`}>{w.data.difficulty}</span>
+                      {w.kind === 'sherlock' && <span class="tag">Sherlock</span>}
+                      <span class="tag">{w.data.os}</span>
+                      {w.locked
+                        ? <span class="badge badge--solid">{pt ? 'selado' : 'sealed'}</span>
+                        : <span class="tag">{pt ? (w.kind === 'sherlock' ? 'aposentado' : 'aposentada') : 'retired'}</span>}
+                    </>
+                  ) : (
+                    <>
+                      <span class={`badge badge--${w.data.severity.toLowerCase()}`}>{w.data.severity}</span>
+                      <span class="tag">{w.data.vuln}</span>
+                    </>
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      );
+    })}
     {all.length === 0 && <p class="empty">{pt ? 'Nenhum writeup publicado ainda.' : 'No writeups published yet.'}</p>}
   </div>
   <p class="empty" id="wu-empty" hidden>{pt ? 'Nenhum writeup corresponde aos filtros selecionados.' : 'No writeups match the selected filters.'}</p>
@@ -210,8 +284,9 @@ const searchText = (w: Item) => [
       var reset = document.getElementById('wu-reset');
       var empty = document.getElementById('wu-empty');
       var rows = Array.prototype.slice.call(document.querySelectorAll('#wu-rows .row'));
+      var groups = Array.prototype.slice.call(document.querySelectorAll('#wu-rows .wugroup'));
       var controls = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
-      var state = { platform: 'all', access: 'all', difficulty: 'all' };
+      var state = { kind: 'all', platform: 'all', access: 'all', difficulty: 'all' };
       var total = rows.length;
 
       function syncPressed() {
@@ -228,6 +303,7 @@ const searchText = (w: Item) => [
 
         rows.forEach(function (r) {
           var ok = true;
+          if (state.kind !== 'all' && r.getAttribute('data-kind') !== state.kind) ok = false;
           if (state.platform !== 'all' && r.getAttribute('data-platform') !== state.platform) ok = false;
           if (state.access !== 'all' && r.getAttribute('data-access') !== state.access) ok = false;
           if (state.difficulty !== 'all' && r.getAttribute('data-difficulty') !== state.difficulty) ok = false;
@@ -243,12 +319,27 @@ const searchText = (w: Item) => [
           if (ok) shown++;
         });
 
+        // Keep the boxes / Sherlocks / AI labs groups distinct: hide an emptied group
+        // and show the visible count for the ones that still have matches.
+        groups.forEach(function (g) {
+          var groupRows = Array.prototype.slice.call(g.querySelectorAll('.row'));
+          var visible = groupRows.filter(function (r) { return r.style.display !== 'none'; }).length;
+          g.hidden = visible === 0;
+          var c = g.querySelector('[data-group-count]');
+          if (c) {
+            var n = Number(c.getAttribute('data-total')) || groupRows.length;
+            c.textContent = visible === n
+              ? n + ' ' + (n === 1 ? 'writeup' : 'writeups')
+              : visible + ' / ' + n + ' writeups';
+          }
+        });
+
         if (empty) empty.hidden = shown !== 0;
         if (countEl) {
           var template = countEl.getAttribute('data-template') || '{shown} of {total}';
           countEl.textContent = template.replace('{shown}', String(shown)).replace('{total}', String(total));
         }
-        if (reset) reset.hidden = !(q || state.platform !== 'all' || state.access !== 'all' || state.difficulty !== 'all');
+        if (reset) reset.hidden = !(q || state.kind !== 'all' || state.platform !== 'all' || state.access !== 'all' || state.difficulty !== 'all');
       }
 
       controls.forEach(function (b) {
@@ -270,7 +361,7 @@ const searchText = (w: Item) => [
       if (form) form.addEventListener('submit', function (e) { e.preventDefault(); });
 
       if (reset) reset.addEventListener('click', function () {
-        state = { platform: 'all', access: 'all', difficulty: 'all' };
+        state = { kind: 'all', platform: 'all', access: 'all', difficulty: 'all' };
         input.value = '';
         syncPressed();
         applyFilters();
@@ -344,6 +435,27 @@ const searchText = (w: Item) => [
   }
   .filterbar__reset:hover { color: var(--accent); border-color: var(--accent); }
   .filterbar__reset[hidden] { display: none; }
+  .wugroup { margin: 0 0 56px; }
+  .wugroup:last-child { margin-bottom: 0; }
+  .wugroup[hidden] { display: none; }
+  .wugroup__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .wugroup__head .kicker { margin: 0 0 6px; }
+  .wugroup__title { font-size: clamp(26px, 3vw, 34px); line-height: 1.1; margin: 0; }
+  .wugroup__blurb { color: var(--ink-2); font-size: 15px; margin: 8px 0 0; max-width: 62ch; }
+  .wugroup__count {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-bottom: 4px;
+  }
   @media (max-width: 640px) {
     .filterbar { padding: 16px; }
   }

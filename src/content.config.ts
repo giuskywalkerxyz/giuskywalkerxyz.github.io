@@ -38,6 +38,7 @@ const protectedWriteups = defineCollection({
     title: z.string(),
     machine: z.string(),
     platform: z.string().default('HackTheBox'),
+    kind: z.enum(['machine', 'sherlock']).default('machine'),
     difficulty: z.enum(['Easy', 'Medium', 'Hard', 'Insane']),
     os: z.string(),
     season: z.string().optional(),

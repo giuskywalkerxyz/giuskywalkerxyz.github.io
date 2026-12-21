@@ -181,14 +181,14 @@ const breadcrumbLd = {
           <h2>{pt ? 'Writeup selado' : 'Sealed writeup'}</h2>
           {pt ? (
             <p>
-              {d.machine} ainda é uma máquina <strong>ativa</strong> do HackTheBox, então a cadeia de ataque não é
+              {d.machine} ainda é {isSherlock ? 'um Sherlock' : 'uma máquina'} <strong>{isSherlock ? 'ativo' : 'ativa'}</strong> do HackTheBox, então {isSherlock ? 'a trilha de evidências e as respostas' : 'a cadeia de ataque'} não é
               publicada abertamente. O writeup (em inglês) é cifrado com AES-256-GCM e decifrado localmente no seu
               navegador. Há duas formas de desbloquear: <strong>assine</strong> para receber a senha de acesso, ou
               informe a senha se você já a tem.
             </p>
           ) : (
             <p>
-              {d.machine} is still an <strong>active</strong> HackTheBox machine, so the attack chain isn't
+              {d.machine} is still an <strong>active</strong> HackTheBox {isSherlock ? 'Sherlock' : 'machine'}, so {isSherlock ? 'the evidence trail and answers aren\'t' : 'the attack chain isn\'t'}
               published in the open. The writeup is AES-256-GCM encrypted and decrypted locally in your
               browser. There are two ways to unlock it: <strong>subscribe</strong> to receive the access
               password, or enter the password if you already have it.

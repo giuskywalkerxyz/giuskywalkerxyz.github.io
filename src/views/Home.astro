@@ -58,7 +58,7 @@ const c = pt
       cveH: 'Vulnerabilidades <em>divulgadas</em>',
       cveBtn: 'Todas as divulgações',
       wuH: '<em>Writeups</em> recentes',
-      wuP: 'Cadeias de ataque completas de máquinas do HackTheBox e de labs de red team em IA. Máquinas ativas ficam seladas até serem aposentadas.',
+      wuP: 'Cadeias de ataque e investigações completas de máquinas e Sherlocks do HackTheBox e de labs de red team em IA. Máquinas ativas ficam seladas até serem aposentadas.',
       wuBtn: 'Todos os writeups',
       sealed: 'selado',
       retired: 'aposentada',
@@ -103,7 +103,7 @@ const c = pt
       cveH: 'Disclosed <em>vulnerabilities</em>',
       cveBtn: 'All disclosures',
       wuH: 'Recent <em>writeups</em>',
-      wuP: 'End-to-end attack chains from HackTheBox machines and AI red-team labs. Active machines stay sealed until they retire.',
+      wuP: 'End-to-end attack chains and forensic investigations from HackTheBox machines and Sherlocks plus AI red-team labs. Active machines stay sealed until they retire.',
       wuBtn: 'All writeups',
       sealed: 'sealed',
       retired: 'retired',
@@ -115,7 +115,7 @@ const c = pt
     };
 
 
-const htbRows = writeups.slice(0, 3).map((w) => ({ href: lp(lang, `/writeups/${w.id}/`), date: w.data.date, title: w.data.machine, summary: w.data.summary, tags: [w.data.platform, w.data.difficulty, w.locked ? c.sealed : c.retired] }));
+const htbRows = writeups.slice(0, 3).map((w) => ({ href: lp(lang, `/writeups/${w.id}/`), date: w.data.date, title: w.data.machine, summary: w.data.summary, tags: [w.data.kind === 'sherlock' ? 'HackTheBox Sherlock' : w.data.platform, w.data.difficulty, w.locked ? c.sealed : c.retired] }));
 const aiRows = ai.slice(0, 2).map((w) => ({ href: lp(lang, `/ai/${w.id}/`), date: w.data.date, title: w.data.title.replace(/^Arkx — /, ''), summary: w.data.summary, tags: [w.data.platform || 'Arkx', pt ? 'IA/LLM' : 'AI/LLM', w.data.severity] }));
 const latest = [...htbRows, ...aiRows].sort((a, b) => +b.date - +a.date || a.title.localeCompare(b.title));
 ---

@@ -16,9 +16,11 @@ const published = new Date(d.date).toISOString();
 const modified = new Date().toISOString();
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const isProLab = d.platform === 'HackTheBox Pro Lab';
-const pageTitle = `${d.machine} ${isProLab ? 'Pro Lab ' : ''}Writeup — HackTheBox`;
-const metaDescription = `HackTheBox ${d.machine}${isProLab ? ' Pro Lab' : ''} writeup by ${SITE.name}: ${d.summary}`;
-const seoKeywords = ['HackTheBox', 'HackTheBox writeup', d.machine, `${d.machine} writeup`, 'writeup', d.os, d.difficulty, ...(d.tags || [])].join(', ');
+const isSherlock = d.kind === 'sherlock';
+const label = isSherlock ? 'Sherlock ' : isProLab ? 'Pro Lab ' : '';
+const pageTitle = `${d.machine} ${label}Writeup — HackTheBox`;
+const metaDescription = `HackTheBox ${label}${d.machine} writeup by ${SITE.name}: ${d.summary}`;
+const seoKeywords = ['HackTheBox', `HackTheBox ${label}writeup`.replace('  ', ' '), d.machine, `${d.machine} writeup`, 'writeup', d.os, d.difficulty, ...(d.tags || [])].join(', ');
 const [publicWriteups, protectedWriteups] = await Promise.all([
   getCollection('writeups', (e: any) => !e.data.draft),
   getCollection('protectedWriteups', (e: any) => !e.data.draft),
@@ -42,14 +44,14 @@ const jsonLd = {
   mainEntityOfPage: canonicalUrl,
   image: new URL('/og-image.png', Astro.site).href,
   keywords: seoKeywords,
-  articleSection: 'HackTheBox Writeups',
+  articleSection: isSherlock ? 'HackTheBox Sherlock Writeups' : 'HackTheBox Writeups',
   author: { '@type': 'Person', name: SITE.name, url: new URL('/', Astro.site).href },
   publisher: { '@type': 'Person', name: SITE.name, url: new URL('/', Astro.site).href },
   isAccessibleForFree: kind !== 'protected',
   about: {
     '@type': 'SoftwareApplication',
-    name: `HackTheBox ${d.machine}`,
-    applicationCategory: 'Security CTF challenge',
+    name: `HackTheBox ${label}${d.machine}`,
+    applicationCategory: isSherlock ? 'Security CTF forensic challenge' : 'Security CTF challenge',
     operatingSystem: d.os,
   },
 };
@@ -77,7 +79,7 @@ const breadcrumbLd = {
           <img
             class="machinehead__avatar"
             src={d.image}
-            alt={`${d.machine} — HackTheBox machine`}
+            alt={`${d.machine} — HackTheBox ${isSherlock ? 'Sherlock' : 'machine'}`}
             width="88"
             height="88"
             loading="eager"
@@ -85,10 +87,11 @@ const breadcrumbLd = {
           />
         )}
         <div class="machinehead__text">
-          <p class="kicker">{d.platform.toLowerCase()} · writeup{kind === 'protected' ? (pt ? ' · selado' : ' · sealed') : ''}</p>
+          <p class="kicker">{d.platform.toLowerCase()} · {isSherlock ? 'sherlock ' : ''}writeup{kind === 'protected' ? (pt ? ' · selado' : ' · sealed') : ''}</p>
           <h1>{d.machine}</h1>
           <div class="article__meta">
             <span class={diffClass}>{d.difficulty}</span>
+            {isSherlock && <span class="tag">Sherlock</span>}
             <span class="tag">{d.os}</span>
             {d.season && <span class="tag">{d.season}</span>}
             {d.points && <span class="tag">+{d.points} pts</span>}
@@ -102,7 +105,11 @@ const breadcrumbLd = {
     </header>
 
     <section class="writeup-facts">
-      <p><strong>{d.machine}</strong> is {/^[aeiou]/i.test(d.difficulty) ? 'an' : 'a'} {d.difficulty.toLowerCase()} {d.os} machine on {d.platform}. This writeup by {SITE.name} covers the full attack chain from reconnaissance to root, with commands, screenshots and the captured flags.</p>
+      {isSherlock ? (
+        <p><strong>{d.machine}</strong> is {/^[aeiou]/i.test(d.difficulty) ? 'an' : 'a'} {d.difficulty.toLowerCase()} {d.os} Sherlock on {d.platform}. This writeup by {SITE.name} walks through the artifact triage, the evidence trail and the verified answers to every task.</p>
+      ) : (
+        <p><strong>{d.machine}</strong> is {/^[aeiou]/i.test(d.difficulty) ? 'an' : 'a'} {d.difficulty.toLowerCase()} {d.os} machine on {d.platform}. This writeup by {SITE.name} covers the full attack chain from reconnaissance to root, with commands, screenshots and the captured flags.</p>
+      )}
       {d.tags && d.tags.length > 0 && <p class="writeup-facts__tags">{d.tags.join(' · ')}</p>}
     </section>
 

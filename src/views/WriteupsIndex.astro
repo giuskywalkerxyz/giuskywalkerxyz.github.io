@@ -65,6 +65,7 @@ const searchText = (w: Item) => [
   w.summary,
   w.vendor,
   w.vendor === 'HackTheBox Pro Lab' ? 'pro lab' : '',
+  w.type === 'htb' && w.data.kind === 'sherlock' ? 'sherlock dfir forensics blue team' : '',
   w.type === 'htb'
     ? `${w.data.difficulty} ${w.data.os} ${w.data.season || ''} ${(w.data.tags || []).join(' ')}`
     : `${w.data.severity} ${w.data.vuln} ${(w.data.tags || []).join(' ')}`,
@@ -76,8 +77,8 @@ const searchText = (w: Item) => [
   title="Writeups"
   active="writeups"
   description={pt
-    ? 'Writeups de CTF por plataforma — HackTheBox, Arkx e outros. Máquinas aposentadas são públicas; máquinas ativas ficam seladas até serem aposentadas.'
-    : 'CTF writeups across platforms — HackTheBox, Arkx and more. Retired machines are public; active machines are sealed until they retire.'}
+    ? 'Writeups de CTF por plataforma — HackTheBox, Arkx e outros. Máquinas e Sherlocks aposentados são públicos; máquinas ativas ficam seladas até serem aposentadas.'
+    : 'CTF writeups across platforms — HackTheBox, Arkx and more. Retired machines and Sherlocks are public; active machines are sealed until they retire.'}
 >
   <header class="pagehead">
     <p class="kicker">ls -t writeups/</p>
@@ -85,20 +86,21 @@ const searchText = (w: Item) => [
       <>
         <h1><em>Writeups</em> de CTF</h1>
         <p class="lede">
-          Cadeias de ataque completas de desafios de CTF — máquinas do HackTheBox e labs de exploração
-          de agentes de IA (Arkx), com a plataforma destacada em cada entrada. Máquinas aposentadas são
-          públicas; writeups de máquinas ativas ficam selados (AES-256-GCM, decifrados no navegador),
-          porque a própria cadeia é o spoiler. Os writeups estão em inglês.
+          Cadeias de ataque e investigações completas de desafios de CTF — máquinas e Sherlocks do
+          HackTheBox, além de labs de exploração de agentes de IA (Arkx), com a plataforma destacada
+          em cada entrada. Desafios aposentados são públicos; writeups de máquinas ativas ficam selados
+          (AES-256-GCM, decifrados no navegador), porque a própria cadeia é o spoiler. Os writeups estão
+          em inglês.
         </p>
       </>
     ) : (
       <>
         <h1>CTF <em>writeups</em></h1>
         <p class="lede">
-          End-to-end attack chains from CTF challenges — HackTheBox machines and AI agent exploitation
-          labs (Arkx), with the platform called out on each entry. Retired machines are public; writeups
-          for active-season machines are sealed (AES-256-GCM, decrypted in the browser) because the
-          chain itself is the spoiler.
+          End-to-end attack chains and forensic investigations from CTF challenges — HackTheBox
+          machines and Sherlocks, plus AI agent exploitation labs (Arkx), with the platform called out
+          on each entry. Retired challenges are public; writeups for active-season machines are sealed
+          (AES-256-GCM, decrypted in the browser) because the chain itself is the spoiler.
         </p>
       </>
     )}
@@ -112,7 +114,7 @@ const searchText = (w: Item) => [
         type="search"
         inputmode="search"
         spellcheck="false"
-        placeholder={pt ? 'máquina, plataforma, SO, tag, dificuldade…' : 'machine, platform, OS, tag, difficulty…'}
+        placeholder={pt ? 'máquina, Sherlock, plataforma, SO, tag, dificuldade…' : 'machine, Sherlock, platform, OS, tag, difficulty…'}
       />
     </div>
 
@@ -181,10 +183,11 @@ const searchText = (w: Item) => [
           {w.type === 'htb' ? (
             <>
               <span class={`badge badge--${w.data.difficulty.toLowerCase()}`}>{w.data.difficulty}</span>
+              {w.data.kind === 'sherlock' && <span class="tag">Sherlock</span>}
               <span class="tag">{w.data.os}</span>
               {w.locked
                 ? <span class="badge badge--solid">{pt ? 'selado' : 'sealed'}</span>
-                : <span class="tag">{pt ? 'aposentada' : 'retired'}</span>}
+                : <span class="tag">{pt ? (w.data.kind === 'sherlock' ? 'aposentado' : 'aposentada') : 'retired'}</span>}
             </>
           ) : (
             <>

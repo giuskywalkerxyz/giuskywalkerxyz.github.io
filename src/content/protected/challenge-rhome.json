@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Rhome (Challenge)",
+  "machine": "Rhome",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Crypto",
+  "date": "2026-12-23",
+  "tags": [
+    "challenge",
+    "crypto"
+  ],
+  "summary": "Easy Crypto challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Rhome is an active Easy Crypto challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Rhome — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-rhome-scripts.zip",
+      "size": 708,
+      "files": [
+        "challenge-rhome-scripts/497-rhome.solve.py"
+      ],
+      "url": "/writeups/challenge-rhome/challenge-rhome-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "ZBdFUrKDHvJJstBAIVuPUg==",
+    "iv": "eaDwImRap6/AUiU0",
+    "ct": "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"
+  }
+}

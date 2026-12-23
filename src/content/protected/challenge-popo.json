@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — POPO (Challenge)",
+  "machine": "POPO",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Crypto",
+  "date": "2026-12-23",
+  "tags": [
+    "challenge",
+    "crypto"
+  ],
+  "summary": "Medium Crypto challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "POPO is an active Medium Crypto challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "POPO — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-popo-scripts.zip",
+      "size": 451,
+      "files": [
+        "challenge-popo-scripts/639-popo.solve.py"
+      ],
+      "url": "/writeups/challenge-popo/challenge-popo-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "AGZVQqV/+TDvGVmx9zX5GQ==",
+    "iv": "xxFgnKw7cvCmtJaF",
+    "ct": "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"
+  }
+}

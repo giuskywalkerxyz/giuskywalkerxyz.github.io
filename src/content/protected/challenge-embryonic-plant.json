@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Embryonic Plant (Challenge)",
+  "machine": "Embryonic Plant",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Crypto",
+  "date": "2026-12-23",
+  "tags": [
+    "challenge",
+    "crypto"
+  ],
+  "summary": "Easy Crypto challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Embryonic Plant is an active Easy Crypto challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Embryonic Plant — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-embryonic-plant-scripts.zip",
+      "size": 658,
+      "files": [
+        "challenge-embryonic-plant-scripts/364-embryonic-plant.solve.py"
+      ],
+      "url": "/writeups/challenge-embryonic-plant/challenge-embryonic-plant-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "S8E2KV6Y0ljzhoQ5V1sAAQ==",
+    "iv": "Aq8tknDNgHkvhP79",
+    "ct": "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"
+  }
+}

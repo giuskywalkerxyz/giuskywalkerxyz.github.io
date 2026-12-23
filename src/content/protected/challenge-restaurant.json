@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Restaurant (Challenge)",
+  "machine": "Restaurant",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Pwn",
+  "date": "2026-12-23",
+  "tags": [
+    "challenge",
+    "pwn"
+  ],
+  "summary": "Easy Pwn challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Restaurant is an active Easy Pwn challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Restaurant — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-restaurant-scripts.zip",
+      "size": 677,
+      "files": [
+        "challenge-restaurant-scripts/200-restaurant.solve.py"
+      ],
+      "url": "/writeups/challenge-restaurant/challenge-restaurant-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "yfGlNXS4Xekckzh/qmYi+Q==",
+    "iv": "KkSdrsqfOoeNGtk1",
+    "ct": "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"
+  }
+}

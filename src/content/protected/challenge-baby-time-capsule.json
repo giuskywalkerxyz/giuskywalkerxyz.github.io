@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Baby Time Capsule (Challenge)",
+  "machine": "Baby Time Capsule",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Very Easy",
+  "os": "Crypto",
+  "date": "2026-12-23",
+  "tags": [
+    "challenge",
+    "crypto"
+  ],
+  "summary": "Very Easy Crypto challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Baby Time Capsule is an active Very Easy Crypto challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Baby Time Capsule — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-baby-time-capsule-scripts.zip",
+      "size": 507,
+      "files": [
+        "challenge-baby-time-capsule-scripts/365-baby-time-capsule.solve.py"
+      ],
+      "url": "/writeups/challenge-baby-time-capsule/challenge-baby-time-capsule-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "hvYhFt3y8E8zVEjqw/KHhw==",
+    "iv": "1yB9cZoI77TCF44t",
+    "ct": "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"
+  }
+}

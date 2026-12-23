@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — RAuth (Challenge)",
+  "machine": "RAuth",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Reversing",
+  "date": "2026-12-23",
+  "tags": [
+    "challenge",
+    "reversing"
+  ],
+  "summary": "Easy Reversing challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "RAuth is an active Easy Reversing challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "RAuth — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-rauth-scripts.zip",
+      "size": 639,
+      "files": [
+        "challenge-rauth-scripts/231-rauth.solve.py"
+      ],
+      "url": "/writeups/challenge-rauth/challenge-rauth-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "DiTewu5sVIL5ceYxVrvWvQ==",
+    "iv": "nROiWbhUMgonRZUM",
+    "ct": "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"
+  }
+}

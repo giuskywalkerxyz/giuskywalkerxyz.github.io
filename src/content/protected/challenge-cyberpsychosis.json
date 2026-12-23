@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Cyberpsychosis (Challenge)",
+  "machine": "Cyberpsychosis",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Reversing",
+  "date": "2026-12-23",
+  "tags": [
+    "challenge",
+    "reversing"
+  ],
+  "summary": "Easy Reversing challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Cyberpsychosis is an active Easy Reversing challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Cyberpsychosis — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-cyberpsychosis-scripts.zip",
+      "size": 718,
+      "files": [
+        "challenge-cyberpsychosis-scripts/536-cyberpsychosis.solve.py"
+      ],
+      "url": "/writeups/challenge-cyberpsychosis/challenge-cyberpsychosis-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "BMYHoBgYpRySED8ab51Ffw==",
+    "iv": "AGBlt8BX1ItN7afe",
+    "ct": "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"
+  }
+}

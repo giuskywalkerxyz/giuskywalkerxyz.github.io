@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — ARMs Race (Challenge)",
+  "machine": "ARMs Race",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Reversing",
+  "date": "2026-12-23",
+  "tags": [
+    "challenge",
+    "reversing"
+  ],
+  "summary": "Easy Reversing challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "ARMs Race is an active Easy Reversing challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "ARMs Race — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-arms-race-scripts.zip",
+      "size": 766,
+      "files": [
+        "challenge-arms-race-scripts/593-arms-race.solve.py"
+      ],
+      "url": "/writeups/challenge-arms-race/challenge-arms-race-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "DslkLs6DmXD/jtSu752Xbw==",
+    "iv": "8CZy/ylHdcHYqYeI",
+    "ct": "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"
+  }
+}

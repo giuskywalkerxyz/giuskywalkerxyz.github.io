@@ -292,7 +292,7 @@ h1 em, h2 em { color: var(--accent); }
   color: var(--ink-2);
   white-space: nowrap;
 }
-.badge--easy, .badge--low { color: var(--sev-low); border-color: currentColor; }
+.badge--very-easy, .badge--easy, .badge--low { color: var(--sev-low); border-color: currentColor; }
 .badge--medium { color: var(--sev-med); border-color: currentColor; }
 .badge--hard, .badge--high { color: var(--sev-high); border-color: currentColor; }
 .badge--insane, .badge--critical { color: var(--sev-crit); border-color: currentColor; }

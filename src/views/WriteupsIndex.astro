@@ -17,7 +17,7 @@ type Item = {
   summary: string;
   type: 'htb' | 'ai';
   // Grouping on the listing: HackTheBox boxes, HackTheBox Sherlocks (DFIR), AI labs.
-  kind: 'machine' | 'sherlock' | 'ai';
+  kind: 'machine' | 'sherlock' | 'challenge' | 'ai';
   locked?: boolean;
   data: any;
 };
@@ -27,13 +27,13 @@ const pub = (await getCollection('writeups', (e) => !e.data.draft)).map((e): Ite
   id: e.id, href: `/writeups/${e.id}/`, vendor: e.data.platform || 'HackTheBox',
   vslug: vslugify(e.data.platform || 'HackTheBox'), date: e.data.date,
   title: e.data.machine, summary: e.data.summary, type: 'htb',
-  kind: e.data.kind === 'sherlock' ? 'sherlock' : 'machine', locked: false, data: e.data,
+  kind: e.data.kind === 'challenge' ? 'challenge' : e.data.kind === 'sherlock' ? 'sherlock' : 'machine', locked: false, data: e.data,
 }));
 const prot = (await getCollection('protectedWriteups', (e) => !e.data.draft)).map((e): Item => ({
   id: e.id, href: `/writeups/${e.id}/`, vendor: e.data.platform || 'HackTheBox',
   vslug: vslugify(e.data.platform || 'HackTheBox'), date: e.data.date,
   title: e.data.machine, summary: e.data.summary, type: 'htb',
-  kind: e.data.kind === 'sherlock' ? 'sherlock' : 'machine', locked: true, data: e.data,
+  kind: e.data.kind === 'challenge' ? 'challenge' : e.data.kind === 'sherlock' ? 'sherlock' : 'machine', locked: true, data: e.data,
 }));
 const ai = (await getCollection('ai', (e) => !e.data.draft)).map((e): Item => ({
   id: e.id, href: `/ai/${e.id}/`, vendor: e.data.platform || 'Arkx',
@@ -50,6 +50,7 @@ const all = [...pub, ...prot, ...ai].sort(
 const groups: { key: Item['kind']; items: Item[] }[] = [
   { key: 'machine', items: all.filter((w) => w.kind === 'machine') },
   { key: 'sherlock', items: all.filter((w) => w.kind === 'sherlock') },
+  { key: 'challenge', items: all.filter((w) => w.kind === 'challenge') },
   { key: 'ai', items: all.filter((w) => w.kind === 'ai') },
 ].filter((g) => g.items.length > 0) as { key: Item['kind']; items: Item[] }[];
 
@@ -57,6 +58,7 @@ const kindTabs: { value: string; label: string; n: number }[] = [
   { value: 'all', label: pt ? 'Todos' : 'All', n: all.length },
   ...(groups.some((g) => g.key === 'machine') ? [{ value: 'machine', label: pt ? 'Máquinas HTB' : 'HTB boxes', n: all.filter((w) => w.kind === 'machine').length }] : []),
   ...(groups.some((g) => g.key === 'sherlock') ? [{ value: 'sherlock', label: 'Sherlocks', n: all.filter((w) => w.kind === 'sherlock').length }] : []),
+  ...(groups.some((g) => g.key === 'challenge') ? [{ value: 'challenge', label: pt ? 'Desafios HTB' : 'HTB challenges', n: all.filter((w) => w.kind === 'challenge').length }] : []),
   ...(groups.some((g) => g.key === 'ai') ? [{ value: 'ai', label: pt ? 'Labs de IA' : 'AI labs', n: all.filter((w) => w.kind === 'ai').length }] : []),
 ];
 
@@ -75,8 +77,15 @@ const groupCopy: Record<Item['kind'], { kicker: string; title: string; titlePt: 
     blurb: 'Offline forensics investigations: artifact triage, timeline reconstruction and the evidence trail.',
     blurbPt: 'Investigações forenses offline: triagem de artefatos, reconstrução de linha do tempo e cadeia de evidências.',
   },
+  challenge: {
+    kicker: '03 · challenges',
+    title: 'HackTheBox <em>challenges</em>',
+    titlePt: 'Desafios <em>HackTheBox</em>',
+    blurb: 'Single-target challenges: web, pwn, crypto, reversing, forensics, blockchain and more.',
+    blurbPt: 'Desafios de alvo único: web, pwn, crypto, reversing, forense, blockchain e mais.',
+  },
   ai: {
-    kicker: '03 · ai labs',
+    kicker: '04 · ai labs',
     title: 'Arkx <em>AI labs</em>',
     titlePt: 'Labs de IA <em>Arkx</em>',
     blurb: 'Agent and LLM exploitation challenges with a cloud console in the loop.',
@@ -94,10 +103,10 @@ const vendors = [...counts.values()].sort((a, b) => b.n - a.n);
 
 const unsealedCount = all.filter((w) => !w.locked).length;
 const sealedCount = all.filter((w) => w.locked).length;
-const difficultyOrder = ['Easy', 'Medium', 'Hard', 'Insane'];
+const difficultyOrder = ['Very Easy', 'Easy', 'Medium', 'Hard', 'Insane'];
 const difficulties = difficultyOrder
   .map((label) => ({
-    key: label.toLowerCase(),
+    key: label.toLowerCase().replace(/ /g, '-'),
     label,
     n: all.filter((w) => w.type === 'htb' && w.data.difficulty === label).length,
   }))

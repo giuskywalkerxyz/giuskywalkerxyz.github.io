@@ -9,7 +9,7 @@ const lang = langOf(Astro.url.pathname);
 const t = useT(lang);
 const pt = lang === 'pt';
 const d = entry.data;
-const diffClass = `badge badge--${d.difficulty.toLowerCase()}`;
+const diffClass = `badge badge--${d.difficulty.toLowerCase().replace(/ /g, '-')}`;
 const Content = kind === 'public' ? (await render(entry)).Content : null;
 
 const published = new Date(d.date).toISOString();
@@ -17,7 +17,8 @@ const modified = new Date().toISOString();
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const isProLab = d.platform === 'HackTheBox Pro Lab';
 const isSherlock = d.kind === 'sherlock';
-const label = isSherlock ? 'Sherlock ' : isProLab ? 'Pro Lab ' : '';
+const isChallenge = d.kind === 'challenge';
+const label = isSherlock ? 'Sherlock ' : isChallenge ? 'Challenge ' : isProLab ? 'Pro Lab ' : '';
 const pageTitle = `${d.machine} ${label}Writeup — HackTheBox`;
 const metaDescription = `HackTheBox ${label}${d.machine} writeup by ${SITE.name}: ${d.summary}`;
 const seoKeywords = ['HackTheBox', `HackTheBox ${label}writeup`.replace('  ', ' '), d.machine, `${d.machine} writeup`, 'writeup', d.os, d.difficulty, ...(d.tags || [])].join(', ');
@@ -87,7 +88,7 @@ const breadcrumbLd = {
           />
         )}
         <div class="machinehead__text">
-          <p class="kicker">{d.platform.toLowerCase()} · {isSherlock ? 'sherlock ' : ''}writeup{kind === 'protected' ? (pt ? ' · selado' : ' · sealed') : ''}</p>
+          <p class="kicker">{d.platform.toLowerCase()} · {isSherlock ? 'sherlock ' : isChallenge ? 'challenge ' : ''}writeup{kind === 'protected' ? (pt ? ' · selado' : ' · sealed') : ''}</p>
           <h1>{d.machine}</h1>
           <div class="article__meta">
             <span class={diffClass}>{d.difficulty}</span>
@@ -107,6 +108,8 @@ const breadcrumbLd = {
     <section class="writeup-facts">
       {isSherlock ? (
         <p><strong>{d.machine}</strong> is {/^[aeiou]/i.test(d.difficulty) ? 'an' : 'a'} {d.difficulty.toLowerCase()} {d.os} Sherlock on {d.platform}. This writeup by {SITE.name} walks through the artifact triage, the evidence trail and the verified answers to every task.</p>
+      ) : isChallenge ? (
+        <p><strong>{d.machine}</strong> is {/^[aeiou]/i.test(d.difficulty) ? 'an' : 'a'} {d.difficulty.toLowerCase()} {d.os} challenge on {d.platform}. This writeup by {SITE.name} explains the vulnerability, the solve step by step and the script that gets the flag.</p>
       ) : (
         <p><strong>{d.machine}</strong> is {/^[aeiou]/i.test(d.difficulty) ? 'an' : 'a'} {d.difficulty.toLowerCase()} {d.os} machine on {d.platform}. This writeup by {SITE.name} covers the full attack chain from reconnaissance to root, with commands, screenshots and the captured flags.</p>
       )}

@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — TicTacToed (Challenge)",
+  "machine": "TicTacToed",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Pwn",
+  "date": "2026-12-23",
+  "tags": [
+    "challenge",
+    "pwn"
+  ],
+  "summary": "Medium Pwn challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "TicTacToed is an active Medium Pwn challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "TicTacToed — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-tictactoed-scripts.zip",
+      "size": 1226,
+      "files": [
+        "challenge-tictactoed-scripts/882-tictactoed.solve.py"
+      ],
+      "url": "/writeups/challenge-tictactoed/challenge-tictactoed-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "Ms/jLa0pLxCoHYVJ1+67Qw==",
+    "iv": "JuYHY6NM62CWwrWT",
+    "ct": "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"
+  }
+}

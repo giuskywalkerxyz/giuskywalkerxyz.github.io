@@ -17,20 +17,17 @@ export async function GET(context: APIContext) {
   const rows: Row[] = [];
   const add = (path: string, lastmod: string) => rows.push({ path, lastmod });
 
-  // Static pages — both languages.
-  const today = iso();
-  for (const p of STATIC) {
-    add(p, today);
-    add('pt-br/' + p, today);
-  }
-
-  // Content collections — one URL per language, lastmod from the entry date.
+  // Content collections — one URL per language, lastmod from the entry's own date
+  // (a real date lets Google trust lastmod and crawl new pages first).
+  // Index pages get the newest date of the collections they list.
+  const newest: Record<string, string> = {};
   const push = async (name: 'writeups' | 'protectedWriteups' | 'ai' | 'articles' | 'cves', base: string) => {
     const entries = await getCollection(name as any, (e: any) => !e.data.draft);
     for (const e of entries) {
-      const lm = iso();
+      const lm = iso(e.data.date);
       add(`${base}/${e.id}/`, lm);
       add(`pt-br/${base}/${e.id}/`, lm);
+      if (!newest[base] || lm > newest[base]) newest[base] = lm;
     }
   };
   await push('writeups', 'writeups');
@@ -38,6 +35,15 @@ export async function GET(context: APIContext) {
   await push('ai', 'ai');
   await push('articles', 'articles');
   await push('cves', 'cves');
+
+  // Static pages — both languages, placed first in the file.
+  const latest = Object.values(newest).sort().pop() ?? iso();
+  const staticRows: Row[] = [];
+  for (const p of STATIC) {
+    const lm = newest[p.replace(/\/$/, '')] ?? latest;
+    staticRows.push({ path: p, lastmod: lm }, { path: 'pt-br/' + p, lastmod: lm });
+  }
+  rows.unshift(...staticRows);
 
   const seen = new Set<string>();
   const urls = rows

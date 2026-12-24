@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Like a Glove (Challenge)",
+  "machine": "Like a Glove",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Like a Glove is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Like a Glove — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-like-a-glove-scripts.zip",
+      "size": 941,
+      "files": [
+        "challenge-like-a-glove-scripts/754-like-a-glove.solve.py"
+      ],
+      "url": "/writeups/challenge-like-a-glove/challenge-like-a-glove-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "zvWuVJheVeEokW6GaXTj6g==",
+    "iv": "Y1Al2nySdwnACPwd",
+    "ct": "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"
+  }
+}

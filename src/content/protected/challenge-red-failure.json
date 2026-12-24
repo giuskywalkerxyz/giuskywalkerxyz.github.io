@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Red Failure (Challenge)",
+  "machine": "Red Failure",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Red Failure is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Red Failure — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-red-failure-scripts.zip",
+      "size": 1501,
+      "files": [
+        "challenge-red-failure-scripts/291-red-failure.solve.py"
+      ],
+      "url": "/writeups/challenge-red-failure/challenge-red-failure-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "FwzqWbETADiCEbwlJK5vTg==",
+    "iv": "M4/xgo1bIUggaw3+",
+    "ct": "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"
+  }
+}

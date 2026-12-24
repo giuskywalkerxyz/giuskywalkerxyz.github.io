@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Debugging Interface (Challenge)",
+  "machine": "Debugging Interface",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Very Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Very Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Debugging Interface is an active Very Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Debugging Interface — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-debugging-interface-scripts.zip",
+      "size": 545,
+      "files": [
+        "challenge-debugging-interface-scripts/207-debugging-interface.solve.py"
+      ],
+      "url": "/writeups/challenge-debugging-interface/challenge-debugging-interface-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "Py9gxuLwjrFTXgmUyuF0Rg==",
+    "iv": "muCEwTUuqUcwF6k+",
+    "ct": "V/bEeJXy5i2rNJXuW+Pi7JItt7d8Hyh9pBWWb5r+66R1pUn5mwc1bmd4qOUZPOfrHo+R4yfhujtwM6/b70mgLjeX4QgtAGHqzka++a/n0Gx1IysXivnI6YMFBaTkyCTA7roUJ/dhaBONqtdu0mUWUkZF3I0ByUSWsOgdDQ6NtEG8f9tURczwxrMGhep6iVKltnoQtoX9gKvO4eG/sbM2lPE+RUFvLr8gboYZ9Pp0huLPlb77K6BXQI5CE7djblObr2XOZYCmRGtxrPs3w24Z2f6i2pxFQzgVn2KRfFT/2bLVYjMTjvXuLSFirr4yngahtRF/i02j8ROGX2QnNMq/dXrfGlmvwe/Sf5q96JbXAKuOein0eoFZfa5yXQSS5JsSfDdCU/zOuoXWSLLd/anAgTyvXwh67lVjjfUbgiEdY8RoxE3g4/Mln0N9QGKgZgNS2WA7QTSuoHGYMq+tAnCu/ollQMyDvNq+n5/U+PMKw397Yk08dvERpewsc7EhNagYVOCJYwIa1cfdlSQ+QxPSk3aQMfkFo8qFpidsvhCgHe3AQfoH0/Y3Wj501EO1qrTp1FNXXzFgjnmfcTShRyIJYL+DRAL5WnEt5sSPtwoFcaKn23aGGymOkzKIplZdOCrSlINxpBjvsCOz6tgiJNDBG9XSIdrD/bD7EYbHLchIO6aJaQru9O1SDeoZ6mIRKB7F1t4lU3B61SwYlbDGewcHlEL/WPTKLfJ3+k7JBF80MU/wVNuQ6RuABcL8WUL4Ie0r89REnOGooTYBBf2DWzR7MPVl6t1md5PJ//vqsofx+8sEZFbpgyhT35xuxezE5C99/55glayyWS2NCJA/cuxTgu+u04/8tTRffqOkmkQd7RqJvTmDecqdEoGfb9T8LnmE2EZ1J2UGcYW5QsqhDOifdEjK+BE1CCkF5JcctFomRP3P3pBA9Wx+ZHJLhEqMxI8h5GG9rOBjZVFhiyfnREGzTy/gFNCgOcm+ej1llz+NEyWvorCTkfxpk1J99m7y6IFV5S4FAiEAEleOWCKhBRA1w3rxIW2hcvaU6gXHg0HHTUiimALhWO6SDKGWyCw+CDT1UpkmYqcgnFXiEXoxsZE0LRBXpDPhclbXHP1xjPOM8vWM1XV2n105AqenGP1iq7bSdUORlYud+4Hjbfc+r44dEllMVSFJ9/WE/zBqduuk2QyzhSgkhBO4rJEzQZty24yigqf+jN7nDjwpvHxrWptOn9R2zjk2hMhyJNR0D0M/ISNsckaJK35uaAek+adwWI+6gaYmZsUugt0js3q2r97pNtwkg4ubJ5eYQMYGc7KFT1yXIpCSF2hMFzxBFtZW0VJ+75wFsUZelMMkGEMj9K+o123hifNEwdf8vD2cZpG9G3H/mnk/9HRy/xbfY00zLTi+OiZZ7B5SKD7phLlU2RlELO9BcCA5xwAY9V9wQpB0CHihrYgAC7T0UImTpl0//PRv9t+WcakOEEh3rr1ITSK8d9suM9nK2e5en4zd9ugpqd2AmorHKMUASJHEPIsWYeJuLd8fbN+zs6Wt7MIPbKxV0t6L+gRs2uAUMyBRvtpol8qBqbTPstNlPQRV8T9EVDwynTfjlLXaJKiGEKAiY/Q1tBIs3ya9yDIZrtKeq+BOo/6PACau13YEmIUf76T5MS7fLuCSYJizukoTWmcKArP+xcOe9DlEC7xceUhY8Oc1ByywUwlwP0iiP+KIxfvfu06T5cps68pAnKfpWRoZprCJ4MqNryiX9oQKl7sVdtJwLzUyzMvFGkpDPDgCWgKWt+CTtBeLtNGAOWbEYWr8Mtn9oyfndOWIz08aVPAu9WAECJs9BFHd6zQaZFVoZOclU+CmJTgZdprFg4dVqToAX/uZWPus3FNrt/QePwwfuf0Z6KPt9CXzKZ7+jW3mJJNt390oMLY2c5F2zkbZhqNmuPK3BCIUAfYR3rx/dBFrjjz96ReWd6WFTdZble1q2iKEbYlJ8Vl+ZKF2aDQG9YqHRyCNwa/6EB7m9d3QR+oh3XMRHcz9tZE82I8crVEIAlVI1PyfBG725ZPHd45+SytsDyRfKKTnGSmwrf5444DnAsd6wccQaXP6mOx7Zr+bKK0qnyugdFK+oJ+5vNQt/UnGWjwuLnKOZD+wiNnUEzkYTID186rjWXrjFTPVZi2VyP/+Q9uf4GB+2/hxB8Xyi6B955385impKlvyB/opwF6y+ss514+WfkLl9gevgrXp166ROQ=="
+  }
+}

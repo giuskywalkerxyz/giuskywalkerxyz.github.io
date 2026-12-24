@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Exatlon (Challenge)",
+  "machine": "Exatlon",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Exatlon is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Exatlon — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-exatlon-scripts.zip",
+      "size": 415,
+      "files": [
+        "challenge-exatlon-scripts/121-exatlon.solve.py"
+      ],
+      "url": "/writeups/challenge-exatlon/challenge-exatlon-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "SFpZ1vs6yDVCN0YSpsh53g==",
+    "iv": "SL2V7ktBVBawigrW",
+    "ct": "INi91AIaOsap/nMpO/98mEiKwQJETxAX7SjDcMlvpUnGXXOgKnPyW+Te3NVU622lzc5VReE8a1lQ1u/wcNSEh2zhpwwzGfEbrQPnGgP7RoisdSZmfC+zSVjCHgt3xOwqbsflAsyJDj+BR/hIhf0ne1v+QZetu+/ETQ3r807igGT9xnUOTtcHbMnY7iCU/qmX5tWc2u+vNIIfoGAXdVUNFcPHMkc+6kODNPIvQ/nwYZuDM8ow5yiuZ8ARkx7JMnAoYlOXCkEsT2K3cNbPTTsmDaglQ3hORpQa/KXnXIssNRXoWao12jyNO5XFItOQM0sa24XUq3Vqewj9DaGjCkx22KYwQ1nCwL+OTqiqfeuaO8vxQHTJMQGEDDGFOUzDy1qFAEpisO9mWb2rbwDfxFp2+xEAWfCwzgt3jmzxiO8hSI7tyyR6/YPNXNRUQAkGH/Fqelp7++g1Rs7mJ/TfmZDpEsNuT8duBhrjdYM+ZCvLGhg1phMbEDLAZRRAokbxh2dC3xEv04aE6XfanwbCyqAhYdYWy9tl6iQB5qxE1MeBui760vZORUT0cp6nq9q2duKBtErZS26RBw8vSOCjJFW2SetYafM9sn1jxMUABkPLheHzpL3+Xd5MWsNS4Z8QhfgRczGHdM9PnQou/W/O2E+AKnOFo/tVVPTg/5VQ26NlcucAKZcjgcbjE7ruMNcy8mRnICceETNe7qPHXwH+bYIwZy52lRRdBoZiSeE/bXlCfEqUdHE7w3IQ5LkpIIyTwcQI+G3C6UipgcbdxVZcWeWXQXIhVWepCkxAHNQIt+7kFZYrsLGValPJMG2uGBfFSwHZuTxlIFyceM5u4TeVzjM7UWsBQ+RpyY66jqES8rjJMtlHvd/xrhGkHekvobICK8qJqqcPAYM85sPj3T58rKsmfm723k+kDNqDxfsYb02Qzidrtme3R8DyaUunINTTwVauUqIyItV20Zk35U1zWA2Y3+6hHLoqzrHZeGOUYz983gxppDyIhYxvk+fKuAgIN5Kj6Ef5xPDs4OTBzDqQl8e9vPZ3YqwYjjjgM6mAdyre84ymbSatxxWksxRNfjXeo50RsM0VScI1Y79jyPYit4R+yG+DGG4E39w+fxmL8BwtHyj09xhYfY4jm07rATAIylSmbV8Gh9sSjLybnXqnuXZk7bsI04AzJkByfoN61GEffJ+YJuRgix7mNckc7AXDaFbdKDh+zR0m7BXeQVHbnRlJE00LxrWgNoIuPIkzso2Z/1XTDjsuJVlQCBJaRZGRVQBxA4ZJVhuNfmhxeXBo9lw30Z47ZD6FGW1U6mz10HhboqaI3tJP0j0EiirDyiru7slponQ8NcJGFB1q2lJTrKvVuoHSyCFdvzbBbNdvNlUV69ZtOzUOkRUEs1WEJfoVA2euB6IpGOzz4IT5NCJjWhWIbr4QMBmrhF2PRTKwW2IcydMzU9/zAZlUtdco6n7hWukVA81SyDGm6zZ+LwU="
+  }
+}

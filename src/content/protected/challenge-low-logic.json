@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Low Logic (Challenge)",
+  "machine": "Low Logic",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Very Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Very Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Low Logic is an active Very Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Low Logic — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-low-logic-scripts.zip",
+      "size": 386,
+      "files": [
+        "challenge-low-logic-scripts/824-low-logic.solve.py"
+      ],
+      "url": "/writeups/challenge-low-logic/challenge-low-logic-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "B6RhKZK74/JGpk3KHqDlTg==",
+    "iv": "/kWcalSMxkypuWl0",
+    "ct": "sAmQj0+V9U+PB5Ke2dGDUyaLSL5YV+lNooKBm3CdpIkxwPiEYJYVXNZiUrFZy4fuwCkVRFmRaEKVMuEJbd4JBF92kmJmXdbBKrUEfFypVqdNwRwdHCdg2bLb+r7mBxN5xlFvvvquVVIblGmcQ4PvqQzMr4KfTJGbYHfrGhmde2Z+3ioYYq1+Lviimb9yt/3TeVSPjZJ8Gmy/KNcwCFvkvbf0fO4nx4UjkREmaWyJtZKjYSZLWQ69n8Vi9fS2hlfA2835sMwhUGUPmfDrPLnkh/Zw9ykTdnZ1+I6nYfyJZNDEtU3c7MPCXlf/DzR7HbhCNsu+gL2fJ0JDFts009qHHAbA3vtuLoPHyz+Csp5tNYHsXAK5if/0FaPo7NYSJ8f/xZky5vKZKbz0u7zoP8uMB5lZyzwRb3YMvAWcMQPielGPYjndn4U7e+REhyeGEGqqnffIJ8p8tCZWeibqQRFxjPsbAze4O48tUlt2LCvq8fE30Bp8smKKnaOmktOLi2LCIYaly229iSDcLuP7/HH3/HxgZaBrWAORkdAJ3kK++nqyo0PaTgskWtjp7h2xPLE2AVmzOHPecaO1xY7zYKKBVz8cTPTItUIefV6FvsRBHHO5PItG/e75Yp/Hw4KIpFX0usPMhx6SuiVCOaol6veFoNxhb8iuguotr2yPDo1T63ci6BzJTHbmV59lZnx+53AdXRs4MvkdAfyDn4PMPv0twuE+/t8dDVHvODq+7RfNLWYmkaubsYliLHgYk1lNuK8ok6ymbAsL8pqp/XGlILuRaWE+0Z9jF+NPcIWdKoBkx1d2QZdgqihYWB//1xC83a5TWESu8wPR3SBCczW1YKSYwM6vmEy5s7S6D2v6mfwZWYANQzPnrbfJhx1DejOtDjYv8YnVKlX2uAiT/OfVMzKOuJfLpl7qWhe0ZdemiTehMt1gfLL8i7sSKjHat8hHdsttmiQa7SBudcdLkf14FhHRSrMvPAGtpB9XgFk61y6naL85Xwv+/+15X4YMvzP0MrJQsbSWhDeLDtBQZ2QuerZ7uXOk9Kz1shkYzG6gVb7mszHiUtP8SDk5j66aGgoale1oltcMCQ41bpkqxSG5RBn7NxTpGaeY5JbdQPOkMS2CLYHDfs45pcxwO1mCQvu5N9psRp0zMUdEbtete7dwmewJCeGiDHRpMjfEqBs17ka4Noq5380xw+PzWCCVIvk22FLc8WKSJhoeW03qkWnVb8ASspJpegGs4hxB+OS0iQofa9BpciXfz1avBW3647/NWpeCS0KL9KqCyKfuvOXJ1bf5rJjpglXcgdFbjxxXDRPTgYP5N90dWK18mEJdAfl9UdY9t0TZLvVM86scv3z5bgPVHkYrCiky/M9CY4yC1bAVV6LXmFa0A3kuo+VlfAcr55+WM2dySkjLi2rc3mIe+UpCw7PokojyTfrHeztHA1SkCOoTP9OYgMB2aLqi"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Trace (Challenge)",
+  "machine": "Trace",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Trace is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Trace — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-trace-scripts.zip",
+      "size": 293,
+      "files": [
+        "challenge-trace-scripts/221-trace.solve.py"
+      ],
+      "url": "/writeups/challenge-trace/challenge-trace-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "P/vFX101VlauYFRR5XGjFw==",
+    "iv": "YXL94l/dNtAfL38W",
+    "ct": "3aKnEexnyHDMSagnfI2BwKHlrlO0CtOwJJLomuBKPJ2BAPcJ1kXvxOsTKS5u54s/4u7ytT7Fcejr8uUJLupKq6hqv1RlDXSGSCLbaNqOch8HT3CbAOM3maHTrM4ie0o5r0aC+hyu1RNdGfzFumyguSbXxSQEvjh/d3rDqpYuwuOwHNtnT0BOLmtcvxRHuFvA1WvOG2VsASv2kqGcs3KxQdxi4pf5hnXbVDL6iVv8JZvriX17ViALR7Cfs9wojq9hVRAXp7SnHTGveejbwldWSC1OqSC3t2KfBeCujPs5cbPDfI6qntiFUCTGA+ztABr2FCh8nrjmiXS7FAsPjzIs7L9p7rmrdleFRCeNU6XPh3pYx9lC2C5aUFhj+q1nrQfH2D3IqrKHnOq/UIGlZ5xOHrXxdeJr0bAQD7E4tsEu342GagcMGjtLqqsZiZ1dvQolhzehyJrNkOGY7tchxmAQKVi9J449g6Fk7jQQVrnGC3X7CSt+1Hc4aJfnB7e+23GnxfZUJVY7sOCqJN4elxg9fDhzttbatX9FmNwBVOI2GF365WF2LB55M/LNkX1cjJsp9/9c/o7b4TBJMygGp7aOUqDa6kyIfmb0Cq2+/JCxrz33YDkXf+3BBiKYUE2igsr+d5Gtt0g/gm9GqYlGVa5PYydFN6jkmQ8OMhXXbzAa6HaliDo5TT6NQeaqovw7UB7ej4x3HN7PJx+MR+C1klvdcyOOYeAljBNPTVxAF5+BN1u24rviGGKhG9kxolHcsreOtNQBa2W7K73n5WUcXDe7IbZq6lxRI/+JRmrAjnQMnPb9+ocbKVi8Ct5vWbbQBuFO5eo0CF/vW2auidJl4zGdHhMebdbDRCxKV7uCYcLErEr9KwdyV7oOdmu4ethMiTyrZoPz2VUBH4kNWtzI+jjVDZVO/OZci1BJD71frq9C4LUes7DZ59EqFxyyFjZqeowupkqz/qSPCTbggClhygSv5qQqVBwTEMN0c8/7NSScjZ2pHrGPzOAgbPjWE6jozjO1Kq9iq2mcj66p9MY8ztFMrqk+6ANLRBY9Z+IqcuJVDVftBAjTPlbA3LiyG3sat4u8"
+  }
+}

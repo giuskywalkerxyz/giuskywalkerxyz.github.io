@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Defusal (Challenge)",
+  "machine": "Defusal",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Defusal is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Defusal — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-defusal-scripts.zip",
+      "size": 287,
+      "files": [
+        "challenge-defusal-scripts/877-defusal.solve.py"
+      ],
+      "url": "/writeups/challenge-defusal/challenge-defusal-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "tttqVn9U/+MEAqfP8k7Pog==",
+    "iv": "UeO+axfIfDrWS16H",
+    "ct": "AX/02v5xMLh4DWT5jC6SKvmNEgFrbwOa0pZJplqoc1jDvQ8wwpa2kQAuhHhDmcfr25B9AbhtiIasPRHEKnhOohwocN+mUpan03iyWNh1Xvy94LcrQ993+LnotkNZv8kTnIMoIxncws0Sdl4S//I8y9KN3ixV3yu+yyVUYmo5eSes+rCrASfAugnm1agWO61MVYc6hw7F2M5jhXYnPYOHp/h3u9vmp54Py3dCzYFghkzgpfU9nr5VzynRE91m2PY6ZWgTayHbU1v0OnBo70rOf82JgR2fWELECUmbsOjW3QPZbFT36jwQ/qcN7VJP2DNCi1o2mUSwNmO/KLcrdclIRgB0IqUvTqXW8dKFj289Sm2wcyUgfowIam4Zw26GRrNYx+hbkmxZrD7W2tdlVGOKBercqWoYEb91MR3KLThQX7uUZ8J4OHVCr5QSmP9BN9+wB6Jud5hQHgcmp/PJECbNlJOx+GUu/BOTdBkwAu+klpwcS0iUoFdNs32UPuTt8JF4hLGqbnTgg7AHnztgJGn30ccCX9OmD94hcMYdturgMeGbyxj/FSMZCo0mH89KSkVtICif8HDN/9YRA/nQtMQViTYlnNc3UC4HvsyTRgQ5jtgElDz21H/5pEDRGhLt14qM8SK+vNrh0fRsAFwwm1JbzW78ljAC02tTG6Kfg79wyZLd+Lsv2hlaxfGNapuxz5UNmzkk96njAAtBSunW3lDHPS2V0qjbgsTFaUPTnNYka3gFjWPS8uC/ERBtP1FFTSnEN7/bfdCSN4OQXO9bKSRD4cyj19tdzcm6HuEGM7HK8p6vGSqbinIYBpjlY6ZP2wxqy647g54hQ9rksNfbScBk8IFXNAuPXdwKsK9YgLA9g/XKTlgJTpVreWwx/NyJnxkT9Z2EXpg8rd1t6IBZlrK3H+j5C33ViVhFiUGP473KPSGTIn+GJH4="
+  }
+}

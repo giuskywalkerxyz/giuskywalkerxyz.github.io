@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — BabyEncryption (Challenge)",
+  "machine": "BabyEncryption",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Very Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Very Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "BabyEncryption is an active Very Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "BabyEncryption — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-babyencryption-scripts.zip",
+      "size": 444,
+      "files": [
+        "challenge-babyencryption-scripts/228-babyencryption.solve.py"
+      ],
+      "url": "/writeups/challenge-babyencryption/challenge-babyencryption-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "N4BUf7dnVbSuSNi84fhRdQ==",
+    "iv": "AbmqQ8qdOtsmZKVj",
+    "ct": "9smYXC2U1EDq/RG/6eCZFceUbGD6AUL3okD0OqPb8bc6b+jlHqjzvTeZBznoNlJ6t0E70HnMZbzOhfIYlUM3iRFgyt32Uw5sNAsB2WBHjfWplDg142kxKkcxC5yQZ8spoIxIXouYcalqSFzYBIpEMhfKYKCAeLpVclSzgMhr5WzEAvBr6d7ACcstXJ4XCfieWWjSehc0qnRih+aqDZs7m7UNpw0RscpRqZ0ZOCZ7iEpqOXMUwBPQvFxp1bkLP/zSJHIIlZ8/jpi9n1Mzn3a7rvEAznJpxhKgiJiK4GIAYgSY/BYx0EisuvujT5egzYm6aGeIY9A7OIvEeuFmSXC68INnTm6cNYlk/tLWFujPdqH0/8In2yYzFNNFGzdKusA9ZdJqVl0jk1CiuWK91k44KR8v0vnNsezwI/c7RAkb4rmKEePzYAyNARhDye/UcW/WEfItjVvBDkru76/2v0HkZlWWDtd38Wo1usMBI9PMbEzQKyhxj8umgZUmxAF7GYJQeKL0SMTinWmpKbVTXHkWDK89qpS3LL+RWZkVhEeNaLREYnbGXW6ju9ovbvpZBL1vp/PupWD/mDfSz6MkHnNA4JFe8yqz4xNEvaSeHBuN7GFiY+0E1V9M+J5IRkv8qc2XMStZe1GHigNvzzlJZKmxv3ehDV/qwiB+9W7bX/CnBdbFjA35nNHUEGYn2V+bwoN7QMNC393X2cx+FBn7Ld2s0RTrRCZEZNgcAuCka43621MgjJsfeQleG6DTM+6X/qQxXsb+IHe40MXfZVatgST5ROrHA2GmD/uvRCaTa+1E4H/g7iuJB18SZN0oNcrWyRqAmTdKUdQN3S8MWQn1Tdb61TFNQBZ6Bnd3XcvX3HFkoSRsnYnjI+IZGxLJAf54MAyq4+6YQUHEoMq/K8jqGcBaKNieWUDKKHo3HFD9RlPCpayBwqZhVZ58wiocBeFKNBs9wgWVb1FoAj9mhOhMAW4AOxe7ZINpYbJ2DJvH4Kv9hg+cnDHbLuwn8udbycfdAtvMM00FYavk/GAieQAH17bpVYdRiKxrWR3Zr55I97gP6MJwgYRmt5fW0Z4RR2q8aeBr1h+53MC/B9vlg2L7t8GXXt0Ddy7wRuzklzG4n3szQlhUWy0oDj9CK0q3Mvjf5f8sr7rhlBjUvva1RP/qaXgM64Nd6ZED0hyTkN0ODLJ/REnhZS6E85405pPGK6CQ4jnKr39Tl+Use2D4UGncrG3UkOeGR3QhBefitZuQ/tPOUJnloBB36p4/PNUuRaAuALmqTOsDNcVb53iYpdySwPZKgiewbrfl2MD28BDpM7y/wphS3B7Gnwf3mEL2daU+0SuWULBgTMbF1dOR9hqZPZr7zPBoWR79sK+OKr1Bic55CPM5kTXMcr6oW5Pwe9I5Nb0PuFy3wdM2Av4BnKmyvhjnoi5CyDzwui9Qd8DDb3YPOCq17w8qBfEVaIVpuWZCVi4SOTK1dXTenjBOuair5oLNAt9PZjWZRQkN4YVCc7YoaTR0SIr8fWmWfwVJw0b0yA+NaP8IcUo6LmttJU37FkpgYwhMv8B+xu5VsFiXBGabjXZCqg=="
+  }
+}

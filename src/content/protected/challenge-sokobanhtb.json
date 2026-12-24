@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — SokobanHTB (Challenge)",
+  "machine": "SokobanHTB",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "SokobanHTB is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "SokobanHTB — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-sokobanhtb-scripts.zip",
+      "size": 313,
+      "files": [
+        "challenge-sokobanhtb-scripts/1036-sokobanhtb.solve.py"
+      ],
+      "url": "/writeups/challenge-sokobanhtb/challenge-sokobanhtb-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "ZEpSNmVtZuyroS5msn+gvQ==",
+    "iv": "lVwzsk+WYFxOBFjV",
+    "ct": "f7Im359ENV4ikAm48bkxAZabIGawrBgzBrty5h0JxrsHZIEDsgH0PEvx4vJEp77citMtyxZa3UByiex4c/V6LUBxb8QDduuiGxncr5LEiX3FqsufWVLqluH3AP8Kwmhw9xcQXWeOS8f0ESK4giS4O5PjgDAgxa8vEnyoKHFqylckmVBA71xe85oemI8xlugO83KfVMBxZKipS05Fcw8HnffGDSzjdw2rpkcrEFnFOJdw7JXWRtlkcAhuG0Uarm9fguQCC8JloF1Xs4ebQ6EgxFbhJoOMNYrYxAZGuZxtfa2Xah/o5P0oJaSjzFiUG1ayCmqHRnbRVMo/xsObdWBFDjvRhA8fyAZWnvp6OZcgm8nErPf98TGwayESXp9OPYxlpNia/OPz00dRLlWdAhBwjSW6BFwVg8+HrbTWb9okX09IAHEpFb+tck9kx8g6ncwG/1hJCxB+shkJSlps0uqfYDmL28iFk1To5kAMZbglX48FupPh8zpvT4JjtDqM0uTlagEvew2WA+PBtZCsaHeMQ650lXEL4F2l8pjCGH94S5eoM86RLX86YkqtjhHhVTHaD73N8/Ep0IoWynJntfniC405rmUZNeUD76gdgs/En+ZlY7PEBm6NPPS3aFphDq1uqe3RXWDa1a21uWajod2+VzD8f+16VDP6PD8rKj6Qp+2B0Q8f0ZkT2DK4QVpVlkfL/sjE4JQJh6Ca++J9a40ogOCcIdyGyXgTc17DPst0ipYsgiciQPoP4M/vCwwwb7cXX7E6UjoKd9W3yxBvOkuUoISpaz8KrI3247rrYwSbg8vrhCxKtX9AU2pHtX0APcpe5lymAPG1LXgRs3wknkvJccc6TpMVNlr25/Ytm0lP2ol2VFia9GkJqbnJZc8Z5/u1LzUB1dBROycVqXeRZCikx0W133h2sCPoCgCqeVr2907qJPzAw1gdC32k8sLfZVaz98Jga8gPqgGaKxcdxayavZeMl/M="
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Quantum-Safe (Challenge)",
+  "machine": "Quantum-Safe",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Quantum-Safe is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Quantum-Safe — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-quantum-safe-scripts.zip",
+      "size": 965,
+      "files": [
+        "challenge-quantum-safe-scripts/299-quantum-safe.solve.py"
+      ],
+      "url": "/writeups/challenge-quantum-safe/challenge-quantum-safe-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "m7G5HN7YvSeDnHy2m8FhUA==",
+    "iv": "gDSbB7aEN9cUMg+/",
+    "ct": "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"
+  }
+}

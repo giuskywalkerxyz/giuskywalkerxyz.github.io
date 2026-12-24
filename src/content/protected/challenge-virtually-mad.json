@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Virtually Mad (Challenge)",
+  "machine": "Virtually Mad",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Virtually Mad is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Virtually Mad — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-virtually-mad-scripts.zip",
+      "size": 320,
+      "files": [
+        "challenge-virtually-mad-scripts/611-virtually-mad.solve.py"
+      ],
+      "url": "/writeups/challenge-virtually-mad/challenge-virtually-mad-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "QOstJdz5Qn9QepYpQmzAnA==",
+    "iv": "7qpSGdtGnjzHYYik",
+    "ct": "UXAEB9UwPEFQ3Nzn20T3cXiMC4dcnu/HrT0qIbb51CEN2wHFRN8oi7g4t1LeFj3l+idxmqRNiYrCUL8mipe70WLQrqCwevdl3rLWJFjAVSqyU1AOrdSUiiDq2CXjCDCNbL11hUqZmBG8tdAP8S5wXpNv7twkU2HgVcEUEGghqaLPWGCiSLw9qWkO+48VasjYo/G45YpbgDkTDOHKAL9BTReJ8LZP4E/iPJw5kmJRoycMki9AXZbwXRspmAYCiSsnNgIl8KDSCvgmcviujwa0X2sGQV+fWSfXcTiU6dRLzs+vQlvcb7GGajaMeHPLkaBYwv9KQyoEmDe5ueUuCgEDifC45leyjpTULHvLFuXgQ/Dd+hFyWBzzbxFPnY/tUb2TMQvGilTl5XFa/NA59vj466/ODb3BfTON7c7SLwZKrdDNV1X69OovuKdhl4rLHPCGfphXv73QSgmDZQ4bLxHXUBzT9eNKbbqM2+Ubi1yFCLZmjMJmykLP63cSEl1HdqsDGuJdAHLlbJv949sDuEe+rjcImdXQopZ567ZzAGaJC81MKLZ/Bd3WtpWIAyr04jiB1EjlAwwd7j3dQNdDgBEis6TpbRTbuh3oO3ks1AQS7g4Yf3i8misKsJqexwNPSCji9BGGyACX6dsFgZ7JRSnkYDSynrVJIyRQCi5qLdhZkjDmImmS2Y6b7fn5mXsP3pySvaAyGsozADaNPCRsbUyXP7NF13YzZzSOejJakjP4SmxwdJcIFUVGJKa7WdX8RDteW0h1MY0P3Ii4Yt1URNy+8oj7e1KKaLE1D7bvDe5DK3kF3opkri7LEeC7HvltXnR6xt31nPZaID7SVSTV1j/pHVTsnGFxy2nf8HnfCfGUYKOJWhFy3ajqhF4ATyrAQ+NBVgVgpGqFniKM2rQEvS9YaPur7d7nSuuD8ylUFmlou2sEZA7lOPwQFSp8VJALo90ZsEL2VvrH/AdQEyGEYevhOKOKjOWf9hM9P2yhjQLbQDk1rbs0E9qzWrZldp3vkRyghMNeJSQ="
+  }
+}

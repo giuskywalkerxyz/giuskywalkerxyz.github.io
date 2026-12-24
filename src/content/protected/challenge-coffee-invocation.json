@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Coffee Invocation (Challenge)",
+  "machine": "Coffee Invocation",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Coffee Invocation is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Coffee Invocation — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-coffee-invocation-scripts.zip",
+      "size": 360,
+      "files": [
+        "challenge-coffee-invocation-scripts/308-coffee-invocation.solve.py"
+      ],
+      "url": "/writeups/challenge-coffee-invocation/challenge-coffee-invocation-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "QQFfS3DTalaYPWSoay5LeA==",
+    "iv": "gAV6g2ldc8fhQVhP",
+    "ct": "E5h2iXXeDsRnBeWY6TjBB0JDxbsA+zNdAoIyIsXvDsAJt0KbLAk6sM0HgGm+PEWY8qF+BqJUjnNRU/iq2fq3rsrYOLhzWAeanCKr/EbOCs5vCilexsKONtK/z+H0NOezoUJt9rXtOimNm5vtwfiCBnyBGdanKZtOHkXMtIcOWMFxIut/tQ+jme3Xs935ZzkDYoziC6beQWB2ktYtUoOdrKZgYIDHgCs+GT8wK5KMD6CkeL62nLaZ80I/S3FVvTcemc7/vz8qDNJcymTUv7tRvZOszVArLLMw8fIF7U7L1G2SYymriTb3ZDVniRomxRSjP7F0QDnay8mKMt4viGmJLJRfh3LQm8bAkrfXpfVQbshRlVo9QoIC6R43SOsqDUWgLl+CJYcSaKa8EBmLWinbA230szmVtWEQF+10vbLJap1FfqfK3TsS4NJ67cLUF9OYhZhx2FrOWYCwrZu5nGMiXrfxHnwMLn5imAnKKtHK3yza543etAXOKONj4+lE9oozELGxD8D2g8f2EoaMFqWheXuBSDfNjf25mEnYsfeNVh3/nO90yi8JL65V7a4biqCzsj0NrppjEaR/1f3cEltZ0AFpnKDPKJOw8w54xMMEQ/2pTnWzdBA3SfAe1KaAQeZPPpx+1/L+fnsuTVuKuosQMJOaiG0DK2Pu8GtXDeSLaD67EdgtOu98p0OMwe5iWW9k5fl4VllEZjcMmobieKc9tDLPo7fCIqxMW5KrKpqAvKjNgsfutKSOr3QMy0cVMJqUoUqn+YdujCkJ9ArV33DbRNZvmMgaJMSn/SbYZ8kaUJWBogDEtw3zWb6Ct1MW+kr8g20PTNLaZK3I638OK0omU6aTPkDMoVvmY9ymu6Ojr5cguMlnj2WAVKiA5T48WVARbGRkqZLLxRvzmg7NmIRHPsqxVI1rh8A6FoRs3fX4PtpxOkx+LvljqYCVIYtN9jwT"
+  }
+}

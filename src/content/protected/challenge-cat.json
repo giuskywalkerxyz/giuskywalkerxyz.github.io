@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Cat (Challenge)",
+  "machine": "Cat",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Cat is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Cat — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-cat-scripts.zip",
+      "size": 269,
+      "files": [
+        "challenge-cat-scripts/115-cat.solve.py"
+      ],
+      "url": "/writeups/challenge-cat/challenge-cat-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "CAc8KXjjQstCYDPx2hLfcQ==",
+    "iv": "IudsbKitoGseLqTS",
+    "ct": "dAwlhLGjt5GOXHoYAe9k+zb55cyfOosvFup3ysJmccOaqGPSjZTxF0+LrVNPbLDBfvJhuoXs0VqJT5qr1QgsYCZQlKBbDXB2zHlN0vD0aVVHBbeJF1oCfLLbu+csfbXWnhLem//cqdnvWJTTqo4vMTjCO8J0Nv2ZejIImaREHqj2sB969wM8LEhU7HFBhec9tsi62F2t3396Syb2t47nrifCkR+MQkr38wMF7x4wNj1BbVn18y24WigqWa+dWkpR1IJKVnskqSFsHLDPj5AdpB3cZmVHqQfm4FdFyE3HQzSs+hFKARhB6OwGIRjOPZlAJ+rapFt4SfjsbNQLKbmjAOvUJfnMwMMl52e15sK08JEJdXGMqPjF7Rfecn2LSLNlKoLUgM5dNNHgsXTc/82aqdmIyKWTh6bKvp03Ft+crnLEzYa6zL0AwlEIRecoQbtHM6MOPbWMu7qNIiKucuuFSY7C5g/uO1BEmKGZb2zUP+QtJM4yPNeWnaYmu0xZyZXwPzyHXPuapzB/F+J78a1cU40mhDbOBZF7Zl1S6Gap1d43XIAu/P6cjQph9+zgnKpmSeLSHgUc/z8A1ihBIaVVVlfVF5TdPMT2z8iFsXOuPWvE9Ut+Q+FbcdYDVsTYaGA9yw7jP6JpM1k7Bprnh2vlHW+qwAqZiLI0XdCxHKpdpxyuk/tK0H7z5AhCIEiE+iV8RnPbZlaJaDxutFqAWy81y7xQoYs1jzxMaizv9y4qK34JfWp8cKbq/aclA09Wtx1oTPyKlIj1NzHA6ySUCe0nJuU1GC39dWfxx2BtsZlQSt0XXlfzcbtKrMACHAJOfBVuIJNUBqWvzEXL1Ets1kFqnM0Zu1J2Lv/GHuUJfB5mcPqHP9iqin+i5HEt/HnDQkdqRU81iAvS+Oo4/MlBH7x7IBrkwDFuG3isgOWrB1tAQTG+uk4VPoy0tiWg/iXxFnLYT6fii6Z3f9pfs4PIWNTyr2dMBGqqaAm0WfrraXRiSthke3ViVQyPn65aqVb+KS2puZT+6bRx63Un1B7PF8XPkZnW9aglrsyta4MJjr/IsKvuYQoizAuAv2pBrvrKYl8kNpxST7WFT68l3bpOeaLvOT9kY5Yve2CevEukdbaj"
+  }
+}

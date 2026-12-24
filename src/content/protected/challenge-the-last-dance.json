@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — The Last Dance (Challenge)",
+  "machine": "The Last Dance",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Very Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Very Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "The Last Dance is an active Very Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "The Last Dance — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-the-last-dance-scripts.zip",
+      "size": 573,
+      "files": [
+        "challenge-the-last-dance-scripts/389-the-last-dance.solve.py"
+      ],
+      "url": "/writeups/challenge-the-last-dance/challenge-the-last-dance-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "ItFPZWjwkaozModMTwnECQ==",
+    "iv": "4zCNT9WZTRQjMHXz",
+    "ct": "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"
+  }
+}

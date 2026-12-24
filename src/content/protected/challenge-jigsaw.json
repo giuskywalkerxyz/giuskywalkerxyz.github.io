@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Jigsaw (Challenge)",
+  "machine": "Jigsaw",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Jigsaw is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Jigsaw — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-jigsaw-scripts.zip",
+      "size": 292,
+      "files": [
+        "challenge-jigsaw-scripts/934-jigsaw.solve.py"
+      ],
+      "url": "/writeups/challenge-jigsaw/challenge-jigsaw-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "0VX+M/brJt0kLb6YGCqKkA==",
+    "iv": "Z3vUoZNq8y4MIy0z",
+    "ct": "6FY9jWHCKw4azGTEv7+CtYixMYeYcx16g7vcNAxGFSj13/O9jkwkP/WeA+Gn4NI25YXvpeHzhjLNN8byOdmuF6fPQuOmjq55Remu4o6Ns9YIYCnAICDOXJFyUnEt8R+QAtYoz5Qk1GGIybccmYJBKckMuSoMxCps94EmhrCrJP4YIYcyd/eHnJwC+XmvZq3BD040Tbz9i5R6mBgaCRi62cH3bVEPIBGTlVDO/14NbWXiox0zZPlt+6qW+AvzvfXnoQAH5vh9s3rWa6OFBIvNJOrCWIuRuBLG9tChVJjumWfeSrcOegctLX3/iMJxT6zK1CFgpYvqg0Y/xPZnKAId6Xu34Ku7oA9ab08rLCanOFWjtPCFb/Lz2sQXyA5VwwlxHrsAQ8WK2qoe8i+MV1UejZNjaU1vD/s7PjH9EUg2IoknWXpK7bvYTh7BHOGoiyXuWtsr292VVWDdCcJA/pw/ZI4qbLtj08vmVlsD/ksZOXcduNEztPU0Tevtvxuie5FuNWgHOuZ2JUaa+sKF63d5U5zwggeCDtwVdZ2Ryrdml4+wE7KbgtFiVcI/2A6Tk8aQxtcomdQ5pmCdWzbGqRwWGx6KT3jlEEoETS03bWAzlTKCrswzND3oz2DedZHcSQulzDU0EN4THqxT1vsZ/c7pPmu27MH5UbkORxILzUxNoEdVv8VAGPqddCch1KMjoCmAxdetsLlni3pnX2CkTl3aj3srlAAQpqBtDnWWYH/rqs8QAr+FF1VoIYRVzw/Oyt2fEXQqhHCx95WP/Gvf/Nw11BpqVQWoTjOM8r1db5PRuWKOWR2kPaph8eZR+eMTe2obIsnY+PvQ+jM="
+  }
+}

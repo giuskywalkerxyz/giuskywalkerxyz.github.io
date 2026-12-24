@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — CubeMadness2 (Challenge)",
+  "machine": "CubeMadness2",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "CubeMadness2 is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "CubeMadness2 — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-cubemadness2-scripts.zip",
+      "size": 313,
+      "files": [
+        "challenge-cubemadness2-scripts/305-cubemadness2.solve.py"
+      ],
+      "url": "/writeups/challenge-cubemadness2/challenge-cubemadness2-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "5YLNvCv4dCf4mO4VV9UfkQ==",
+    "iv": "3wITh+Oj+4YjEufL",
+    "ct": "72vkdE/B9LOziCxnzgdCx+eKHR0bTO0i3aMN1PUGyqxIQ9Is6YzW89DUmDid2NSurgiX1sl8bqvTZah1VF7KMnhYOUz6OrPyOROoy8/BgsBUzhCk7xc79tEjaBXjub9vfz/mM8tdYCJEaN+ZDiTJLKJpVrcxJ65ewP+tCf1grnN8XqQiGzV5ZeFgWiked9Sfww58gHFAnY+gx659BqNNovm7lYsBweH4P4w866aEW6rLn35pU1Zc+D2NtKzMhNjU4gig6CRlFdn/XGo5iTiL6FgR1YTTIvXg82BM1EOMkWgsyDG40CXSE3E9+0L4BXPnaaT8+AG+n2VG2MeU2yB2rIuNITndE/YfsgPLepbOo1hRt4zKmn1zYGT4dt48SGBLJTlo2xGCgF6FCpdJx2S//e7wzfbGqWBugFCDy+etqzVmjp+SyJ2tK8DTxP+H3irfsm1Wsj9pXEx2xIOt6YBGfvzl4vU39BGhiM7Y5gOkb9myOvkRTczaq1oBXWbkyQbZBInQcYWz3NxrSjYssCMmYBawCc8w/zAZyOSLAdUpp6nVU/95iA453hv6UFJ42ZXw3HBxhEUbZtyGScy6+PaiGrHqPBqF7vIKmpz2MfYgox76sTBMqyK/ELg0yk2eOwQYIAOUMo/0VMbdMlg4KwSy5jw9c1R1s3FMVI9rUtBpRFKpHXlGwhh63t5C5AqbjeVIormH0aPkzQm3WrlRh2p8l1CtSb+kOf4MyuDVTMu5/ltICxwq+zzE9MUreuJkOk8cNg/twQwJ+kYft7/4UARb3BfknMwKldffz/vFPHnQ7SPmeGJLA/xhBIyXW/WvOVvox2jOGS+Yixq8/sLWwBlYQ8oKUwSPcLMtuIoYCfXcvlajdG709EurYve0b1Kow92rv8bwLpgCUS0N0RCaPSjOy6Uq/aR8dM7TUT8jCicmjaAvz/aXNmCDaS4S8ywF3A=="
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — StayInTheBoxCorp (Challenge)",
+  "machine": "StayInTheBoxCorp",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Hard",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Hard Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "StayInTheBoxCorp is an active Hard Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "StayInTheBoxCorp — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-stayintheboxcorp-scripts.zip",
+      "size": 345,
+      "files": [
+        "challenge-stayintheboxcorp-scripts/579-stayintheboxcorp.solve.py"
+      ],
+      "url": "/writeups/challenge-stayintheboxcorp/challenge-stayintheboxcorp-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "Z8pCe3mEQ44lHSII+4GmDQ==",
+    "iv": "vBHql6D+5DO1+KPZ",
+    "ct": "pHsCt3U0YRFICeDvxpca0T8L/lir1I1HP8jbbUUkcVYsHFnOVd+0EeRLRM77KJ717OARnlEnE7rhZOzxI7YG19wbGUXVORIpqctbz/JfANuoGGp8WO1QpwFfbYtb/7ptVFFQpORm0j3d7bkAwHgBwQkqfDEnmB7dwj4uiPoESzCPiY30Ua7lqqwFU5+sFMOnB8fa3yKPKBRGgZk0s1aZrW9opG2mWsT2TWjbiol2KObH8EfJKBqv6cwzCtet9BDYO8SPXvtrwo7Cn83Kd4EAwJaYOK9a+IQbdXINdleFqhJ6P50kmK2W7JRixDAHwk2NWsZ0NWmAEIwIm9OKoQbvvQI0WSdDHm2UR/+A9hL/38AVpo2kULjzS53rDjbGw8UdbCrNE+tQEZ9s016+f/UNpBDfA0PiqmRGed28EjagJOdxjpnCjxgtVjF9LGaApsPU/rDVXbKX1a0TfNtBU2c10Nhl8yWPtxn3YPe9YBsy54XImo/wGykqAdisAJREJa0huy1ncqIrD3cXnAWluKeO17v/9YP+r3SFx9b8KL6pGJjKtaEVPa4NbnIpO8orA6OKAsKobb0/FGWh05Ff0U/m61a+/A5hXoXr+lBy0O28VzYwi6r/WpaU0eWRmWw5+zzSgl3lCmGmbIFP7QKue82RC0kORwcznuyor6awbR/N3IrsasZ731yiC/NN//mJLBj2yqLvHdIXAQa9epfwGYQ0I/qBBnHL9pT4yQoWLNi8TEnpRWXaqkQONrpMPIQ354tITZ28ofCAlkYfA2VAmTE21V62cp0H92FicsN8Pu/fZGPuHeB8DHqBIf4gFynW6V76OQbirmjNSB/1q91m9wp65BaLViTZ6WO6JWN83NK6ndETsUVPu/fYzgOBouaSP/2mfjo4YAjmxfhs/Tw10Ed+PMG1NG0lv6EnK8QvhLtAfWsuOT3KVLBN60Z6K76pkSnQ82jh7pbhxzJ81vxyd6jpNYwxCC/KyXid25FDA7e0UPHzQ386pl3ItT7VsXoS/C6KTIc1hvIv2mg="
+  }
+}

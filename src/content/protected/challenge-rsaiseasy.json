@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — RSAisEasy (Challenge)",
+  "machine": "RSAisEasy",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "RSAisEasy is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "RSAisEasy — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-rsaiseasy-scripts.zip",
+      "size": 523,
+      "files": [
+        "challenge-rsaiseasy-scripts/235-rsaiseasy.solve.py"
+      ],
+      "url": "/writeups/challenge-rsaiseasy/challenge-rsaiseasy-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "g+BFBGCylxABOS7G3+T0Rg==",
+    "iv": "IJdXz6r/tHY794/D",
+    "ct": "JWXINYJBjetTzwzePDt6FOytOAiUh2/slS+jx6+zCYsWBcDn6zdZ0PTBgz3uJHmbzUBiejQotbb5+thFgrE6qC2SeMujuST9wEDxS7x75T3OrQDvS2h6585PCYeCdVMGMuhdYzcFms5JQ0rVS93GNj72GT5d+MluAVe9OMlkLGCH8FaENWTOl8G/HQ8wgstzCU/hFURjseQEDv+/8molk72vE13kfVvPYE8mwHX9UAhl1n/pVIjJLAqO2/WIy3da6gnaFUg3MjQ6BhEeNaFVQ3+ihUEMW7FI6T+X9KMFUT0MYdD4Bsa795qu6uLZ542cFRDe9CAGweWC89p0kSjhjlUrvAQXFjrpn3ZeQodOHoaPN+g8HAUtMeAtH7YM6USpp/Sypj3ozpSEZIludx2FJrFges/fDPV2ZXJxsRK/E5Cf9+u9dgWYHqpadB/T68oBOGw5iVjKFQ4E/YgWu3FVTD6HDporHXdOzKly9tRR52kFcRO6mhwiJnGv8ymjCohDiK72qexy+Upx2WdF5rhOcl9Mtb9FI2DlEF2AoAmeMz0RRpFRACaq9ijrcuCGFmOAh13fLlr/5bVm9gz5qZSTDckYL0YFlgFyAmFk+ReVUOnIgyzU6CJRVTwRRAPK38Bq+NoTXFolML/rBZvZUgdBM4FwxGZOWSfBRd0kiB5IYj53pTixjUqHNDlyCGgoo6RAcvvZuEDs3w8SyS5CFzS3EHTq+vBKucYRg1lZLmfF/yKWzDi0DZ9jB982AwRs2HyYvIMXcfSYPk1/EO9esgCxn37khexPkPaXbAl5bpaxymLOrBYqoyXK+J/3WC6zWYTtl9+v+1r3GKbbAj2Bcdlb+QoGwU6Zh7gnV0mC1mkwwcwo7XSe/qwIJcjpkhz/q/RzkiJwUhnbA3C8fARYsd5h4ciV900k9QMwwrdsOfL0TKQR1zBDqdmp05EC5gG4Eu3dQK0FXTsgn9HNbbTkDo3RjOFruX+mUsWglvXGmJpaLnb+yNsZpvYEA76q1L/u2DeevV8ciFFMmriySpVmkf3OgMr0KBXCYUwKcYiOU5vZ9ykyg6yfjc3XdruJ+Cd1pvcGscsKkeXH0Ss0sARRebZVJg86DdLVY6LpVtXvfpwgo+W4OQXrjAtxQZUUdkGJvM2B8z2b1cHlK9Ybjh44z9IVyDhRXrzAgAb2FWKiAL7EJFZWqql144JU1RkNI9lvtIIIcJplVz3il93VqxZ4UZrebc6F7Wo+wZZKopOQwnEc7JeGmdq0L2Gqw5j7CtxhI2gGCVZuut4Fb8mAJXRkhPdnPKMHgMOBJTuU2nIhcfmj7tdXzSkxe0yuEtek41PcSFulepPt/q6gqgQmLeemhzIqhCleZxMXsKzyClt9SFNWlMmcldw00aAlxUxNDSH6AYaZXQJ29Gs+H6u+NZs/pdi1oMQGQLlwPCQwroOaLMzmWbjA2FBfCKVkkNFZ2Hvmki51BYlg3ksvBPrwal0ZatWkosZpjMUUpVMC1wAWp2GOT4WlkDdEot0lEBM15qeux3BbyvJYr6qDblVzQKdZIl5Z9i6y9iKGKgJZn7erQxCoJmmZRvtW7UNX9FbMBW4OzSbljRgALqfyvIVmyRaHgGp3b6fd6HIaddbPQva9DuamfUPMnnfYWqsuJlF4yMnh5tJvbWOsI7fbLq2EjBmsY2rhZFwyGOKb8wyHJcmMBEGnWKbKVZ+UmUT4mEqg9mpU1pMaMsVvT+iRIgWKDcqilKFcWn7hzlEPnf4XXnALxDiKc/RR5GkOQpRSh9k0mDHFmnieYG3/NU+5GCigM4MkVDq9MOBgD9fP"
+  }
+}

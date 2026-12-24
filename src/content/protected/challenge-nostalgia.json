@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Nostalgia (Challenge)",
+  "machine": "Nostalgia",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Nostalgia is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Nostalgia — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-nostalgia-scripts.zip",
+      "size": 290,
+      "files": [
+        "challenge-nostalgia-scripts/122-nostalgia.solve.py"
+      ],
+      "url": "/writeups/challenge-nostalgia/challenge-nostalgia-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "fi+LmEGtUWAn3yMKaif45Q==",
+    "iv": "qvKg4mIghOiTsK/D",
+    "ct": "Xe4hgHEvzgtyv9DJi897ICDSWQl3tloJd4PM4n/Z3lWtzdtHsC5bR28AYE3h516EgT89R9g0utRwpZc28NHQ3JHZh2rDkUcnG5O4EE7zxzcBOopH8NkLCNLXbhv9WJ07HOkAT4ZHqaPnnSVEd5+PEjtA5WppsXJ43QgwTS33jFcZCV3buWWdOAj4bXBVtXGREp0e95t2Ar8KyPT91TldrXZHkqRB3W4yOEf5YSHGVLUV0959WYH6urFHGjILZwyrgTuTdepHXzoeV5B7CK6n5iSEARdFJ8nf8FGrYMRdF7w5U3YGTqscO1Osd3fyNCjOJ3icRVCPCPOLFDQNJ0eUESQSo8p4iovyooVE/V3jhm+65zkzcLbC/qCj4NxWU0z0Syl2S1CUIHiDJkDzUGOhhFKRqdNObUD7xU3MfJeNHWrnAuHSWmgmTEx5XlgTBz9qV6obm+eY2Ba/Kv/a+aMir1ORDPKgvoy04IQMzi401sOSWfYNvceDdIQ6DMeYbZgCqqLOfFvAKP/pW73rpPNCr2bd5gO174tsU0CFUM/RTSquYRVLlVkvFTR6KBHQ55d04KHa52hXWqWzDtDwSUuvXw5ExTkjt42dPSe6tfk0QyJsuy1+6cNrRAs1Wzx/B6+zBUv6MLuyn4b7GmqlFCZOyJiWWr298gYCFqIZm/JaGQkEEYbsrePKddRfvlztoCTGybTcUDbRbSXuuhTgUApECta7UkCcdEWIrqFeH0VJFyrC2ezpw6GmPVnO8r3DquVOj+iZqcH1O6jXbF92vPWq6H+tQv4Ls1On77AaYrq7RHHx9JuBHsvJOguoZ3p/bC4zJvW8T/rwJLfIQ+qmX2O0TxCwhy5xZwy+QEwruh9td2+ErV2iB8sFxrNA7RBmrFR5UJzzW4L3Xcx0ad3hoBwIDOshYaCY2iLpXWE="
+  }
+}

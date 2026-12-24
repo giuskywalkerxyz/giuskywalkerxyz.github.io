@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Mission Pinpossible (Challenge)",
+  "machine": "Mission Pinpossible",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Mission Pinpossible is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Mission Pinpossible — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-mission-pinpossible-scripts.zip",
+      "size": 352,
+      "files": [
+        "challenge-mission-pinpossible-scripts/132-mission-pinpossible.solve.py"
+      ],
+      "url": "/writeups/challenge-mission-pinpossible/challenge-mission-pinpossible-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "X7S+a+fb3h6qmN0gguh6Sw==",
+    "iv": "s283jvZEITokvSXF",
+    "ct": "A0Kp0qZ/l0GrajamNLp20vC116f62EH2LA6xyleRZT2Gv6r5V5YLzNTvWljMZrWyiPsRCGtK5cf+gNX0bep0KfmAp5QhN5z/ch1fyBQ7AZnXl/SBkbZrcWFllSG0f4I4Qkyn0cko9v3luw8HJSrw3Jd5SxfUPSbUUrs3ZMc/tg4GhEcolE3kuypwEbxrikNWB7YMAmTWkguh3ckjvhraju5o/aAzOeuFdZNAcysG5W4DVpd9GBFd3w5kMxQ81KINvW6MLS4UFbaqlUxWfvSCwSEsz5+rfVKFZgmITsNjJiVkElRGu3zOcuSo0e93EHLPSARFSx/O5JzzSN4epTWlgI2XWO7wk13DME9wgkCNV0ucOaGx+FJLuUNcEVy8qEsJTrwP0fjx2YN5pT44RsMDaHz7vRSbPOVdzXqnOVKUH38gdsY+9Dolb+liwKdr7hFGuyBV5xXJTLL+0ZUpsHC6ZPCPppARWkUZ+UB/hFy4NOtw8Vfmvz6uygpZfKotApuMNBZDvV7ZQUCIUUnL4QBs1TxDosxMXVGH4LIdLxweT03AE8Wmpsx6moEL8oavG3d2GvLS7vTK9WEol4IVLLCn7TUlB27nVSZ8N/QtqrLxFxwuW0X17MEyq8eMvDev9MOtwA2NIiIDI0s8sI1qVCmcIE21gFY+9RiUFQEZVEPDoIbM2lbfq6TGQpW+o7HdGL7SjOME246epMLe57wQ2h9ktZ+5EF1jJkyd37FWBp+mUjkkISLCBEt49u3LBYS3ETw//sMV3ugkICJ6v5aenFrN73uMOg96yAMOmXZ+thf1s8sOy+OGXeqCT+Gq/9vaR7zXNpb0X8Z2hIFYyjPt+A1nMV2zAVuxFOBAnAIol5iBcH3fA5nRF2rj2WM0emBgLhn+v73DtxlIPk0+it32cVPNc8u45SnpfdjE9KniZ7JE8F3KOqdv7vSpWQa43ADVMNwUGiMF3yGPo9j9JFcEsx+Rn0OlzM8hALHOBa239fxe5hDF66dxzFLQGVnpMkgvlijZ+gub2c3Rciyj3NrnZYm1zZpgrvPsgRBkXtFAX1LFLn8="
+  }
+}

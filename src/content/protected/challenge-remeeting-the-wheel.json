@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — ReMeeting the Wheel (Challenge)",
+  "machine": "ReMeeting the Wheel",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "ReMeeting the Wheel is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "ReMeeting the Wheel — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-remeeting-the-wheel-scripts.zip",
+      "size": 875,
+      "files": [
+        "challenge-remeeting-the-wheel-scripts/588-remeeting-the-wheel.solve.py"
+      ],
+      "url": "/writeups/challenge-remeeting-the-wheel/challenge-remeeting-the-wheel-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "LAebZPW/1mO1bDAVlRCZ0g==",
+    "iv": "Am6200S2zWVzZnfw",
+    "ct": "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"
+  }
+}

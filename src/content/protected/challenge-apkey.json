@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — APKey (Challenge)",
+  "machine": "APKey",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "APKey is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "APKey — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-apkey-scripts.zip",
+      "size": 287,
+      "files": [
+        "challenge-apkey-scripts/240-apkey.solve.py"
+      ],
+      "url": "/writeups/challenge-apkey/challenge-apkey-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "oYVyVGhSR0dveWuOd0l4iQ==",
+    "iv": "DXjFk4Nq3RLmehI2",
+    "ct": "pTzCapXELV/qxyuEnmFByPx5FVcr4pbVUE77mEdZizE+aMUCsP4/OFXtA4v7SEI7zuxcPRlTPu7Aw+YDcYvRW9WbGlOc34VPID5h5fVsrG3uJYR3rBHkt2ydT5iej2dXr6VmDa0jg2KhR31Y1Ha8JAgQSZ0CmXECdbQB0gJP9QYmvao76glMJHxque/dbEIPl3V2hJ+uD7dSSYYT23rBi1yDldCpUQX42dQsJJXTNdTOxkoDDKxWVlAgFTT0IuuXsdCrTZlOw+I+R6GOs+064ICYPqd+ZITepc+MgcE4E5DkBGCuGOpi+9s4ND9EezEcBuyp8bHrQss8ifYiCVTsR85OpPeNkgY/6ncHdGIyV8SPP7KctJuqyrz+H5hF/8Kj7AT0vkxsEubg9CT5+pfqzyX19PqThcaXLGJsep1W2BOWU4xjG44It5X8F297PM0RBgbfLVCMMD2hu6sXQwuK1I06UXTZK4ltC26Ljj89F2dHZAn8J1K5LyHRSkijBrB2WuVDwnjna8Fi7rh1I4J2jl0aO2aoamdHOiZeebZ3NkxiAgo/W2Ke+EfdNCWDUVL82/8Sr8KO5HGo7izQskIO54ilZDutUGNcCRJuLant4cNjR8vy/qzfftToml1r7+b5Nv2SEL8fy4AJ5dN8rLdhBfbplBiC58g7Cjitby2CHunH4H/Ou59ajGA0FYTqqNYLEZFS95UqE478OMKXsphGeZ5UGCALzJ2sS4l7R5R4EqWRKRvslxCxizzkc8p52pcPxgCQnYJKPonURoEUA2LWzjZUiPeQhOQZZwbc48A2RNLITA842/8gW4r29KRcfFxYsUZpoOJS7Y2H0dEcsjJ0YBm5DMvZQQZ23Gei1ZF3dKAjvA9T6Z3r1ALwfKtjNexOtE5kRikj2OCKTKF/fB6SCZvAopG8UYrcp19uQ6+WdCDGLy0="
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "title": "HackTheBox — Wayback (Challenge)",
+  "machine": "Wayback",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Wayback is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Wayback — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-wayback-scripts.zip",
+      "size": 1485,
+      "files": [
+        "challenge-wayback-scripts/776-wayback.solve.c",
+        "challenge-wayback-scripts/776-wayback.solve.py"
+      ],
+      "url": "/writeups/challenge-wayback/challenge-wayback-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "gcLnSLYBiT4G5QY8q9d8lQ==",
+    "iv": "7q8IQuDeoO+oBAde",
+    "ct": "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"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Arno (Challenge)",
+  "machine": "Arno",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Arno is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Arno — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-arno-scripts.zip",
+      "size": 283,
+      "files": [
+        "challenge-arno-scripts/1060-arno.solve.py"
+      ],
+      "url": "/writeups/challenge-arno/challenge-arno-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "mKMpGDcQ6uaxT8LpO0ZFlQ==",
+    "iv": "eoHx7nJilG8tZtF1",
+    "ct": "dU0BP1Znou6oG5uiOaY9CflZQtxQxJMvr3iajTIzb3TxrAgsFwDRZ6mwjoCRkhELdJDFAYhLmUCAHA5u50yScjB0VBNytyF82wZJMpxrF8LDxxTV720BAAzZgsWKih3NmX4YBlozMcYBJtOhy7sC2D4FYhMFsLhRf9yKsiD8hzqqeuCD/HrGa3kuoewMQQqwzZ4WGRS+nIhpuAejw8JY26xamuAhZEEV6rxcWv5i7CbSC69EfIH8yfltla2oijIOMhLNo4f+ASURYUd5YS/b5XGEPY9O3S4BExDOwE/YDF7uol+B0XKQUSK0M6MBbWvrZsYXYCCe+TEQTee2KWKmCFgXW/XP3dg7GGoRiUH+YJk6PKdGO0Eg4MlQQZ9H5TvPnCoE/W02y13UZsgmrCANIGNMaevirzkyQTJSUVQF0DIS93MEc3SNkFKsPu8akiVx9Jqls1mf2rwoTUW2Pk/54OBObss+n7QZ12XAoHGXQD4dt4iB/sgJG+GcPGXbfSVk4XCJYFK6HXRU2Wmpej/udb5UC/2N7/AMsnbWCeogjH0EzAAG470MjyOOjtpgUS7tWfj3qQg8pPsMXavCrcX3WGw35VKsblSXYtd/U1JYokL+6kwuaMp+MUTU9EBjd+hZF4ETpJRwxi8ke/PnjGYo7/6a5zkZUikVEtiJqjziqMhkyY1rv5t86ljwdWHmDFo+9Rapzru+y+iM9/+E5DTMsGWJL5X5XYSyeO5iW3ZAky6uSaVkDU3wxTmO6cxtdI8/fGub8BRmbD3hDVYMDJesEOtqyFN7wsq2053vsNI7cDGL6tkGtAqfGZWja2ioAp+7O8KyGdg="
+  }
+}

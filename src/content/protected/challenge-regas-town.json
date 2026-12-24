@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Rega's Town (Challenge)",
+  "machine": "Rega's Town",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Rega's Town is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Rega's Town — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-regas-town-scripts.zip",
+      "size": 307,
+      "files": [
+        "challenge-regas-town-scripts/825-regas-town.solve.py"
+      ],
+      "url": "/writeups/challenge-regas-town/challenge-regas-town-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "lXkBjV3WJOWIhYslHJn1oQ==",
+    "iv": "JX8IHtiJaneGUYrh",
+    "ct": "sU1jIe2Zzka4XgfRqB9y1DhZQEWPChq4OHBS2b1RiP17N55uABeBvREnZJzggfIFCUY7DsUvingARcEeJ8KZSlOxNilYn5imBILwyigmtgc7lhIi39aN5px9YvXt3mrMnQgklTrDWUnwpcFTVlsJSl2ROBy/V+R7jR2LbbfD4STdcNoS7YxVfHMGH3vWlonLRQ/EJY6wD7rMlCuIs92/Ez5Vw/0fohITfEApjEz4bIiIJFqicF2/MUAxNl/fUuE7aFS0soFQGzb/7sWcrRVITKRn9+SKSblzN0dAuHWGnJNiPBB8zgfg/sUEvTzfKVJGYxBdE7HW0pqgg3KPRW510VxVyy8aSGLHRU3HKOX3Atxs4VMk9e3rZv2nbCPInq2fzwSrtAwPRRigu3acIwxA+edb6nME083li/OUgXzFkPD0uS1DOl0NlszjPjI01/YLOfBY+ThDHk4y9Z57+L1+5fQjY2QJYfOAEF2S2sGd4ibPACbWzNJFWOXWcKd649V0xZmIDzinQJ/Qspg7r/7oBwKL5vsTGWruzhhGtzEgyBmOczV3eaBCp7Aql21/IfLL5xCHK62p4cOtw0Wjh5e8dhD/rMwYxOIkQa4LhkcpO65kGHuvBzNEkOaa+NBxAF8eOZYgnXfb6jBvfaasuT2ZqUA9vN85opCeshB443JzBQKztN4nB/VHOG0RNg0lZ2jfjc7+2OtAvjb6XNUtq7QFEaxuU86nRRPlxyRtFPWz07ClObC4DHLtNlBsoPv3nw8L9t4d/pjpDmtQ/cR/Z/a7Z3NOsHGqvgpt/9t8s5cdl3ea9lpOpyzcr0mK4DpawNvyzxm1BXTzLH40UwS11z4l/2FQn1RhRxWjXZOIkG9vcoAOewAKIJzIQykNRdCTjA=="
+  }
+}

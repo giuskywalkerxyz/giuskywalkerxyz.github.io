@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Bare Metal (Challenge)",
+  "machine": "Bare Metal",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Bare Metal is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Bare Metal — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-bare-metal-scripts.zip",
+      "size": 311,
+      "files": [
+        "challenge-bare-metal-scripts/194-bare-metal.solve.py"
+      ],
+      "url": "/writeups/challenge-bare-metal/challenge-bare-metal-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "m50hu4wbNwKCjAvzyHKpyw==",
+    "iv": "Jk4Ksgt6Jolf9wrf",
+    "ct": "vUlxCRK1vJR3inKJhwleb9rfTaTq9QQcoRjNmWjnO98QQzkRUD9XhMA7MT2sIfatGsgqCLvfKAlXTbz19ouD29KO4FLhVT6um6zQxCs3GJp5JhBw1pfnVIU9hSDWwKAIdXOgrRiWxwlkuEIbpztbXgGj90mc1lpGRmqJrBOo6xfpR0tqkUp40H2/cm6+0P7L0OI+0FduaBNU6VHF27GraYuNJhBosM2Kw5pLCD3GrHU9t1LoAWsylCGHaOy6Qcl+suf1g+W9iVEb7baBk3QfiPLY5CuNlgf9XNXf0QWNBxa/c/xXr9QaX0uQD60vKvlwgDG2PNiMccs+x6DlpqJeB90G+Y6inLAU6Df0F3qmg06NYuIX3BiQ2/bWOEnPwKw21r2DoXhIHCOVRy1HcSMv0iM6TDV+spbuRcO+czCv7zjhvegEk+5OH1fv3qApo+DS0v8OQ+9SJY2ZY93ISVjs1zhd6B/LKaVgicEmtkVLBqu4qLsNiv/+SCZF5NbwUlMqxKJvKysFRTOlA5E0ARDxetFPTrMhr59fLkgX0yvUUfK6yEFc6I+k0FjkIJnhzafJl4+Ry6T2V/ZTYC6Bx2QP+bQ9qh32J/ucwsP54iNc00yeankiB3QIVC9AteSlW+r2ZQlcCTWIRMHKq9oWB5LMJczL71lR7axDIhAQP+0U6MsgFQBZolBoAZiVM/RgzEImj+V+3WkJCnICCsWgGBR4cIThqmDh514MAypQ+GL38mKnzZy95X38UH51P85MhcSInCpOJZcyOB/xJVhu8LoEN63OlzZHTo+M75kT6bxLvOS2TylICb57dJHkhwKUkO5UD73Ap7zw775XRHAe4R8F1W/pkYRa7K98jhShx8HCL2uE4Eauk/W6c77lJ4/ykvLvnaXUBySBkP2TrowjZWXOD0e+kAlU3ed7NfvZFn04Kn3X5q/kv9K07/0k6fAawQNcx19SGGL1dSnd79hlqHiV4VGx9F3lqQHZEE7Nmy+EH4t7sXme4Z2zwwH3Gc5pDND2rjDga3B4n4oEIciivg=="
+  }
+}

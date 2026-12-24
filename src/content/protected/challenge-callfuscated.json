@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Callfuscated (Challenge)",
+  "machine": "Callfuscated",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Insane",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Insane Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Callfuscated is an active Insane Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Callfuscated — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-callfuscated-scripts.zip",
+      "size": 317,
+      "files": [
+        "challenge-callfuscated-scripts/928-callfuscated.solve.py"
+      ],
+      "url": "/writeups/challenge-callfuscated/challenge-callfuscated-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "AaQnhumcIa76bC2xRbrLKQ==",
+    "iv": "L24JHSutrF8IF/lg",
+    "ct": "ccJAvJj4cWn2+n8c8I3apmekT3vH5cjUhelEIK2jRqPXKWkFo0kM0/Qgpz1b0VNO5xoAXreQqMETlrXcWeq96y0LJL/QC2WGA96YvkOog0jLu5gM5g1p+sdmt8JNsuz1Gyx5xf+7SWy51ZW8Vs8HKyY+OPLVk9i9OE8kSyRBfQX00PUNgx0TvPNO1rugqAfKFGH6yqhRf8P58lqOTZOQYPAtEOZ+zChPOYDTeST550IL/z4hCJ1ZAza6H6452P/UJFS/iA+x1VwyS00F7L1VgxMhikXq53Sun9u0mM+Erb+bLPF/Y7B/wXfgqrpnD8m0eYDto6xNTNB1W/llv4Kp4QZRUxE8WWmpRCPtja7CHIrNe6h73X22YeEtlYdKo8+egjEUGl/t7FuoTYfApmMm9Hh1da7uoLSKpeDqRtFTNZFmFSgToN+nwbSTpVmu7CjJcGy0WJt/PHF3Yc846W1qbBImt9VS8+BhjZmTWkLUZczi+6+50e6Y70JiIHmdLxA3jLV/44skgjrcg3rW1GaDhQiY5daSDUxNXxSLFoUuPMRFCkDFUdGaWxzfRFZ41P9ayOk56w7Bo7NbhxDpwxsXD1mefznFyMPogdCFwIoe4L5CmjVJsjKHgL7IdjsUaG1JqUIwa0PveVhrILkZ/Wr2vYteInMq2NIVppOytFYTPO7kjxVgwM8wbdI6GbUZ7WvBSWnSnMmdaFBl3mH4yxk6RgwkYzfjbdoUQ7nzMQSPh3aB+Yc4s6pgf8WMUWxnbJIVD2OeopDmmgLZ9rC4rivBMC5WN7xdZzuG9YbIkzhDP2aNmfLTfFVbyRRUxytf2G5dqaarhY5+CqhXI8bn4bBKmlle9zhv5NJy0QqflaZ+vySc8orPqD8ELmNlgmodQooxGkJNU6YK33zs3W6717uKj+bDaABSZvIm9tk="
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Partial Encryption (Challenge)",
+  "machine": "Partial Encryption",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Partial Encryption is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Partial Encryption — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-partial-encryption-scripts.zip",
+      "size": 338,
+      "files": [
+        "challenge-partial-encryption-scripts/306-partial-encryption.solve.py"
+      ],
+      "url": "/writeups/challenge-partial-encryption/challenge-partial-encryption-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "BDpsikP6Dt7zkIpz/Zieqw==",
+    "iv": "aHd5mvYpATtuTlZU",
+    "ct": "IrE315DLB7LQ9VKIA9UdQ9DoQfUUrT65Jry+if72PPgzhvnT9Ke/aAfjpRr7/MEsWh/LFRABdrSUMAByNrfWSQSK7b5PucgNkxDt9qptIH7VsVrsUZOKe87g3Xj9bKyFaQn2YlkcRVDdgl7g9cgc9LeqoEnygnzhhNhV5WBlfFe2Uo8rjVPS7r3GgRCjjf8Ye/BJ7+R4FjdeYuk/aXQGC7pBqLSn+cw8vV+EMqOKgmRgGxciotGmRomXOcy4GQainP5bkhsbJKoN8E3p8DwRZxN8gYeA2X+1jxP7HYoJC0YG9oUyBPrPEcx2wGJ0yHXhoDLiBc6KNORuKxKGsqs0ajtB8MCURl+LPxTaQwOB0DHmBDpKfiX1mClvBcpxAaaJ2VqV6pMmPpaqYMU8iv+s5faMz37dMYGFFfdp+zrZb4w7RzS7TDKt/jyC4EBrsioy8qGJhpJqUd+ss8qfVHuWW82czZX6/WENU6G965TbDwkFJikjObLVpAR322P8h7tijN1NydxHNgBy3ksbezGbMot8AvOXJmFAb11ncyQPEduG8doqCCCirQjow130bzBhvoz3ClqJWCWAFfY61sMRo6ebPEY8L+PPFZjLLVZmjHVN1PNlpO2shGF3JpIfRlnaeLNEmRALiy8eplzX6yZzoLNfLQkRMQRvPAwblgZUb0eBut22xeuMj7ThM0hkFU1tD+SCZ9o6IZOUvU6NYQ/zV3VXfUhI0DaB9QjuubzgfKDsnm4B8ze9X6LoQmzlXm5MidZ/zcCts8lpEB+UA2FihUe2fuWy+jA62osYL6md098heSY0qFu+fvJvenoj5lIGemmBJCEgBayksczXJwFEN7UbzHlsxsunEKS3O9B037Ag0JBtrVE9tZw7BVbA4wcv+x5yMenS35UHFSrP8RQU2WQcwWD4brhfX92TN2LHYS1u9bZr75LGNSd3RjRUh62xU2URt7IPIznnQILJAvYtvyesrPa1SaCWXmNcBnbnE+As2e61yAAs5dXHkJq9FWYwqUbxQC5/cIvoBSncNDiDw5lLnk0ps4QM/5xhUHKuQWdNZFCBB4c/CcU7"
+  }
+}

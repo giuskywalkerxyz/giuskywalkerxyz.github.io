@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — NoMap3D (Challenge)",
+  "machine": "NoMap3D",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "NoMap3D is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "NoMap3D — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-nomap3d-scripts.zip",
+      "size": 562,
+      "files": [
+        "challenge-nomap3d-scripts/397-nomap3d.solve.py"
+      ],
+      "url": "/writeups/challenge-nomap3d/challenge-nomap3d-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "OCCpw2Kqf1lGlMQHjr2+sA==",
+    "iv": "UAzgNOx2zy11GteU",
+    "ct": "OS3IYUK48IlZ8xjHgXdzPSnykF1/w0W7G3D5Kum0qVy+Is5uUK2SR4XLIIznwemu9CFAkzARsZ4LS2wq4DPojkQm9ZBVShpkJZYGvQn2xMh2JzCjZlHZ10ISpeQ8PfqPSmI3P/XSIFosEEQIBArN/e6WIQBvmxNwcDKruqYPLdh0xBTZm7ubIg2PSicMOKpkKQipkMVzXlYS2oj5brhIIxewoEc4zmg0NBixgyxboZfAvYW/+OQ0fSd6wOhTjcBDXPhQmOWOqtgJKOvc7E4B5QxN1VgFc4XCMiVPzuvvmlNvD0S0ZJ325l4b3fccL6M2+1j4/+4x0Ag6tOexlvemneRXtJq9wU8WeltvmnH25DztTNRAWm2XfpLkf9p32BJFU2OYrfjD5CdsILeMBjkM8TCBj8P8Uot4Z7PoBxq3DLJ+/Om8vMxnk6SxuJmW2BHCw+1uJWDIGvTyq87F1AAKKwrcw95waAigzZ034/LhP0darlBA1WdAsdrVcm1UhWskxd6/xoR20AOWnPxv3SQ7F+bnftOXdlqrAFzYdMjCUOvXGcilQ0Bx7FI5iEeZqHfCNbgtEi/mFcJmYz4bHLrtw5KPhPtU0QZSMKYCX78vMMBB/bzzFlmAVqw2WFwn3rC0ZANs4Iq0mxWoGpPAS6RRdcWMYas9/cLYDj7BQ9Re/7s1k7ibupS8S8yntmEe//6LVRTZZ3GjlK+jWZGc1x2fKn9j218bNu1F0SNi++M5ypn1cyCFiL/212tRjw57sFSj31wjbvR4AAVXuXW6sNi4uXYTZqvAVo+2ccyzaeJUv+U08qea3cQ5taDCI2E3Ulg/JAoNR9ndi+5WnsPkpJRlrZbB+q/CSWqWtGseRmmE4OhHS3v7wgyIqh6NRP+z+E9k51h+Ld1csl+x2B94LeDE+IJ/PJhjUYNok4jLmOu0MVs6awBlrZ2itaFJpEAM7qxcZ3OLHX+bWltsIqUNd9ijjeSLsn593IXZp+N07Qnc56EpbIiHDX1BPtl9x/xGP/Uwgc3vMhbnXVm/d/2e+jdVmVJS7zdd/LdKGvk/ekLoQnspm9wCd0xJSsrmu9sldMpCUAtLiVHrGl9wbzR8yWYarzVHbxt/cDPaKE/fbs3vYpEa2/Sm0eXDq49cq4IT7NO+SKTpClwPzai3WQncgmekfZgp9BzFU4fNnIrtyT9UXp2YonW8gI5C4oy+mA/TZ697dL55RgGXKKPEWxTQlHWMH2SqFY0NBzAVfSu1BDrxEL4cCQXSU08Mi4Z2bn9Az/y+cLhQXv/mJADKSoLYlKQJ6MQ/h+JWo7hD4VGsZouHTRB9tCF0a+xJ+TJV/b/IvU1RRx9JXwVWRimG7VQB9Gp/5Fqa2Eid0WQIWDiPvGZzJA=="
+  }
+}

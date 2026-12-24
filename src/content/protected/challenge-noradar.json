@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — NoRadar (Challenge)",
+  "machine": "NoRadar",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "NoRadar is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "NoRadar — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-noradar-scripts.zip",
+      "size": 576,
+      "files": [
+        "challenge-noradar-scripts/452-noradar.solve.py"
+      ],
+      "url": "/writeups/challenge-noradar/challenge-noradar-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "/f+W+X47WozowG7l9fAM8w==",
+    "iv": "Jg4rX+Qp9Aetma6T",
+    "ct": "SgBOGrJisLSWDVbKSMuj2OczBa4FYRXfBb4atnA2XZU+6lk+LqNmLnPA2junXdqneVHcw7+CnOSBo57DBHeusCWo2lRsfKMdSKakY85ONayfDz4+QXXMO8vNwSFkOFq+1xvFtruSe/rTNZvAmUM7yj6u/ZhMd0EDkC/i4pv/y1uKfNM1Lo4Y1M+mvrH/l/+zNIKPZ/Ne2U2mOr6nherx3xROHQkXsI9JUZt+CgJs1M7uvgqK1CastvNhz52TWatfDDzH7FdzhhlotbJMoiNVQ2jdCLpmG+kH6RfOKzCmRNGeBvDNDBd/FJyM7kQK+oaR1bqZwRC33h3j5K9QWb+CVdcfuE3AVpQ0vofV+kwtif4J3pdN5yTZB5hI7Gh1lCfVkrUj2xhPmviny1bHQ6UciuDFLRroG0ubaB9MyQhw74QqNzRNb81t6Y0XRzoUn79iLnx5PcpUbscoe8FZjFJ6ITuERroNBsnA6fuyCzmRs6wN3GQo93tlWtojR0BZyuEZJR40/8dgINegwV4e4Sisoso0qQdk1J7d+XkSEbRaD04RM0kNfMHhETBITts8u4szwJ2Nhjc3PxoBSRoFOV0rlxyz6PtrQsmyodin0Pw5lGmGhMtDGSiYz0xcnkQ8UAdEepELLPSGdjmHBEvFQKjmsXcz+6q6Czuc8MDvDERLuKuMUxobm8uCGa6g5cR4UgdqFSp5PnSvNhI17/2AX2a3o3FOz8vJeGw8zkDX0N3IIU6SeE1OsxTMIlq/IE/Ny1amQfzbw783CNXLAz4LQB4OlHObrtNjAITAS1jUZ+hNBLPbOETiBE2tIpbXuIzg7Bxzjy6RiQBw+4kyM/DM+lkpEXrhKqWMzRKP0QNcRFNxIMMaX+K2WVVhF0e4leYi9QvoA/dAoRXXq/jUnJN4TtegSTcViUqNgh3lDz/+l3Ge+DwpXN+Ia+SsQKFBTxb2p7KvdB40P5WH6dRMBxy7Pcirt714eCIvstBLpptqD9UIsvveJG2v/V426sqe/JUk4xHjQZbE8i0ZSWgKYciDpqGl9UMzSYiscQk1R0Y9WLPW8fUvUFlhbwCLOlCRcTeUcxOPWO64raUuab6fFNUGXDnoWmyyZL6+iUq151pcZtsSmvC9rmG9UFanDRwFLvGyiJvN9FPzx+hMIIILCfZ4uYamK00abohnKV2c36AmXdUcVxfG4JmMMasF40DLRxahImf4BW4qATaXDrfqoWPQJ8b6JRbYXcty83REGWBvghSGgnys2zMJ05TGNnGNtCYB8IANaV7zRK2OxuxvQOnVbCHAnnRRTDqxZS4qo2+6FSzCzXLR"
+  }
+}

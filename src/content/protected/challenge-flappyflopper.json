@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — FlappyFlopper (Challenge)",
+  "machine": "FlappyFlopper",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "FlappyFlopper is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "FlappyFlopper — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-flappyflopper-scripts.zip",
+      "size": 708,
+      "files": [
+        "challenge-flappyflopper-scripts/991-flappyflopper.solve.py"
+      ],
+      "url": "/writeups/challenge-flappyflopper/challenge-flappyflopper-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "hMnGHKtX+vo2VtNwOdk3zQ==",
+    "iv": "bqyZ97v0YlCQWlKC",
+    "ct": "mIf6sRa6VQqJDhSocXFrkcstNkOfDN1JZsfFeM0tTx5v0TD/WkOIrrEDc+t+/iVTcKDUDl0YWPljECoXqMfusMMMsdY52otw3v7yYKjGcqnxFjGfRuEWwgkxnQaIbNj6fs7XFVTuVSQjLPZ0GF6BVE+0iMBZhht+D4nhG4/P37IVupKFsThbSHjSl7ccxMM3fbXfoh7zY2TYVI4uJGOah9PblDIOcgqPRW7W8gZJKVKXfXGqRzqtrvhuj9LLnoElNNQi3YTu6R4X1owqdewdIi5R1dBtmoUhPaBIH+4l1bfUr+Kjbalf0Zhm2NdQoFlMaRZCKkIMXMRf8IdLpQKPUf6yziPOb1oUu8gYG+5UN/TviFHC/iWGeEkDKpE2ep6cWNaqUGsiylhoEueg3vweGfRXK3Nm6Grjv7G2xzD0f66y/4d1umgpMMtPwRBiBmb5hDZNNUYJD7At18Yt7GZnBLiXBYH89IiOIw4ML+I0xmyAS7YoH9Z/JiUYtqWo53Fr2csRAKZ754DwG3hrqeBxhv49RslfoQx1p/qLIowvVI4cTxmuY91y+A1jSRUvYCMLkz4f6MTwfjINUhg3hLxbD56uH7+m88dd5A8xpP6vlIiUsxZ3lRIQB6HyNi/0j2/IbV61dgWMvRUj65IggRFFCO9NW3XpIQOVVIumK1DgzlFCz8kJdkXBrtPrtYEa0HpB67zJMHlwe7SVqENYygUZuXa63RbQFpFvqXqb6G9BkAUaazelhgF93BtL1boK+Orb5fWrTfTfTJyyRg59xPuwEInfEt8jj1VfKZADhNZlKdwV61p8ezZ71ClI1GJWMw7irUT4OT+SjT/muCaEw73+6uhD51m3frufzkBEF5VwhNLo0GhSQv4EUwcK/b80vQjaPQByOsKdVu9NeJvM2XJe9FTasrHu4RMQMQ5IFx13r5Dxz3DgKWl3jLRXv6QLjfBat4RGi5bgDNouW+7GARw+Kpq1oh82TDaQGw4Rp8g+QTlBLU2HQkubYEwVt+RX1k3sLzJzOdplyO5nkhOrpj6Wicg8IC12LxSyGRvoGHGh1i6KVmvlkV9MFfvuIGb/LM80CPnp1RDjbU5MfcPsmm9fsACmXeJV8CF+nKzP+jL02s9pAUddTZGhNONsaE23OvveU+jqx+qT1q1QzBfMIE8DMVAo5kV96Qc+WkAxu7jxLhAze2VgjaI1W839oB9YCcOEAj6yI4gE3x/qQOd4aqm3T60UkCp4jOYDTDnB3aCx6TDnVYeJsmvFIDZDaGtWgp4bLSwtLtX7twXHhU00+xNxnn855h1L/f5Zx84n9PWXU2goLlbmu6F8+hSuNtzONzsDYYGo0oNZp/reNEL+Lojik0dBI2Uz7IwcCDB7NUwqSvbFrh15sMUqk9lzGVvCx65Ik/qlw16ZwOhc3s3L1h/PKU+U6fZd9Daen/afLe0kQugQMgSeADxHFo8W0C73jdyfQFE5n5pcywjZWyOOcSKUHSB+KpUHZVAxrrhb2u407G882AU1Qq9b+3HC/4QT+FzMI/+wlopUPTrrTArZwoldMA2oAhTGusiDsdSzwJdg9rY0bBaQcVJeFIIY1f5ckHyTIcKqmHZ8qV4w6TYtn4b96jOUTGBgLUR6kSma90nEm4EBEFgvlZQvV/OIAmw="
+  }
+}

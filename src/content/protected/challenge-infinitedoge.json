@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — InfiniteDoge (Challenge)",
+  "machine": "InfiniteDoge",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "InfiniteDoge is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "InfiniteDoge — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-infinitedoge-scripts.zip",
+      "size": 813,
+      "files": [
+        "challenge-infinitedoge-scripts/307-infinitedoge.solve.py"
+      ],
+      "url": "/writeups/challenge-infinitedoge/challenge-infinitedoge-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "5C5t+oz/0OMUPjPGrGwZrg==",
+    "iv": "kn8tljWMLhIkLLdV",
+    "ct": "fmphzbGOmOiRkBlqPFNezm6NlpKWdARxYPg++JevuHBCnn5oOjKERDJGmM7lvULx6am/OZH5Zk4XgDAAy9pjP5k0vfFSDf0Bg72KTFDV0OA/NjdgtnCmb3licOO8FAyBp5piizXB/b8h8ih9CClX7fFUd0BTZcELheLsG5SjjO+lObxJrKJtt5YhyhxlJgiWqlozhCrTMkUZlZ7FSqTxxLs3ujqJr91oyUdxgR1+8pU90mXmJRqHrdzRIBq5BxH/MnbVLa7v7Zxqq8OzGtsdWSjf/fd3wzc158FRNu7/0YR7X6ubNneypSml/SYQrrtLQB+R9eu4naNYPWny4YNTmhUnusFE3AmHeLtB5BDstDpT04JcpJus8z76Awf69hOFJQ8z557HvS96DV+6M60xeG6HDD0SMqHHsFgh3OuOkPvi9cCoMk7aGJ70dCqYdxse2QYNfUPsHh614G6XGutP1leV/SQjegntk9mzt2O0DOd0hynegAb1Hq86GURu2knecG7N9OXyOy6ZjIpvWF3lu4vbsXgWWbjmngpxdnRkRlZKVxeLLwoVK68WWp/u827ZlgYtIHt7Tq1I/AeGofz2fduUf9+mfyX6ormfZTLNxwXVa7YfB+Ev7vvsMrp32jZWzITQWiU4pDDKqs3EmS2agU7cQhB6Yx1UwnrXSHHAGUMysKTECmtEtrbYGRAXp/2VNjSv1W3q0qF1v1V0zFhlx+vfJ7p4JVJdJvr8cCRSvQVFtVMyMWL9uJ+Rlvcw2Eh5u+NDmv2XguhZ+Svj2MS9lHFVjYdIYxrzEYK9b54u62kG6p1oEd/oGuukqVEEQX45p+uGDC+2UA7CwDzlsVBR0M15PsWCHcr1IJvCQ7OQhSGrrN8nzK5WHEtF0HwPzFHK3w36VMiwemg/ULZP4KmLKlFT+HJsxLNesg3vUiNPGMRyZLf9kKtJl1H3A/2HZlxLSY52jRdGqAJYdKD5OESUh721WZYTXrt9/5GIKFAeoBWGQ/TAtt5pzzwJkZUwoztrqa3wKyZX8RDLgY8Vz5v19XkDZyUnnrV6PYlr2eiyP5lPJZ/AZGk8oqqIgXJs24/qogSPyWVm2+agoWYl17gU/C2/nKOWwZ10vxR0Re63/h2xQLvjSLbcFFgFmWQnkTXkigxN4I0Vp+tgqqKeyLm/viyhLqNur9D6lwTLiSt0+m+j4Rb1AwKbvpUvMVJLOmzPHNAuWbs8t9U6wzmr/hJ++mxroDowtIIFcauaAn9EZOv5rfBvC5sLCzCW4l4GL5/TTs92yfWnT4IRebcbvBAiPomzqCWt8Z4r+XN6cHMCtThLBTIy5Qt8aFpByDa8o5GlTELoX+HcWdHKIL2IrikChTIYaFrZeOLkBYb3wFxPjuUD9pkVLYk4yxGS9IijaLDZgwg5VRYuH2hc2nqV/is+09MxLvSwVw=="
+  }
+}

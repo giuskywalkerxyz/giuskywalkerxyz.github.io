@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — NoClip (Challenge)",
+  "machine": "NoClip",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "NoClip is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "NoClip — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-noclip-scripts.zip",
+      "size": 714,
+      "files": [
+        "challenge-noclip-scripts/444-noclip.solve.py"
+      ],
+      "url": "/writeups/challenge-noclip/challenge-noclip-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "1spFkOwL9YoinrEMF+5h8w==",
+    "iv": "0Gjfqex1H6MM0B7G",
+    "ct": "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"
+  }
+}

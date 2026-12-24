@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Lost in Hyperspace (Challenge)",
+  "machine": "Lost in Hyperspace",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Lost in Hyperspace is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Lost in Hyperspace — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-lost-in-hyperspace-scripts.zip",
+      "size": 788,
+      "files": [
+        "challenge-lost-in-hyperspace-scripts/739-lost-in-hyperspace.solve.py"
+      ],
+      "url": "/writeups/challenge-lost-in-hyperspace/challenge-lost-in-hyperspace-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "0dejh748ImF/lXy0l0f9uA==",
+    "iv": "+eyjeC2L5xo/XDjd",
+    "ct": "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"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Obscure (Challenge)",
+  "machine": "Obscure",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Obscure is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Obscure — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-obscure-scripts.zip",
+      "size": 1716,
+      "files": [
+        "challenge-obscure-scripts/84-obscure.solve.py"
+      ],
+      "url": "/writeups/challenge-obscure/challenge-obscure-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "TROAOgtaol15qOwny+3BMA==",
+    "iv": "wYh1SmOQRAB9RYPw",
+    "ct": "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"
+  }
+}

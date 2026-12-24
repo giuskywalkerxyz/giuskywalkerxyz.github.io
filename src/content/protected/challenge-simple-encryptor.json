@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Simple Encryptor (Challenge)",
+  "machine": "Simple Encryptor",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Very Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Very Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Simple Encryptor is an active Very Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Simple Encryptor — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-simple-encryptor-scripts.zip",
+      "size": 488,
+      "files": [
+        "challenge-simple-encryptor-scripts/366-simple-encryptor.solve.c"
+      ],
+      "url": "/writeups/challenge-simple-encryptor/challenge-simple-encryptor-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "8OV9RNhNul6KRXfrXpJjRw==",
+    "iv": "IZRxwQhc1JSwlsY9",
+    "ct": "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"
+  }
+}

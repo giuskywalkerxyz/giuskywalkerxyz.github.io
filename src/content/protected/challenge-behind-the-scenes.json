@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Behind the Scenes (Challenge)",
+  "machine": "Behind the Scenes",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Very Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Very Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Behind the Scenes is an active Very Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Behind the Scenes — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-behind-the-scenes-scripts.zip",
+      "size": 385,
+      "files": [
+        "challenge-behind-the-scenes-scripts/301-behind-the-scenes.solve.py"
+      ],
+      "url": "/writeups/challenge-behind-the-scenes/challenge-behind-the-scenes-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "6wzMEDo8FZs3Dz7GQt1lXA==",
+    "iv": "1P19V53Gp7d2JTW7",
+    "ct": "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"
+  }
+}

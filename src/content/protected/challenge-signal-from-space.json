@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Signal from Space (Challenge)",
+  "machine": "Signal from Space",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Signal from Space is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Signal from Space — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-signal-from-space-scripts.zip",
+      "size": 786,
+      "files": [
+        "challenge-signal-from-space-scripts/1353-signal-from-space.solve.py"
+      ],
+      "url": "/writeups/challenge-signal-from-space/challenge-signal-from-space-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "rPaBlG5dqlVo/uTSU0zg4w==",
+    "iv": "HFPkSU5hIv2CSjMx",
+    "ct": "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"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Poly (Challenge)",
+  "machine": "Poly",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Insane",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Insane Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Poly is an active Insane Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Poly — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-poly-scripts.zip",
+      "size": 273,
+      "files": [
+        "challenge-poly-scripts/112-poly.solve.py"
+      ],
+      "url": "/writeups/challenge-poly/challenge-poly-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "PieHaPndF1San5lC88m63g==",
+    "iv": "YX2VpUN+5yySK3oe",
+    "ct": "spYajHvamJA3KlVj0w+F5RIYf+ljMxAmhwCo+bRcolERemszoJT0rd9PGhmATQR88UGqdKaYaD41dPQxJLjSqIDDl4892BmzGsRRhybfNEJkLvyz84rGqdZe24maoLp5BggLhWFmSpkizumVkVr4E8jpYR9VOgsKMfCVozCaVlAlDLE9+1T/lwkrgMoeH5MbriqqwzFrogYfFMRvcMeS7XBPGIpUsuMkAhoz866sgXKyFEUdEntywGuZGqWlpg+9SfJAOPR9pQFzowMZ2NyUPVDpXf8a6EgRBw9b3lL61v9Y/GzbSbMzxVf9qN5uc/P3dNQmXsmvsJnszhN5qLKgyjDBlb6+nOEYJsC5hzL2tsaZ/yJo5GkVmkUtEZac2pvAHHTZL23D2n7YELcmTRmQLqY06auqqnDKdnfECw+VdhsidzY9ESObD3nKLYz9N6D0tUMhoJjCRaNSEl36z7yBHC8zm8z9uqPdlwvyyZigQcuV2eUuDDbUC3XmPSOtAobMqDRud5wro36PbO+iD44XvO71wPZQiWYnlqgW7VihEFjnfGxeppSoaXrX/ZFev1KJrBa0v71iOCRshuupeRySbuSVK8fdt4gd3y+fgWjTRYVnJTz9NUdC1t0tVg1+9AMUqfmsV2DFRpNcYysE8kpktduI9I9qFrHluO/kG/bxzryVJ8QNCGl/gMkjSlHIlZ3nJn6BvhCgMFBDelDrbxoPAlftP7RUPBmXLj5jYqGvviH6zP/NdJ9H7bJRFfVmvhWljh72eoPEBK13YTmiA1fr7uYXyzDW5b2AIW8LwT2qS/YmIZ7SmGKZqIkw8LyJ5GlnpyleiBnWsrMt6f0BBbQRUDF06/aoRp20JJngop6NwJ07F/55vI3kqZA2fPlozqYFyYCGzwfCfXCOdqC0Ju/e73WUvJpQiUBQePnprLaz6OlXqitzKt7n1ekkgJpdhgw4EzzebRAnAhtPVapy/+8YrZTFWj/AzItSpryzVGlYr5h43w79lksw3/ec+kZXWwfcCK1Z3nyy4vtzxU3LdCLgkQ+vNE69059JtPukfBfnbNKzxvvPCEu+m6C9D8WOiwaHGMGHcoTRFyAKC/B6K4il1woRTF7Oii2fkposR1mZ6ao8k8y3NWdskSWQ1Wc3/Xek9QwJEE3ZcTnTkDRwmMxogd9rgqyjj+yjlZEZ40CYfDlEC5o19kN/9xO0XjpAmVTIRZnO+eRFwyn6qh5+bFjX09e0zj2GaOz3I8QvR6sPMaY4st/7vinIOvTh5BIgBt0/JJN2saWn9CSEJa7PZarwBHxmDSeBDIGnx97I6nQgMgbpXr7rI4oMJFInmfH7engquem5IALMP9JM3cSKgFzLsjYFIdZ4bOuM4tkMNtS/fTEwPvGdVxAobx97rZL8IgxXzxVsu3gpTubq84ebrVzEyVsq9T8OvOw8lS/Md3DUolNbAYygMVS4ubDwtjI4dYhwkFAm2frRtcwZrQBiRsz0"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — FFModule (Challenge)",
+  "machine": "FFModule",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "FFModule is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "FFModule — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-ffmodule-scripts.zip",
+      "size": 298,
+      "files": [
+        "challenge-ffmodule-scripts/424-ffmodule.solve.py"
+      ],
+      "url": "/writeups/challenge-ffmodule/challenge-ffmodule-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "HtoFYgWhVeEKA67FfIsUzg==",
+    "iv": "4kDJOtUeW0/Zs2/D",
+    "ct": "KQwRiZ1/aA1XQf755MzFlxnetrGBzYxkiUFqDdXFmmIrU2bVypDkJz3IEEeVpHzDbbrbUtEkFwEPbshUl2TB7+9RJhLHpCgvESMaArLC6nlm797A6oIvKnVN85DP9q9aOKAqc8LqyoH5yaT2/HerjAfkaA7tmeFhpcytKYEQBOSn68Y36QwMcuWQ+9YplzB/hXx1BNZfdc59DoBdIfZLH9iLW92bcnElVXrYMwDKFcu2rlcd6mLzdotQ2mrB0PnrHuaYvJBvTNL/YwGMcnF+m+TYZdtV25coYMqOwHsbvD/Hq4ewHiuoIbHdeO9F7VbEdPAzEqNGGnw08MdjdFN2hWl1zTn0anPY0vgWC9Ch55tQatYcLyXHPXXLUFwJefjJ4JDo0yBOAH/jPfTsJ04oNXt0hAMUiF4Pfwp+qhztuRVhLNV/jq318zfEHNQnA5gLcoAZFmY2UX8oEXYCZ6/RAR86i49H1SnylmYPbDEl7mys73hR9yQLL/00valJxoBOfA226F8lZ1L4E/mZHlpweuLZnqxIbts54Acc6h4R4AULcqUNAReMMofE4MWoMmZLGN0smEunLjwRelwhqoBjQBynb9APjgdHBa4AouYbtBd3vQZMknEv5u9VpN70Q7HEZ7MkCbih538VndKpnKSD4zsfl9+ShQkqp6wdrgmHzibHNRc2ZSWQ24zanztAmW/hYt+lQ3A/kLGt5U6I70s8admf8wV/tSSQRHP1z9WjJ0eyPBQze6R84zSECuOYQStjUKEXJqBTLr9Cx0KKz/EnhQEF6jxh2EIKll2ROW65J1LP6kABhQowaKkixV8qof94LCQOoRq+ZUGwx0ovbySOp/9OuwTFB6/6i72D0gKTKo/UMKYDpmZzuPfXo0CadQbczeMCm8LVbRT07uLqsSvBNZyRGf2qqV2H6EmCaSJ3f0+ITVjjVkd+Xkr9nKBvhbN9WNKFjW41skeKdev1Fv1Ma1LruLO2dNMmbEex9cgPCIddUtcIc2oPdxSKRrHaCPtXweeDuPViE2iNu9fjr7SV2eLCBBUS0YjniUZ+aTRNQsGRm+QtB8bpXzmpvUyZQFA66vtTeyWVOYYRdPtsP4pW8Ih5iAOl01ZueLS8XAArFtq2r4/2T17itOis22pybOcY6N1DAG0woP2JQ4l6dpiyKT6ylMZWq15xtrMqTgE7LzgK35RYTSN51e4xmOX1hIrvsdizZIHtUsrQydSgU3JXRPihM8Z+mZt7mriuk0zeG5CHi5LJ1ztf2Hk/ZwlGavJfKatuq6oJ8BSn4wikr34dmTvqH2KWPMHR96K7SDZ5Vg+0nsFuN1dU2TOF0JZeGpDsBYfguOL5IUE/plhaEMxptpHSuUp7/9ZFpH+ogzPNq7O2UQArbBUCDqBXJIQUrXk8Bpop+/xphDA9IL19AV2y2RKK4pFsnoFW5ug5M3zp3o3FzTMx5BQ6zEweZ+TYDSAQ1uTd18gi8eVx6pzYcc1bC+dSjVaw60HWcRjSEidJmLdcCzQOUQs3NkJ/hIPlfhHdfp/5q+iWA68ac7QTC6ybHDFz6kskAxBsKE8UATo6s3tE/bZHu7sxztgpmFK68l83iNSJzOm/XamkQl8v1f1JStjKjMQcsgrH2wSemZxlop81aIrzlypx/aSqu218"
+  }
+}

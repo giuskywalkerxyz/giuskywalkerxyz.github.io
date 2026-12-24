@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Bypass (Challenge)",
+  "machine": "Bypass",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Bypass is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Bypass — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-bypass-scripts.zip",
+      "size": 274,
+      "files": [
+        "challenge-bypass-scripts/114-bypass.solve.py"
+      ],
+      "url": "/writeups/challenge-bypass/challenge-bypass-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "K6KX0RrmNfn9BgJKxI80aA==",
+    "iv": "oWIho5rDBOnqEdgb",
+    "ct": "hu0opuZqR/zhDA1GH6u6TAVv3EQ0HKqW4BxAK3JE+JrPbM3+qJJxv5d1NHYJSVbm27zdl8v+GUJ1pU0ynbKoeedE675drxmtPefGPuiFao5isPPqXXCBWPzXAj+tDW/I+TyJI2NJnYwFCOa3f/Dp5K9BCIYWGG+gfDLLNmqmkNE5N7mBmLDEiMfOP0ooQ4DCGyCjWZj5Lsu0gvDioOY7ZCswVPWKbuGlZLgoIPpyDwKAZTPaNDvfPidhrjsIcdFGJwxaSyvjikijp9KrTbYlglQ6URe/6y+P/UgJBJT4mvoeMfwQq6701/qwEKWayNPGY2D0ZoTWNjWEUgoQRca07hPAxcg9d5vKsEigOPggEVZpuCQGR5R3YD/BqlYsLAS2nqmkUXD/0hIIagyl5CnQxN4Pd0Kc+GfmRYgK/1wsLWSKONM4r4mZXFNKBMQ6050R9ow6x2BGm5DYB2brOLYisTEre3jqs8ncCHpMWBstbDyRydAaawXkWEbnZuEmZtQcQpRUxj8zGtSlk1IiMm+ABZhJjptebnyIhlhrKYFJeK9KiHRf1RGNgKouso+5RrRBlwoNLRFnWn4P6gN5TR0rDJA/V5+BISDIRJGM6FO3MncNz3PWf0NhYoYTRTsPWTcZ0zopjoCF74gNTcENxMiPuG0YFJQboeJ9LbDycRTbrCTpSS7PuOWQdLkTWgJ9IZQfAWPZtH24IK6tehWuTLAxWH+WEVGjM0cGtS6RYOkvvtflAxFkNduE0t3V84WHZjI/zWCag2ddB+z6gxczZTFcZXXrjFFYY+6eW1Ek1LXxFbi+L77AotHeBMphHD8PvK524ZhZMe2/UTUgj+JWSW4c9xS/UM5m/dz4UB5FMKfE8rsBlj+8fCO5xosEtgYRxzeVN71t/eSkqE9ebqI20W/+ed42VfHFjLY2qvs80jHxwN23NLvI/8v4MyzSPRiO0HV2XXEjUoE3D6FqH/tTs8PZUsQuuvMaHiFRIGLNoy4F3fn35ARxqAVOK490xH/LEstpx0osMjrImfPZTcIEcBtudqutbVSUwJzku4tAebuFSFB24koakV1HknfyB/69MIMD8cCFfcpQNRMpEK73acK5R6u7QOuIutZhwJzhwvjX+uQ8zhW5dh2SE+Dd0z/I+3WJqzaZ4kCBkMR7WPoOX6PoriXujyJhpg91o9mrFVFLZccpVV80kY5fZV3kPhwJlJzgzKQNTrT3PLW7Erv2aso1HO6PrZdn9LA6PDdcGcaLI9fjp6IJ9TiX/Ix8Y4BahmtkUy0Y8HuCiThuqQ=="
+  }
+}

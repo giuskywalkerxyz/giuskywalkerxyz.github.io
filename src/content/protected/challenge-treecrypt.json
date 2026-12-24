@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Treecrypt (Challenge)",
+  "machine": "Treecrypt",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Easy",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Easy Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Treecrypt is an active Easy Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Treecrypt — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-treecrypt-scripts.zip",
+      "size": 315,
+      "files": [
+        "challenge-treecrypt-scripts/1963-treecrypt.solve.py"
+      ],
+      "url": "/writeups/challenge-treecrypt/challenge-treecrypt-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "pXkLH1+1C3n05Nl9rwwElQ==",
+    "iv": "37fDDkoLVpjMeI04",
+    "ct": "K1OzrDgtdXpiViuKALYv7e+W1Qtx0Q/SjEgyTlFPp2zOkv0J6/cvwUR8cC3+PJaAvoJ3/GI9ybQtZQbvSgcflbEQOCQE/j6Pam8ELiugagHxP//NNnprLAkjshBcHpea+o9zpKkdNdtZSuxQER8zRcvvfCYQ5GEjB4M9NeDM+TxaKtEZfLn9SWA+NAEUZO8P5Lp4PSlHZznplF/q4OEMzHGWIoC7blJagoQkFk+mwUUE3N6POgSHfPwGuM7V2GFHEvJzuFF5MWh9LyEyIHllCdnE1BOJ9eAaRIbEj2481me2R09jVPm4isbsCH18WelfXBY6dWyrM/dRzL069knYhEqtLwHE3A7uqD1BwPP+sSN18MizAjsCvsMeDjavjf5fe0fBb6o3jIBMS2tLLH+B9z22M3LZxkwC3dWTOEA2hFmxDt9gNAp4X530m658eiOqH2ED2whnQ1rY9Dt15n8Z4OveVmmtNiHGejYm+L0Cbt5imtDE8xOYEXyZgWYps/lwlmLp65XXo0Bm6aqXOkvAaBZ4X+CodstnfjABs1dVasKBMng6DK2743RQtMFrR4ixOascpQBqSUYvypgnQFLs0knUz54PQO+YdmqsO9bxJNn2bm1uUCKgOmdhhQYJ0NDw/mHWBxFNoDJoYrbCiiZz2N2edGwjglY6/KWDx0Aea1sBKhBYE4/JXE8KOCovzRl/TcG8c6eP5KC4vuyUCiEhn3nReBKodaGus0kiWaqbJC6bWgE+xkIKHv+ORIoyMHKjbByJ6T7B+W+sctFrpUx1MikbL6MZfHMzDGwvd1kLCVAmxgXFW9SHkP2u1PT4AmxRPoCjwI2fWVrG55QTrCpwU4Hr1VBD0I7+KWwvH01cSd/XzSY4d3Le9q/5Ee8pYs9oiWxLD246jONtrPondgSBWDm/9cNIivZGXuL3gYDyZpQpNwY+VZDVSAXq9uPDV4LDbCcOISwPzoA186ljVpCqM3BJTTgu47bK22sUKnKc7l2Zvg7upJob/eUTJNYWV+hmoDiqjR6oBJusxQkIm1hPrXaL6OZanyJKwwTHYeAjoTzQu0+J9piAVdvhr5NlJ/ZZaVc3lw5XEmU/u+oR1hbqKeeEdIjbgXScS5lIRut0wCJapfiwZJJ4SA9LIsg23ukcJWt2EKmE5dwKN4knZYkZpYOpZLR1YP53jGZB+KL3b0BmTf2SSPrRzt0Hnpe7Odkn7wvXT78qPqjNrHZiiFW5BRi6gEa9rQWhcti+fZ1/cJwOnjAzE545nboYlznTpm+6MGPS/UDNKl62lqRNbnMkAddKY41JF5iZfZH47DkIJwX6XLBzuFm/JU8S2POx4QVKaL0ou8L+uTFA0S5HNF1JQGtonSuJReEflL4QyX1hy1T1vfvO5bmnyiVlJ8qYfCFb5kH6YpeHZu3A7nwJvWMTZ6ycvktz79+JhfRUzHBNuxeqcN2SzIziK5BEgufwgRZjN9y44EYRnGiQIfZpetOIGxP/x7+zmw=="
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — SEPC (Challenge)",
+  "machine": "SEPC",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "SEPC is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "SEPC — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-sepc-scripts.zip",
+      "size": 280,
+      "files": [
+        "challenge-sepc-scripts/528-sepc.solve.py"
+      ],
+      "url": "/writeups/challenge-sepc/challenge-sepc-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "cxNzW0098wG3FZ47uzlRYA==",
+    "iv": "bWPfFuY0iC7Y3Bqj",
+    "ct": "qblL2XiaK4CGr+Lj4rUTZWEtGtNAk6i3p/DqO+qcSBxUZEzxhYQNEAd8yJiOfruRDlPhANbuVE2xRRFU44RWji8TWbmSQakHY65hb7D8PYcfPBMHXfi4w7dudSo9VDUEynR6MVWKP6OnEmtzIE8KY+T2LsiZbsqbJ7o3yAa/CKVrsUFJ193Mbiu7kd3hiyi/Cbo3A6+1GxSou7yKVhIB95bpKGfgnRueli/OdeHw3qi8UiB7YSf5TO/sSYScGcniwM+2qiwx4G/AO/LtK5MqzEHvphMhefjMAc39W+DJ2g4HJaTSOO1BKq2GsQ9AhG5j+48jd/3UYiwSGCuuLRGEU6tDLD+kQXSuS2hizkUxuIJTgNc5i4vsA1QCSk8SDjd/az9+onR+43eIPpSVKWE4fKhfqWRvv117u6ZkCzjy0zmM0Cbjv10rzrMOLiseZGqaNHRGeJH3cxs9HB/v7BeCVoLivIDtdvblO1cLd1DK7FlA0sdfUMmWKiAxIi5cUUPzPUwDGRlDxUFpS1zfG70nVCuAl775WNnkjyKD4RT52/elOdy5G/4B3MYgyIwfYR2JFoWZHdAYXYqDRG36X8NCuykkqa5FkHmUgWsaPrxUDVDc9kdb/xhSkDTOsDX0J+HS6Xs8ewF1IWWtfa7U6r8FYV8C6f3M8YGrWzW7j/A5aOy1ntwAXgL66A94ClI1dBtsHqZNl8Yx0/Ek4HBmS9P0ta7N6y6C7qqq2a3ev9g2CnBsll6jKHsuG01BRlOuZmzkjyEZBvLL3DMSd/nYl9+NUCDyZDoRm9+PY0Yh7zH6KgtOA9sPTC74xUSxCLUWIiWUnSlREg7gXQDsQxwh7Hdhwhrn/P3/HtIycDwUEpgrg5Y7xdx7d+9QOUqvo+QvczGRwstXrR4PkQKfr8p4iAM58bgnTjKEe4V0I36UL//iPMXYA5T2QwMAN5bahiF/Lex5NZiuE+ow+bL/Uga/PtsojDSoizVBwP6dp48Dkda0YLxscf2n70fyxqsqQVLl2xMWWj4OKX76ZLQ76ZZVNi1czf1dzjUUJed+YmcV2nLiU1Vr+0mQ075lWrNgdIAFTWQoQlznKino0+En9epRVSzaWolL1krG86Ge1wpb3wjbu11kZEj1tf5uvu6lE8PZiq6kaYLZjkhV8eddHmpKbuUtkuqXTVEqOxQZn5Tcq/2tdWw/JNmjl2Zbt1QntstSabTjuiej0oyqirDo88Q4joPo1Pw345Nsa9eICFmBSVebVw1Lfp3ISoKHwypQGi/zvQZ5F2SQNFv+HsLL9G89R4nb2qv3fLJbJVWeNn9QgT+onm15tBvZF06R/yrNV8x53fydAO0oddEGpAGl4FLV4HE7UQY7BhtmtzWozHFvk3VRg+Sfk670IMekuKv9fUhmTblKfVO8fT86igxisjVaQVx3B90kAKqcLDKbowqSKEzd3S5DLUE="
+  }
+}

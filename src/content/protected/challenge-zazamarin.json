@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — ZaZamarin (Challenge)",
+  "machine": "ZaZamarin",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Hard",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Hard Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "ZaZamarin is an active Hard Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "ZaZamarin — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-zazamarin-scripts.zip",
+      "size": 312,
+      "files": [
+        "challenge-zazamarin-scripts/1578-zazamarin.solve.py"
+      ],
+      "url": "/writeups/challenge-zazamarin/challenge-zazamarin-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "iiZGyBAy0rXlpSyv+BXamg==",
+    "iv": "vkHDsKtD4cij0LkK",
+    "ct": "kjOW57kc243ahharzZaHabuALHH7kG6N80raR/Ku1JgWUN8jU2L3mP8vGiPyGxruA/UzuKhyf+k6aSxZyRTB8AYgbW7S6THEcnrTcY9OQ9AGBwh+1IT3JxLq18GUGAfSPG/RzbnRHK7hUXp1eG6PSAyVRFAkFzvRRKXCoTJ6UovOl/5phttSAibcSH0rN6Y13+Os2/ZoM88IPuCdtKnG8PH3j7sxhYjaLm2WbG4yTQZ2FPQSk3H+4S9kj7rgHuvtSO3bX++7P2KJlEa61iJTzbo/xj9vUbv6VH15iLTqGkut2RUmjcu2M81icDeO3cRLF5eeipQeJUabtXPSldyMj7A4QuVrYzWfGqYzoKRHBWq/Fqs+SXz7C9WfUcuGOoaXRdttGRdOIpGA6GxJFEYzK693aMaRAT+CEc0yJTvRTsocOR6heG8slizmSllIZ98ZueIlF5lI9e1O4rR+HTrZUHXhHtq4K/pARWmnJLew2xmZLNZ9btn56lzGbjI7TZ+WXqPNXZrsOcpGzXuW2s9lmZFlXvWUsgS5wCQxMyM5kND8Yg3EkNKPRzYvf95O6xjanmcKmGb4nInTfeU17MLHINdWy0WH3BKGqtc826yquG5WMvoOjZR337daqzT/ByNyRyolctt87BIOKj1C0/w6GXpnVRgKz7opOL+cwA/Z3ko/S6hYpBO+g6RiT0yGmfLAFO9n/PgyRBq+cVigmPKXTT2q9aQxTKD7ePkAbRZy3CDxGDeae6GN/0uJX11nYtFu1/VDfyj8vrYj3tQH4ar3l3oq4+R+d0JsgTLLkeghhg6sbBmnNH0BtW22nUbmZt6dCui7oAmQCPGjg5JEjRP8LxhZYEgw26q+X8nIYrwmw5qOz+MjaV1X1ZDIN3jYuZKOWtkXpf+qMNE4+Of/P2oL33Gt5NZk4LH4vTFnmoMRXMv1UGTAHMFul5IdkvuLWIEY11AOGUZrc2Kw3ExQwTrW81/YRpGPHThUxaPT0h9vNlJfJ/cYoBB5GPli8U+/xu0c9RquZisb8oP7sxipMqIL/8PLcUCt+MpYyRbH8+2OCrWLuV2NrdE6Es4Qv+MuQ8G67HJq4r31fHJilD2/rM9FPjULvo4zUPPH5teikf9/lP6jNilRi1AHcNyHfPfuyyRtAbu75gaITGERO0vYrz9wnrVqmJUTgkbUU30ApLfVKwEqnTDKXXq73OUdK8yIZLVOuB5PE/obd++tQy3r18c4nLXBmmJX4lINBVWLReZasUnxVjwK9blfg4w0H4e0DAmLh5VVwqxGzH8CLvqnKZoYrHuCEQSC+Z9sbVB0FKXLm8FAprGkIGURqcIBb+QP8i94LGx4n38/s6esu6o0jx9SDXp0W6LkvtBJPwAAuRvf7YuF7ddZp8LlN2andpzuXQg4dD4tWiqnMPZg+5A1esrk/qrh4X3XiYI94IiXb1V+mmZ6FSTeC+1FOZkpZsl7AbNFVmfx6f6nmo+mkGeugOqrZP+ZoB9dv86i3oLUPLQ3qTj2djtvlg7l/IWi9ajSUXTefgriurz9b0HVrD2jgt8dwXYlXzwDYCnuz1meZXjDQFvAqNzHF5Nnrg/0eewFqQd+JedgJVrE8DYC6hzdXmmgLZe4nHsoMlKAJkIztTe6Zk0G0jgBqzSlfUr9jq5J+wsGw+Lpt9ngcLU62vIbnUEY5Rik5qTfW2dFd/Kj5Xv0mWMxo/7c+12bn6+CxXHMSbT+VNJ8wsHmAQZyrtaxcVJ9Bo+Ho4hfVrZvce395ugfuE0mDVU4vGFi7privBLsHuDEZNlBaRWZwrkOZxQ/OaLHEQYMo4Sh34JVZB8gYsAIS5W8Yh4YgCAEv/0tVGaE3vjc/aRI3YBc5YTmkevQubwY8XoMK9kXi+9ZUiRpUCnhph72Td1fViaNBnUN"
+  }
+}

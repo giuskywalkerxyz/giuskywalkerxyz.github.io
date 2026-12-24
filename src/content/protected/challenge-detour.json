@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Detour (Challenge)",
+  "machine": "Detour",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Hard",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Hard Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Detour is an active Hard Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Detour — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-detour-scripts.zip",
+      "size": 292,
+      "files": [
+        "challenge-detour-scripts/1929-detour.solve.py"
+      ],
+      "url": "/writeups/challenge-detour/challenge-detour-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "QEFdJ5W4HypmwBh50p04Mg==",
+    "iv": "dB2nky6AodoBIRs1",
+    "ct": "ez8oSTqj6YCP99tk7Ju6Qk99EfqOn02oVnYfR9g+iZ9pUWi3MNRJ7sPJEo+pVDTQ4DM3dY/uq6p09HoDIohLJboN9GyGg/494Bt6FccPiXLV0BD94AzDsfyxwrOhXw0ZnTL2th3Lrx3+r6w25WTA5+je7bdLuuRLoEg5qsoEOqgaQJ7p2oUaMSKfWMAnuc8hC76nn4b01C5H+e8XlCAWVf2XrDzEIyP8hY0gI4DaEVAi+ha4MNqxW0sEkX2lMbq3dBiHgY+5AyDtD/ac6kuduwmC2M67NzYJnGDuJ2dXUFmqFZOhFWAezmgzu/qhhRjKcQE+vNBw1v8DC5iO6BWc46GqT3ZmCx9P4i74XGytkXvqTTNUT7CTf+xady81AFiLqTErIb0geBiK1lPLMbiDjlIHx6ExNLNN1pt9DPWt77G/dfJJX29umSQFwncanbFYNEq/l9mFcdsauS3wWH7AV9OzFHkJcgA3yQuHzpki/EfJ8slmPld9nnuyMGzubvn+9K3Z2X4CxAheFE9CjMsJ96BFbG000EO8ZUMwJbrgHbU30Z9FDnC3e69cjL7w+3fhqeTVNjrIRpQls4O0iasASU/NHf5bEfdYeVFzhyzSnnPGkujy/dpcKJbf9w/ckwlMCzjUdxXJkcKiHmObMw9/7JEukwC4InMdkIfnraKULsMWJAPTAT/N2vNgn0Np9FF8FJl16g0NcCBP9CWe2wEIch2v33jr70dQp8wQTEvSNRDRPeDu1K4j5bcgD48RoJHFj9e4F811fyqmJFRVqKoqM1w2ZSommuI5PI88QgYXtaWSa+QNuDpJyzjOJx/xKJALpXbpwsxqyuNdJBozX2jsEU1KqpTz3lojVUT1J+oJnG6X/S2pInJNERw69ll9evkHTGglI4+7xwW8KMEP8ZwPL0mqsriUgUpk1e+ufSLupq9hD99tsaXjhJWFLhA5erot6yvvhiGtko4z1w9h2IRIPi7TaFigcLqPv9Fj24LREacA29HFvgvsQoUm088cIwUr159PvFtrqUWElfvHfYdSKoMt5YsIyUBU9FEgE4m32IB/lBF9MooZK+1y6wp545Fw08rUFUYgCuaGCjcQ4hZkiXN+VZ11xVqoRsQHrgrgHerVkgy20xkqGv2NYjJBK4rbUZk9TV+RWYIMudvvMiSTFY18uqGQgUxwxwZZ373qou/ZWq9M4+PwMfJFVgqKJtxB9Tij09XegXAcq9rExmFKRNJYtXvKSuGyGMYFT8ma6w0NKjOAxFXYn5eYkr/Z/ZYGH9P1JkE/d78yBBue1ObceMvYzRTJO/D4Qhw="
+  }
+}

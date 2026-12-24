@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — HILLarious (Challenge)",
+  "machine": "HILLarious",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Misc",
+  "date": "2026-12-24",
+  "tags": [
+    "challenge",
+    "misc"
+  ],
+  "summary": "Medium Misc challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "HILLarious is an active Medium Misc challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "HILLarious — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-hillarious-scripts.zip",
+      "size": 319,
+      "files": [
+        "challenge-hillarious-scripts/1308-hillarious.solve.py"
+      ],
+      "url": "/writeups/challenge-hillarious/challenge-hillarious-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "g+xvgy9MkjcRzHRi4GKcSg==",
+    "iv": "5/ESaxh1FOlsCByS",
+    "ct": "CyvjdO8FJPmf2b1R/5wLpZoC9Yb5+rQKVmlPtl/pIrTijMkJFtqPx1HUcgcOS2aIfQolpApWo0VkTHU8P4IXfJusRdQ9z4Vf+LCarN/RmOePTomAPHl7H0+a/6jUO4/eu57YnAJPMZOCvOx5ZIIz+MseD1FIuIwF9EDBKdO76G+DM+ZqKQfAGHlKxxtJ9VNjL8N9pFcOjz7DxZy84wxECzQWGg6FFPN3w/sZuDPeJX4MUyFEUfM4rdbPMJJDw5+aljzQlERjcfj4OQW7m3EoKkGE1nmKz3xuWCmndrlbUUL3ta92HskM3+AtigR61WD/6QlvQEUBc5DjMUOGTl4XP0d/weHpNX6kMblRBnCdaRq2g40XjA1kKaL+CA6Lo9VNo5zV49OZR2ULrgoKR+hh2zTXD0NYT410rYGJDczyHeC1LCB/y1zZkd1uNKj2lgpZW1X4UkEP53K5cbI7PYlYDgtR/mNa7EhTYvzbTPPNhTPUw1KqEtJbVf1+yfl+lyw8Vma4n31sMqdSwgrBu7y/jGLvelRSwsboN1DqVkYr2yTb5Z/fmb50+VWS9v5udZFXolV57c3WdIhJJmgQVSWPDejXfbelRusQc8qUFBYd2oQ9PQG+bcjqiN94EvFxRMLAl+XtWZf70+OsiA23Na4hG2Pb0+JGyQHq01a+qfvYehLSaDLaLeXQRqNcsrj0qFxhf7mycQRNE/m49xTcx1iqt34C6F0kwr5Ilz5N/ErVYSaPQXYuLIliqtDQ5WID1Mrb1dZqjibYu4Gh1fxHikS9qqJKdnwW7ncwKRaJWt3TWFly2D8wo17q9K8n80YqRly5mb9US1jOLiAnsPX1zwJ6lzI0mF0P2T/coTnKH1JYmWyu0ID8d5cxtVmqpJwNBaLy01UuS/DkUzyA/Pkt+EJuDlBMbD0BqLsfwVdf4pbGb7PCN6mittjCpAK8kyEb0ifWuVsafaYnonzHKPoESPLP6DZDy8cGxujKbseM3xMo2qZ+zwVHXo/Nd+JwMOP1vut3kiZ1G0EmJU03t6jxS8rxahJvHwozmhcv8aKd4KhOjtfhJJ9HGVS00McG9HcCyrfB/3qd6qt3/XY6Z9x9xtHn03mMlbcByHs="
+  }
+}

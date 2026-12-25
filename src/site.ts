@@ -37,3 +37,7 @@ export const bookingHref = (lang: Lang = 'en') => {
   const t = useT(lang);
   return SITE.bookingUrl || mailto(t('mail.call'), t('mail.callBody'));
 };
+
+// Fictional sample report (PDF in /public), linked from the home and services pages.
+export const sampleReportHref = (lang: Lang = 'en') =>
+  lang === 'pt' ? '/relatorio-pentest-exemplo.pdf' : '/sample-pentest-report.pdf';

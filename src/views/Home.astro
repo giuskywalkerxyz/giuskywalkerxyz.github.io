@@ -6,7 +6,7 @@ import HackTheBoxMark from '../components/HackTheBoxMark.astro';
 import Cta from '../components/Cta.astro';
 import { getCollection } from 'astro:content';
 import { byDateDesc } from '../lib/sortByDate';
-import { bookingHref } from '../site';
+import { bookingHref, sampleReportHref } from '../site';
 import { fmtDate, langOf, lp, useT } from '../i18n';
 
 const lang = langOf(Astro.url.pathname);
@@ -181,6 +181,7 @@ const latest = [...htbRows, ...aiRows].sort((a, b) => +b.date - +a.date || a.tit
     <div class="btnrow" style="margin-top:32px;">
       <a class="btn btn--primary" href={lp(lang, '/pentest/#scope')}>{t('cta.scope')}</a>
       <a class="btn" href={bookingHref(lang)}>{t('cta.book')}</a>
+      <a class="textlink" href={sampleReportHref(lang)} target="_blank" rel="noopener">{t('cta.sample')}</a>
     </div>
   </section>
 

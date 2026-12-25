@@ -1,5 +1,5 @@
 ---
-// Attack-path graph from the YouTube banner: EXT → DMZ → WS-07 → SRV-SQL → SVC → target.
+// Attack-path graph inside a teal HUD pane: EXT → DMZ → WS-07 → SRV-SQL → SVC → target.
 const nodes = [
   { id: 'ext', x: 30, y: 30, label: 'EXT', path: true },
   { id: 'a', x: 18, y: 160 },
@@ -21,8 +21,12 @@ const edges = [['ext', 'a'], ['a', 'c'], ['dmz', 'b'], ['b', 'ws'], ['b', 'd'], 
 const path = ['ext', 'dmz', 'c', 'ws', 'sql', 'svc'];
 const pathD = path.map((id, i) => `${i ? 'L' : 'M'}${N[id].x} ${N[id].y}`).join(' ') + ` L${target.x} ${target.y}`;
 ---
-<svg class="hero__graph" viewBox="0 0 580 400" role="img" aria-label="Attack path from an external foothold through the DMZ and internal hosts to the target">
-  <g stroke="currentColor" stroke-opacity="0.28" stroke-width="1" fill="none">
+<svg class="hero__graph" viewBox="-50 -76 690 500" role="img" aria-label="Attack path from an external foothold through the DMZ and internal hosts to the target">
+  <path d="M20 -66L630 -40L604 416L-44 386Z" fill="#0fae8d" fill-opacity="0.2" stroke="currentColor" stroke-width="1.6" />
+  <g font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="currentColor" transform="rotate(2.4)">
+    <text x="42" y="-38">SKY//HUD v0x4A56</text><text x="500" y="-38">LINK:ENC</text>
+  </g>
+  <g stroke="currentColor" stroke-opacity="0.45" stroke-width="1" fill="none">
     {edges.map(([a, b]) => <line x1={N[a].x} y1={N[a].y} x2={N[b].x} y2={N[b].y} />)}
     <line x1={N.d.x} y1={N.d.y} x2={target.x} y2={target.y} />
     <line x1={N.e.x} y1={N.e.y} x2={target.x} y2={target.y} />
@@ -31,11 +35,11 @@ const pathD = path.map((id, i) => `${i ? 'L' : 'M'}${N[id].x} ${N[id].y}`).join(
   {nodes.map((n) => (
     n.path
       ? <circle cx={n.x} cy={n.y} r="5.5" fill="var(--accent)" />
-      : <circle cx={n.x} cy={n.y} r="5" fill="var(--bg)" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2" />
+      : <circle cx={n.x} cy={n.y} r="5" fill="#0a2a25" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2" />
   ))}
   <circle cx={target.x} cy={target.y} r="10" fill="none" stroke="currentColor" stroke-width="1.4" />
   <circle cx={target.x} cy={target.y} r="4.5" fill="currentColor" />
-  <g font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor" fill-opacity="0.6" letter-spacing="0.5">
+  <g font-family="JetBrains Mono, monospace" font-size="13" fill="currentColor" fill-opacity="0.95" letter-spacing="0.5">
     {nodes.filter((n) => n.label).map((n) => <text x={n.x + 11} y={n.y - 8}>{n.label}</text>)}
     <text x={target.x - 30} y={target.y + 30}>TARGET</text>
   </g>

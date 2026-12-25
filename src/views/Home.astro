@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HeroFx from '../components/HeroFx.astro';
 import AttackGraph from '../components/AttackGraph.astro';
 import HackTheBoxMark from '../components/HackTheBoxMark.astro';
 import Cta from '../components/Cta.astro';
@@ -121,10 +122,11 @@ const latest = [...htbRows, ...aiRows].sort((a, b) => +b.date - +a.date || a.tit
 ---
 <Base active="home">
   <section class="hero">
+    <HeroFx />
     <div class="hero__grid">
       <AttackGraph />
       <div>
-        <p class="hero__prompt">$ whoami<span class="cursor" aria-hidden="true"></span></p>
+        <p class="hero__prompt"><b>root@giuskywalker:~#</b> whoami<span class="cursor" aria-hidden="true"></span></p>
         <h1 set:html={c.h1} />
         <p class="hero__roles">{c.roles.map((r, i) => <>{i > 0 && <span>/</span>}{r}</>)}</p>
         <p class="hero__lede" set:html={c.lede.replace('Giulliano Amaral', `<a class="namelink" href="${lp(lang, '/about/')}">Giulliano Amaral</a>`)} />

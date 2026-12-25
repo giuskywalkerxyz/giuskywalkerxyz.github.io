@@ -6,7 +6,7 @@ import HackTheBoxMark from '../components/HackTheBoxMark.astro';
 import Cta from '../components/Cta.astro';
 import { getCollection } from 'astro:content';
 import { byDateDesc } from '../lib/sortByDate';
-import { bookingHref } from '../site';
+import { SITE, bookingHref } from '../site';
 import { fmtDate, langOf, lp, useT } from '../i18n';
 
 const lang = langOf(Astro.url.pathname);
@@ -26,14 +26,15 @@ const certs = (await getCollection('certifications', (c) => c.data.status === 'e
 const c = pt
   ? {
       roles: ['Pentest', 'Red team', 'Segurança ofensiva', 'Pesquisa de vulnerabilidades'],
-      h1: 'Eu invado, <em>para que outros não consigam.</em>',
-      lede: 'Sou Giulliano Amaral, pentester e pesquisador de segurança. Encontro os caminhos que um atacante usaria nas suas aplicações, redes e sistemas de IA, e documento cada um com clareza para que o seu time consiga fechá-los.',
-      read: 'ou leia os writeups',
+      h1: 'Seja hackeado <em>nos seus termos.</em>',
+      lede: 'Sou Giulliano Amaral. Invado suas aplicações, redes e sistemas de IA como um atacante real faria, e mostro ao seu time como fechar cada porta antes que outra pessoa a encontre aberta.',
+      read: 'ou desbloqueie os writeups',
+      proof: ['Testado à mão', 'Reteste incluído', 'NDA sob demanda', 'Resposta em ~1 dia útil'],
       foot: 'Web · APIs · Active Directory · IA/LLM · Pesquisa em software open source',
       foot2: '// adversário autorizado',
       whyK: './why --pentest',
-      punchH: 'Por que contratar <em>um pentest?</em>',
-      punchP: 'Porque alguém vai testar a segurança da sua empresa. A única pergunta é se vai ser alguém contratado por você, ou um atacante.',
+      punchH: 'Alguém vai testar <em>a sua segurança.</em>',
+      punchP: 'A única pergunta é se vai ser alguém contratado por você ou um atacante. Um entrega um relatório. O outro, um pedido de resgate.',
       whyH: 'O custo de <em>descobrir tarde</em>',
       whyP: 'A maioria das invasões não depende de técnicas sofisticadas. Elas começam por uma falha conhecida que ninguém testou, num sistema exposto ou num fornecedor. Os números mais recentes do mercado mostram o tamanho do problema:',
       why: [
@@ -61,6 +62,10 @@ const c = pt
       wuH: '<em>Writeups</em> recentes',
       wuP: 'Cadeias de ataque e investigações completas de máquinas e Sherlocks do HackTheBox e de labs de red team em IA. Máquinas ativas ficam seladas até serem aposentadas.',
       wuBtn: 'Todos os writeups',
+      subH: 'Aprenda a cadeia, <em>não só a flag.</em>',
+      subP: 'Uma assinatura abre todos os writeups selados do site: a falha, o raciocínio e cada passo até a solução.',
+      subL: [`${prot.length} writeups selados, uma única senha`, 'Passo a passo completo, com os comandos usados', 'Novos writeups incluídos enquanto você assina'],
+      subPer: '/mês', subBtn: 'Assinar e desbloquear', subFree: `Leia um dos ${pub.length + ai.length} gratuitos antes`, subNote: 'Pagamento via Stripe. Conteúdo em inglês.',
       sealed: 'selado',
       retired: 'aposentada',
       artH: 'Pesquisa e <em>artigos</em>',
@@ -71,14 +76,15 @@ const c = pt
     }
   : {
       roles: ['Pentest', 'Red team', 'Offensive security', 'Vuln research'],
-      h1: "I break in, <em>so others can't.</em>",
-      lede: "I'm Giulliano Amaral, a penetration tester and security researcher. I find the paths an attacker would take through your applications, networks and AI systems, then document them clearly enough for your team to close them.",
-      read: 'or read the writeups',
+      h1: 'Get hacked <em>on your terms.</em>',
+      lede: "I'm Giulliano Amaral. I break into your applications, networks and AI systems the way a real attacker would, then show your team how to close each door before someone else finds it open.",
+      read: 'or unlock the writeups',
+      proof: ['Tested by hand', 'Retest included', 'NDA on request', 'Reply in ~1 business day'],
       foot: 'Web · APIs · Active Directory · AI/LLM · OSS vulnerability research',
       foot2: '// authorized adversary',
       whyK: './why --pentest',
-      punchH: 'Why hire <em>a pentest?</em>',
-      punchP: "Because someone is going to test your company's security. The only question is whether it's someone you hired, or an attacker.",
+      punchH: 'Someone will test <em>your security.</em>',
+      punchP: "The only question is whether it's someone you hired or an attacker. One sends you a report. The other sends a ransom note.",
       whyH: 'The cost of <em>finding out late</em>',
       whyP: "Most breaches don't need sophisticated tradecraft. They start with a known weakness nobody tested, in an exposed system or a supplier. The latest industry data shows how big the problem is:",
       why: [
@@ -106,6 +112,10 @@ const c = pt
       wuH: 'Recent <em>writeups</em>',
       wuP: 'End-to-end attack chains and forensic investigations from HackTheBox machines and Sherlocks plus AI red-team labs. Active machines stay sealed until they retire.',
       wuBtn: 'All writeups',
+      subH: 'Learn the chain, <em>not just the flag.</em>',
+      subP: 'One subscription opens every sealed writeup on the site: the flaw, the reasoning and each step to the solution.',
+      subL: [`${prot.length} sealed writeups, one password`, 'Full step-by-step, with the commands used', 'New writeups included while you subscribe'],
+      subPer: '/month', subBtn: 'Subscribe and unlock', subFree: `Read one of the ${pub.length + ai.length} free ones first`, subNote: 'Payment through Stripe, charged in Brazilian reais.',
       sealed: 'sealed',
       retired: 'retired',
       artH: 'Research &amp; <em>articles</em>',
@@ -133,8 +143,9 @@ const latest = [...htbRows, ...aiRows].sort((a, b) => +b.date - +a.date || a.tit
         <div class="btnrow">
           <a class="btn btn--primary" href={lp(lang, '/pentest/#scope')}>{t('cta.scope')}</a>
           <a class="btn" href={bookingHref(lang)}>{t('cta.book')}</a>
-          <a class="textlink" href={lp(lang, '/writeups/')}>{c.read}</a>
+          <a class="textlink" href={SITE.subscribeUrl ? '#unlock' : lp(lang, '/writeups/')}>{c.read}</a>
         </div>
+        <ul class="hero__proof">{c.proof.map((x) => <li>{x}</li>)}</ul>
       </div>
     </div>
     <div class="hero__foot">
@@ -245,6 +256,22 @@ const latest = [...htbRows, ...aiRows].sort((a, b) => +b.date - +a.date || a.tit
         </a>
       ))}
     </div>
+    {SITE.subscribeUrl && (
+      <div class="unlock" id="unlock">
+        <div>
+          <p class="kicker">./unlock --all</p>
+          <h3 set:html={c.subH} />
+          <p>{c.subP}</p>
+          <ul>{c.subL.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="unlock__buy">
+          <p class="unlock__price">R$20<span>{c.subPer}</span></p>
+          <a class="btn btn--primary" href={SITE.subscribeUrl} target="_blank" rel="noopener noreferrer">{c.subBtn}</a>
+          <a class="textlink" href={lp(lang, '/writeups/')}>{c.subFree}</a>
+          <p class="unlock__note">{c.subNote}</p>
+        </div>
+      </div>
+    )}
   </section>
 
   <section class="section" id="articles">

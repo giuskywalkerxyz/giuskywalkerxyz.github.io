@@ -55,13 +55,13 @@ const ptPath = lang === 'pt' ? Astro.url.pathname : alt.href;
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL('/og-image.png', Astro.site)} />
+    <meta name="twitter:image" content={new URL('/og-image.png?v=6', Astro.site)} />
     <slot name="head" />
     <title>{pageTitle}</title>
-    <link rel="icon" href="/favicon.ico?v=5" sizes="16x16 32x32 48x48" type="image/x-icon" />
-    <link rel="shortcut icon" href="/favicon.ico?v=5" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" />
-    <meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
+    <link rel="icon" href="/favicon.ico?v=6" sizes="16x16 32x32 48x48" type="image/x-icon" />
+    <link rel="shortcut icon" href="/favicon.ico?v=6" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=6" />
+    <meta property="og:image" content={new URL('/og-image.png?v=6', Astro.site)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -74,7 +74,7 @@ const ptPath = lang === 'pt' ? Astro.url.pathname : alt.href;
     <header class="topbar">
       <div class="wrap">
         <a class="brand" href={lp(lang, '/')} aria-label="Giulliano Amaral — home" title="Giulliano Amaral">
-          <img class="brand__logo" src={lang === 'pt' ? '/logo-pt.svg' : '/logo-en.svg'} alt="Giulliano Amaral" width="221" height="62" />
+          <img class="brand__logo" src={lang === 'pt' ? '/logo-pt.svg' : '/logo-en.svg'} alt="Giulliano Amaral" width="255" height="62" />
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-open={t('nav.close')} data-closed={t('nav.menu')}>{t('nav.menu')}</button>
         <nav class="nav" id="site-nav" aria-label={t('nav.main')}>

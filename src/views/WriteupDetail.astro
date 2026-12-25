@@ -31,6 +31,16 @@ const related = [...publicWriteups, ...protectedWriteups]
   .sort((a: any, b: any) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf())
   .slice(0, 4)
   .map((e: any) => ({ id: e.id, machine: e.data.machine, difficulty: e.data.difficulty }));
+// What a subscription opens, counted from the sealed collection itself.
+const sealedBy = (fn: (x: any) => boolean) => protectedWriteups.filter((e: any) => fn(e.data)).length;
+const sealedLabs = sealedBy((x) => x.platform === 'HackTheBox Pro Lab');
+const sealedSherlocks = sealedBy((x) => x.kind === 'sherlock');
+const sealedChallenges = sealedBy((x) => x.kind === 'challenge');
+const sealedMachines = protectedWriteups.length - sealedLabs - sealedSherlocks - sealedChallenges;
+const sealedFiles = sealedBy((x) => (x.downloads || []).length > 0);
+const perks = pt
+  ? [`${sealedChallenges} challenges`, `${sealedMachines} máquinas e ${sealedLabs} Pro Labs`, `${sealedSherlocks} Sherlocks`, `Scripts e PoCs para baixar em ${sealedFiles} deles`, 'Novos writeups selados, assim que publicados']
+  : [`${sealedChallenges} challenges`, `${sealedMachines} machines and ${sealedLabs} Pro Labs`, `${sealedSherlocks} Sherlocks`, `Scripts and PoCs to download for ${sealedFiles} of them`, 'New sealed writeups as they are published'];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
@@ -184,15 +194,14 @@ const breadcrumbLd = {
           <h2>{pt ? 'Writeup selado' : 'Sealed writeup'}</h2>
           {pt ? (
             <p>
-              {d.machine} ainda é {isSherlock ? 'um Sherlock' : 'uma máquina'} <strong>{isSherlock ? 'ativo' : 'ativa'}</strong> do HackTheBox, então {isSherlock ? 'a trilha de evidências e as respostas' : 'a cadeia de ataque'} não é
+              {d.machine} ainda é {isSherlock ? 'um Sherlock' : isChallenge ? 'um challenge' : 'uma máquina'} <strong>{isSherlock || isChallenge ? 'ativo' : 'ativa'}</strong> do HackTheBox, então {isSherlock ? 'a trilha de evidências e as respostas' : 'a cadeia de ataque'} não é
               publicada abertamente. O writeup (em inglês) é cifrado com AES-256-GCM e decifrado localmente no seu
               navegador. Há duas formas de desbloquear: <strong>assine</strong> para receber a senha de acesso, ou
               informe a senha se você já a tem.
             </p>
           ) : (
             <p>
-              {d.machine} is still an <strong>active</strong> HackTheBox {isSherlock ? 'Sherlock' : 'machine'}, so {isSherlock ? 'the evidence trail and answers aren\'t' : 'the attack chain isn\'t'}
-              published in the open. The writeup is AES-256-GCM encrypted and decrypted locally in your
+              {d.machine} is still an <strong>active</strong> HackTheBox {isSherlock ? 'Sherlock' : isChallenge ? 'challenge' : 'machine'}, so {isSherlock ? 'the evidence trail and answers aren\'t' : 'the attack chain isn\'t'} published in the open. The writeup is AES-256-GCM encrypted and decrypted locally in your
               browser. There are two ways to unlock it: <strong>subscribe</strong> to receive the access
               password, or enter the password if you already have it.
             </p>
@@ -203,9 +212,16 @@ const breadcrumbLd = {
           </div>
           {SITE.subscribeUrl && (
             <div class="gate__sub">
-              <a class="btn btn--primary gate__sub-btn" href={SITE.subscribeUrl} target="_blank" rel="noopener noreferrer">
-                {pt ? 'Assinar para desbloquear' : 'Subscribe to unlock'}
-              </a>
+              <div class="subtip">
+                <a class="btn btn--primary gate__sub-btn" href={SITE.subscribeUrl} target="_blank" rel="noopener noreferrer" aria-describedby="sub-perks">
+                  <span>{pt ? 'Assinar para desbloquear' : 'Subscribe to unlock'}</span>
+                  <span class="gate__price">{SITE.subscribePrice}{pt ? '/mês' : '/month'}</span>
+                </a>
+                <div class="subtip__box" id="sub-perks" role="tooltip">
+                  <strong>{pt ? `Acesso a ${protectedWriteups.length} writeups selados` : `Access to ${protectedWriteups.length} sealed writeups`}</strong>
+                  <ul>{perks.map((x) => <li>{x}</li>)}</ul>
+                </div>
+              </div>
               <p class="gate__sub-note">
                 {pt
                   ? 'Assinantes recebem a senha de acesso, que desbloqueia todos os writeups selados.'
@@ -217,7 +233,7 @@ const breadcrumbLd = {
           <form id="gate-form" class="gate__form" autocomplete="off" data-err={pt ? 'Senha incorreta: falha ao decifrar.' : 'Wrong password: decryption failed.'}>
             <label for="pw">{pt ? 'Senha' : 'Password'}</label>
             <input id="pw" type="password" placeholder={pt ? 'digite a senha' : 'enter password'} autocomplete="off" spellcheck="false" />
-            <button type="submit" class="btn btn--primary">{pt ? 'Desbloquear writeup' : 'Unlock writeup'}</button>
+            <button type="submit" class="btn">{pt ? 'Desbloquear writeup' : 'Unlock writeup'}</button>
             <p id="gate-err" class="gate__err" role="alert"></p>
           </form>
         </section>
@@ -363,40 +379,6 @@ const breadcrumbLd = {
 <style>
   .gate__sub {
     margin: 1.25rem 0 0.5rem;
-  }
-  .gate__sub-btn {
-    display: inline-block;
-    text-decoration: none;
-  }
-  .gate__sub-note {
-    margin: 0.6rem 0 0;
-    font-size: 0.85rem;
-    opacity: 0.7;
-  }
-  .gate__or {
-    position: relative;
-    text-align: center;
-    margin: 1.4rem 0 0.4rem;
-  }
-  .gate__or::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: currentColor;
-    opacity: 0.15;
-  }
-  .gate__or span {
-    position: relative;
-    display: inline-block;
-    padding: 0 0.75rem;
-    background: var(--bg, #0b0b0f);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    opacity: 0.55;
   }
   .downloads {
     margin: 8px 0 30px;

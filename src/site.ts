@@ -20,6 +20,8 @@ export const SITE = {
   // unlock password after checkout. Empty string hides the Subscribe button and leaves
   // only the password field (set while the Stripe account is pending approval).
   subscribeUrl: 'https://buy.stripe.com/eVq4gBfrsdoS5bv0aU2Nq00',
+  // Shown on the Subscribe button. Keep in sync with the price in Stripe.
+  subscribePrice: 'R$20',
 };
 
 export const SOCIALS = [

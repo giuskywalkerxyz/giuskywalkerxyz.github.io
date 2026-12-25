@@ -606,3 +606,28 @@ body { overflow-x: clip; }
 .hero h1 em { display: inline-block; }
 .hero__proof { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 0; margin: 26px 0 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
 .hero__proof li::before { content: '✓ '; color: var(--term); }
+
+/* ---------- sealed writeups: subscribe button + tooltip ---------- */
+.subtip { position: relative; width: fit-content; max-width: 100%; }
+.gate__sub-btn { display: inline-flex; align-items: center; gap: 14px; padding: 14px 20px; font-weight: 700; }
+.gate__price { padding-left: 14px; border-left: 1px solid rgba(6, 9, 11, 0.35); }
+.gate .gate__sub-note { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.gate__or { display: flex; align-items: center; gap: 14px; margin: 24px 0 0; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.gate__or::before, .gate__or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.subtip__box { position: absolute; z-index: 20; left: calc(100% + 14px); top: 50%; width: 330px; padding: 16px 18px; background: #0d1518; border: 1px solid var(--hud); border-radius: var(--radius); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6); font-size: 14px; opacity: 0; visibility: hidden; transform: translate(-6px, -50%); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; }
+.subtip__box::after { content: ''; position: absolute; right: 100%; top: 0; bottom: 0; width: 15px; }
+.subtip__box::before { content: ''; position: absolute; left: -7px; top: calc(50% - 6px); width: 12px; height: 12px; background: #0d1518; border: solid var(--hud); border-width: 0 0 1px 1px; transform: rotate(45deg); }
+.subtip__box strong { color: var(--ink); }
+.subtip__box ul { list-style: none; margin: 8px 0 0; padding: 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); }
+.subtip__box li { padding: 3px 0 3px 15px; text-indent: -15px; }
+.subtip__box li::before { content: '✓ '; color: var(--term); }
+.subtip:hover .subtip__box, .subtip:focus-within .subtip__box { opacity: 1; visibility: visible; transform: translate(0, -50%); }
+/* No hover on touch screens: show the list in place, under the button. */
+@media (hover: none), (max-width: 820px) {
+  .subtip { width: 100%; }
+  .gate__sub-btn { width: 100%; justify-content: center; }
+  .subtip__box { position: static; width: auto; max-width: none; margin-top: 14px; opacity: 1; visibility: visible; transform: none; box-shadow: none; border-color: var(--line); }
+  .subtip:hover .subtip__box, .subtip:focus-within .subtip__box { transform: none; }
+  .subtip__box::before, .subtip__box::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .subtip__box { transition: none; } }

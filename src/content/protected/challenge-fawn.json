@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Twisted Entanglement (Challenge)",
+  "machine": "Twisted Entanglement",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Crypto",
+  "date": "2026-12-26",
+  "tags": [
+    "challenge",
+    "crypto"
+  ],
+  "summary": "Medium Crypto challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Twisted Entanglement is an active Medium Crypto challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Twisted Entanglement — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-fawn-scripts.zip",
+      "size": 846,
+      "files": [
+        "challenge-fawn-scripts/393-fawn.solve.py"
+      ],
+      "url": "/writeups/challenge-fawn/challenge-fawn-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "AVvQjYX/4YXbA7mzK3OcmA==",
+    "iv": "BT+sOhLTfCCCfsdZ",
+    "ct": "DRzOkEXgnq2Sr/UKYJGX2MFSQcPnMMvXCV4mQF1KBICtbW+k7vduwTxyBirISFk4IuwnTYk5Pc+pR8HWGXiKN7IyZEMsCxaqabP4DbmogYGANPUHWH193LeQhMxv+DabkFkslcScseVO6dVnIr5z0yMTbj/889sMZZmyONRoIXjDb5ErROfv8qqhvc94BUOyhk3FLuadN5bzLojxfMh5Js8xvoTexGeFMQjNsrHC3z1TvWiiGxseZGepNgObXkeZMNpp68GkcHFIfFOZ8dGjFf8h5yeAdW0Hz0YED9AvutpZrhKK7qnssyLXHdnBy3V2L2z5hqc+mb0WGmQO926M99ubrNRWdUpOyc+GJUKUo/Rxy2yuDiHkM7NMLJOfnrnigDW0ahAy6w94BTyRbSgHfz6/Vj5SLtRPdMu7ZNyjG8qSdgo80ZIThCQ4ZqToD1YHI1EUvI8cBqwurx+w/jb+M1pDwQx1XCIrgp9AvGMh+pL4VYj05Jb8Drq8IAkFwdFw3RR72OUPc3KFotT7yPTyBJvE/Gw18Zmu9MtRH7XdbOycR/VfNiPfLqbnXKb8WO0zYBJftQfipWJkrmAbswjheIJKOUDJw8+sUr5/XzMMw8uZPM0ows3eLmE2+OzcNW4lDcUApYo/+BHnJylOttkF/VVMTe7LX0aAT4ZioWKQzF/qWvyHS5Gjpku6lp9ByW3qC43tDifpZUZK2qhB6WoOm4rF2mp3nL4YQh2zb/wZ4dh8ht2NmMgpwtCTSpU6x9azgopawc/auuVyIgX6LRToShMH6DG5t9ac19lAuiT7rA+dNtdF+4UR3EIq5ct982iGdMbiYHTezMMMDg8T4zJq4tzNZkTlYC0fDTlSr9AyQRByWIqeifSyxOk6232TjE5gicuthyFIoUs61QDvqtbBRajsbMqY/XBU4+wk/vTglLaWdWvFWPNG9GF/NcayWqDMW4dxcw=="
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "title": "HackTheBox — Birds of randomness (Challenge)",
+  "machine": "Birds of randomness",
+  "platform": "HackTheBox",
+  "kind": "challenge",
+  "difficulty": "Medium",
+  "os": "Crypto",
+  "date": "2026-12-26",
+  "tags": [
+    "challenge",
+    "crypto"
+  ],
+  "summary": "Medium Crypto challenge on HackTheBox: the vulnerability, the step-by-step solve and the solver script.",
+  "preview": [
+    "Birds of randomness is an active Medium Crypto challenge on HackTheBox. This writeup explains the bug, walks through the solve and ships the solver script.",
+    "The full walkthrough is sealed (password-protected) while the challenge is active; unlock it with the access password."
+  ],
+  "downloads": [
+    {
+      "label": "Birds of randomness — solver script",
+      "description": "The exact script used to solve this challenge.",
+      "filename": "challenge-vaccine-scripts.zip",
+      "size": 898,
+      "files": [
+        "challenge-vaccine-scripts/289-vaccine.solve.py"
+      ],
+      "url": "/writeups/challenge-vaccine/challenge-vaccine-scripts.enc.json"
+    }
+  ],
+  "draft": false,
+  "payload": {
+    "v": 1,
+    "kdf": "PBKDF2-SHA256",
+    "iter": 210000,
+    "cipher": "AES-256-GCM",
+    "salt": "iM05nAFIFr9Oniqy0e6EDw==",
+    "iv": "+RY9GQpYSwOsZj8W",
+    "ct": "teOS9MBGHs4m2ikReu0f4sCLulRoSN2poyZLSP6ACpBXbEKOz0i8vWEtzBWcZtXSrC1V1nD8cZvfJHSDwPLTBlZabtKdgY0Lt0o88ryyUTr1C1ACgZhi4gDBaS519idKGA8a2ptJR1yzfNjKlrr4vX15BYN1mt5kVcWtLL7i9tU1Vn1LVV9EfPtsbZpe4+sXDwfJrRq9CzJQWmqWf28ZAKGYGTOCRBKPE8ROVmBOWMK8/AHWYDqkqbb6gV+ri/s/fu3cs3mUcPu4wia6HESyuMi377lixBR5oPCuXYrcX40SKbuGVNXLX5vzmQga0I45T/+dmW6svZj4T/5avVlqNtB6hM8pZFoX5pfLSUmbxyqGq4+pn8wo+dgIKuBxdquSmWiwltDYCFK4+N5uU6w03Lepotebl80JhbQPs7DmJMYPXoSAzoHkcfHD2OrESXFDj5xB7TJlk+cC9Eg5IFCFOvRveaUpv8khRSyKB/5voFZqUILRrNEAGQmQmD5lBwebMcE9T//pxnTq2K7wYa5RzkP8hEIDepbimpho0ixI//Ai0MN6lw7cOHI1kHD0UPbrXQhC6hUKuoRU97sNSLWHFDIhVEoThy1MvF1bEzS44obfMCKFQe8xB4BAw6TK0Turi5aUj0+rE8MkxnTe8NLQx3PMwEZQxnKgr54a5ONim+Z9MjzPLlMqqFkehXINm65COTZJgjOQqb3JMX27J6u6Xrag1orXle+zedkHh1LnTf3mAlVEMoRXP8stMMMlyb4/j3gQH2Q1bDmudZp/30yrYHjnIH2enGBky/V7EQDcm1hSHSWOiW7G252yH8/muoIvdsEDwkvf4gy55t0ZsM3ccvrv+7qTyFp62sFp718ZWVLUEMdG48nu/Ft7aiwztx9MELpP7AHXNNjM4dkuXKLo+SAna8eCJtAx68IMST/sBa8f6MU7jYhi0yxnK3iz1JlrdM+J7f1OXSaSv7SpZquw4/rvzfATZi6RAKTxwbB7O+JRhh7J63Io0GY4KpxUL9bN4/c4ABO7JCw9Fyg15IOduhT/UfydT9NTok8My9y2DIAeMBd9ntA9AjYpDgxxWMrYoSjcQOZTOWBeSYAa1Dbn1dShMzUdfa/JNxF3vVyaR5tOyAZPFr9KRelgZyWM7dfVg1I0FxWt/W7rMLSmKy/jBnaZs6D1wzXdN5UFTlAeMFGabgWA8j4K3WYjikV0irPPRCYuzspovcSFwcjbjrmJiJVQF+ewR74hf4qAHzsVZXe9OuzyeOwNXtPpYYNKehr0vqzDgfu3b4YXfJslgYwIezkCyMd2fESiqlPwC7BMdfGm3CHPKahSLXMKrNyMHelsT9mVKyKjsNP2vc0sHnPHOG/v0L7vihtsv5wVjdpLuyth13oIXXSsczu6HUDRwlcxRv7ljh6dKVhd6OgzqOhv+I0JzdstJvwcInfpqBCHMrBa+9H6qskOUvLyNdCp0o6Ozw97knD3S106T2peIlqCx/qFP69lLW/lRbk2BQIIO0Wv7xk+6NFIMRyK4HJvZ7WV6lMs5QpXIg=="
+  }
+}

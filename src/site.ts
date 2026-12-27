@@ -44,7 +44,8 @@ export const bookingHref = (lang: Lang = 'en') => {
 export const sampleReportHref = (lang: Lang = 'en') =>
   lang === 'pt' ? '/relatorio-pentest-exemplo.pdf' : '/sample-pentest-report.pdf';
 
-// Resume PDFs in /public, offered on the About page. Built by ~/.scripts/resume; copy the new files here after a rebuild.
+// Resume PDFs in /public, offered on the About page. Built by ~/.scripts/resume; after a rebuild run
+// `npm run resume` to refresh the PDFs and their .webp previews together.
 export const RESUMES: Record<Lang, string> = {
   en: '/giulliano-amaral-resume.pdf',
   pt: '/giulliano-amaral-curriculo.pdf',

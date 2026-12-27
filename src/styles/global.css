@@ -363,7 +363,7 @@ h1 em, h2 em, h3 em { color: var(--accent); font-style: normal; }
 
 /* ---------- about / profile ---------- */
 .about { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start; }
-.about__photo { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; border-radius: var(--radius); border: 1px solid var(--line); }
+.about__photo { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--radius); border: 1px solid var(--line); }
 .about__body p { font-size: 17px; color: var(--ink-2); margin: 0 0 16px; max-width: 64ch; }
 .about__body p strong { color: var(--ink); font-weight: 600; }
 .about__body p a { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 3px; }

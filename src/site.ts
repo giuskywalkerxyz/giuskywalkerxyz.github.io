@@ -43,3 +43,9 @@ export const bookingHref = (lang: Lang = 'en') => {
 // Fictional sample report (PDF in /public), linked from the home and services pages.
 export const sampleReportHref = (lang: Lang = 'en') =>
   lang === 'pt' ? '/relatorio-pentest-exemplo.pdf' : '/sample-pentest-report.pdf';
+
+// Resume PDFs in /public, offered on the About page. Built by ~/.scripts/resume; copy the new files here after a rebuild.
+export const RESUMES: Record<Lang, string> = {
+  en: '/giulliano-amaral-resume.pdf',
+  pt: '/giulliano-amaral-curriculo.pdf',
+};
